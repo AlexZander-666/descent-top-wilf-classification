@@ -1,0 +1,711 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=162mm,height=241mm,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\papertitle}{A formal proof of Burstein's descent-top classification for patterns of length four}
+\hypersetup{pdftitle={\papertitle},pdfauthor={Bowen Zuo and Xiaojuan Luo},
+  pdfsubject={Burstein's conjecture on four-letter patterns and descent-top sets},
+  pdfkeywords={permutation patterns, descent tops, ascent bottoms, Wilf equivalence}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Av}{Av}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1em}
+\widowpenalty=8000
+\clubpenalty=8000
+\raggedbottom
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A formal proof of Burstein's descent-top\\[3pt]
+classification for patterns of length four\par}
+\vspace{12pt}
+{\large Bowen Zuo \quad and \quad Xiaojuan Luo\par}
+\vspace{5pt}
+{\small East China University of Science and Technology\\
+\href{mailto:blackwhitez246@gmail.com}{\texttt{blackwhitez246@gmail.com}}
+\quad
+\href{mailto:luoxj@ecust.edu.cn}{\texttt{luoxj@ecust.edu.cn}}
+\ (corresponding author)\par}
+\end{center}
+\begin{abstract}
+Finnegan Norris's earlier draft states a joint equidistribution of
+descent tops and right-to-left maximum values for $2314$- and
+$3124$-avoiders and lists Burstein's classification for length four
+using results of other authors.
+The last entry is the smallest right-to-left maximum. We give another
+proof of the resulting weaker equidistribution of descent tops and the
+last entry. It uses maximum insertion and a signed linear map on compositions.
+We also give a self-contained Lean~4 proof of the full classification,
+including proofs of five known equivalences and separating counts for
+all pairs in different classes.
+\end{abstract}
+
+\section{The classification and a last-entry refinement}
+
+Write $[n]=\{1,\ldots,n\}$, and let $\Av_n(q)$ consist of the permutations
+of $[n]$ with no subsequence in the same relative order as $q$. Thus
+an occurrence uses increasing indices, with all pairwise comparisons
+matching those in $q$. For $w=w_1\cdots w_n$ put
+\[
+ T(w)=\{w_i:1\le i<n,\ w_i>w_{i+1}\},\qquad
+ U(w)=\{w_i:1\le i<n,\ w_i<w_{i+1}\}.
+\]
+These are the sets of descent tops and ascent bottoms. For $n>0$ put
+$e(w)=w_n$. Each value other than $e(w)$ starts exactly one comparison, so
+\begin{equation}\label{eq:partition}
+ [n]=T(w)\sqcup U(w)\sqcup\{e(w)\}.
+\end{equation}
+For example, $w=31524$ gives $T=\{3,5\}$, $U=\{1,2\}$ and $e=4$.
+
+\begin{theorem}\label{thm:joint}
+For every $n\ge1$, $S\subseteq[n]$ and $r\in[n]$,
+\[
+ \#\{w\in\Av_n(2314):T(w)=S,\ e(w)=r\}
+ =
+ \#\{w\in\Av_n(3124):T(w)=S,\ e(w)=r\}.
+\]
+Consequently $(T,U)$ has the same distribution on both classes for every
+$n\ge0$.
+\end{theorem}
+
+Let $N_q(n,S)=\#\{w\in\Av_n(q):T(w)=S\}$. Write $p\sim q$ when
+$N_p(n,S)=N_q(n,S)$ for all $n\ge0$ and $S\subseteq[n]$.
+This is Burstein's Destop-Wilf equivalence~\cite[pp.~1--2]{B}.
+Indeed, a statistic-preserving bijection restricts to bijections of
+the fibers. Conversely, matching words of equal lexicographic rank in each
+fiber and taking the disjoint union gives a bijection, with inverse given
+by matching equal ranks in the other direction.
+Theorem~\ref{thm:joint} yields $2314\sim3124$ directly and
+$2431\sim3241$ by complementing the values in~\eqref{eq:partition}.
+
+\begin{theorem}[Burstein's Conjecture~11 {\cite[p.~13]{B}}]\label{thm:class}
+The non-singleton classes of $\sim$ in $\mathfrak S_4$ are precisely
+\[
+ \{1243,3412\},\quad \{1423,2413\},\quad \{2143,3421\},\quad
+ \{2314,3124\},\quad \{2431,3142,3241,4132\}.
+\]
+The remaining twelve patterns are singletons.
+\end{theorem}
+
+\subsection{Relation to earlier work}\label{sec:prior}
+
+For a word $w$ let $M(w)$ consist of the values $w_i$ larger than every
+entry to their right. Put
+\[
+ C_q(n,S,F)=\#\{w\in\Av_n(q): T(w)=S,\ M(w)=F\}.
+\]
+In a December 2026 draft, Norris~\cite[Theorem~1]{N} states the stronger
+statement $C_{2314}(n,S,F)=C_{3124}(n,S,F)$ for every $n\ge0$ and
+$S,F\subseteq[n]$. For $n>0$, the last entry belongs to $M(w)$, and
+every other member exceeds it. Hence $e(w)=\min M(w)$, as used in
+\cite[Corollary~3]{N}. In particular,
+\[
+ \#\{w\in\Av_n(q):T(w)=S,\ e(w)=r\}
+ =\sum_{\substack{\varnothing\ne F\subseteq[n]\\ \min F=r}} C_q(n,S,F).
+\]
+Summing Norris's equality therefore yields Theorem~\ref{thm:joint}.
+The refinement is strict even within either avoidance class. The words
+$1432$ and $3142$ both have $T=\{3,4\}$ and $e=2$, whereas their sets
+$M$ are $\{2,3,4\}$ and $\{2,4\}$, respectively.
+
+Norris also treats $3241$ and $2431$ with right-to-left minima
+\cite[Corollary~3]{N} and lists exactly the classes in
+Theorem~\ref{thm:class} \cite[Corollary~4]{N}. His classification uses
+results of Zhou, Zang and Yan, Dong, Liu and Zhao, and Zhang and Zhao,
+together with separating counts through length eight.
+
+Norris reads the values in decreasing order, reduces the enumeration to
+fillings of Ferrers shapes and uses two changes of variables on series
+in noncommuting letters. Our proof in Sections~\ref{sec:grow}
+and~\ref{sec:operators} inserts values in increasing order. It imposes
+required tops by closing gaps, keeps a flag for the word end and
+compares the two insertion rules on finite sums of compositions.
+It does not use Norris's theorem. The algebra is closely related, as
+we explain after Lemma~\ref{lem:inter}.
+
+The Lean file \texttt{BursteinConjecture.lean} in the
+\texttt{formal-papers} repository~\cite{DM} defines
+\texttt{PatternPerm.BursteinDestopConjecture} for distinct patterns
+of length four. It proves structural properties of the five proposed
+classes, including their pairwise disjointness, and separates $1243$
+from $2143$ at length four. Its witness uses the zero-based label set
+$\{1,3\}$, corresponding to $\{2,4\}$ here. Its general implication from common
+membership to equivalence takes the conjecture as a hypothesis.
+Our Lean development uses its own definitions and imports no code from that
+repository. It proves both directions for all pairs, including the
+diagonal, and supplies proofs of the five equivalences cited in
+Section~\ref{sec:class}. Our contribution is the alternative argument
+and a self-contained formal proof. We make no claim of priority.
+
+\section{Growing a permutation with prescribed comparisons}\label{sec:grow}
+
+Throughout the proof of Theorem~\ref{thm:joint}, side $A$ uses $p=231$
+and side $B$ uses $p=312$. We avoid the pattern $p4$ obtained by
+appending a new maximum. A gap has \emph{position} $k$ if $k$ letters lie
+to its left. For a current avoider $w$, write $a=a_1\cdots a_\ell$ for
+its longest prefix avoiding $p$, called the active prefix.
+The legal positions for inserting $N=|w|+1$ are precisely $0,\ldots,\ell$.
+Indeed, a new occurrence of $p4$ would have to end in $N$ with an
+occurrence of $p$ to its left. Deleting the maximum preserves avoidance,
+so every avoider has exactly one history of legal insertions from the
+empty word.
+
+\subsection{Closing gaps}
+
+Fix $r\in[n]$ and $D\subseteq[n]\setminus\{r\}$. Our first count imposes
+$D\subseteq T(w)$ and $e(w)=r$. Insert the values $1,\ldots,n$ in turn.
+A gap is \emph{available} if it is legal and open. The initial gap is
+open. An insertion splits a gap in two. Its left half stays open, and
+the instruction for the new value specifies the status of its right
+half. A closed gap stays closed immediately after the value that created it.
+\begin{center}
+\begin{tabular}{@{}cllc@{}}
+\toprule
+Instruction & New value & Permitted available gaps & Right half\\
+\midrule
+$*$ & outside $D\cup\{r\}$ & any & open\\
+$d$ & in $D$ & any except the word end & closed\\
+$z$ & equal to $r$ & only the word end & closed\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $b=1$ for $*$ and $b=0$ for $d,z$. The new right half is always
+legal. The prefix immediately before $N$ avoids $p$, and neither $231$
+nor $312$ ends with its largest letter.
+
+When $x$ is inserted, any right neighbor is smaller than $x$. The first
+subsequent insertion immediately after $x$ gives it a larger neighbor,
+as does every later replacement of that neighbor. Thus $x$ is a final
+descent top exactly when it starts with a right neighbor and the gap
+after $x$ is never used. Likewise, $x$ is last exactly when it is born
+last and that gap is never used. The unique insertion history therefore
+satisfies the instructions exactly for the desired words. In particular,
+every closed gap with a right neighbor is a descent.
+
+\subsection{The state}
+
+List the available positions as $0=k_0<k_1<\cdots<k_m$. The
+\emph{rank} of position $k_t$ is $t$. Set $f=\ind{k_m=|w|}$.
+The rightmost available gap may lie strictly inside the active prefix,
+or the active prefix may end before the word does. The flag $f$ records
+whether insertion at the actual word end is possible.
+
+For $0<t<m$ put $t$ in a set $I$ of breaks according to the following
+rules.
+\[
+ \begin{array}{ll}
+ A:& t\in I\ \Longleftrightarrow\
+      a_i<a_j\ \text{for every }1\le i\le k_t<j\le\ell,\\[2pt]
+ B:& t\in I\ \Longleftrightarrow\ a_{k_t}<a_{k_t+1}.
+ \end{array}
+\]
+The consecutive differences in the increasing list $\{0,m\}\cup I$
+form a composition $\alpha$ of $m$. For $m=0$ this is the empty
+composition. The state is $(\alpha,f)$. In particular, the composition
+records distances in ranks, so the physical lengths of runs of closed
+gaps do not enter the state.
+
+For instance, on side $A$ take $132$ and $312$ with all gaps open.
+Both have $T=\{3\}$ and four available gaps. Their break sets are
+$\{1\}$ and $\varnothing$, respectively. Inserting $4$ at rank one
+gives $1432$ and $3412$, whose active prefixes are $1432$ and $34$.
+Thus the number of available gaps and the descent-top set alone do not
+determine the effect of insertion at a fixed rank.
+
+\begin{lemma}[Update of the state]\label{lem:update}
+Insert at rank $t$. Count the left half of the selected gap as the old
+gap. The old gaps that remain available have ranks $0,\ldots,h$, where
+\begin{equation}\label{eq:h}
+\begin{aligned}
+ A:\quad h&=\begin{cases}
+ m & t\in\{0,m\}\cup I,\\
+ t & \text{otherwise},
+ \end{cases}\\
+ B:\quad h&=\min\bigl(\{j\in I:j>t\}\cup\{m\}\bigr).
+\end{aligned}
+\end{equation}
+The new state on either side is given by
+\begin{equation}\label{eq:update}
+\begin{aligned}
+ m'&=h+b, & I'&=\{j\in I:j<t\}\cup\bigl(\{t\}\cap(0,m')\bigr),\\
+ f'&=f\,\ind{h=m}\,\ind{t<m\ \mathrm{or}\ b=1}.
+\end{aligned}
+\end{equation}
+Instruction $z$ requires $f=1$ and $t=m$ together, while $d$ excludes
+exactly that case.
+\end{lemma}
+
+\begin{proof}
+Put $k=k_t$. If a prefix of $w$ already contains $p$, the corresponding
+extended prefix still contains it. Thus the new active prefix ends no
+later than the end of $a$ with $N$ inserted. Within this extended word
+every occurrence of $p$ must use $N$. We analyze only this region.
+
+\smallskip\noindent
+\emph{Side $A$.}
+A new $231$ exists precisely when $a_i>a_j$ for some $i\le k<j\le\ell$.
+If so, let $x=\max(a_1,\ldots,a_k)$. Then $a_{k+1}<x$, since otherwise
+$x,a_{k+1},a_j$ would already form a $231$ in $a$. Hence the new active
+prefix in this case is exactly $a_1\cdots a_kN$. In the absence of such
+an inversion the whole extended word remains active. A cut at $t=m$
+can shorten the active prefix without losing any available gap. This
+gives~\eqref{eq:h} on side $A$.
+
+Every earlier break survives because we add a maximum on its right
+and at most discard a suffix. At an earlier nonbreak the same argument
+with $x$ shows that the first letter to its right witnesses an inversion,
+and that letter survives. The selected gap becomes a break if internal,
+since its surviving old right part is either empty or entirely above its
+left part. No later internal gap can be a break, as $N$ lies on its left.
+
+\smallskip\noindent
+\emph{Side $B$.}
+A new $312$ requires an increasing pair to the right of $N$. The first
+letter completing any such pair already completes an adjacent ascent,
+since all the preceding letters on that side are decreasing.
+If $a_j<a_{j+1}$ is the first ascent with $k<j<\ell$, the new active
+prefix is $a_1\cdots a_kN a_{k+1}\cdots a_j$. The gap after $a_j$
+is open because it is an ascent, and remains legal. If it is the
+rightmost available gap, all old available gaps survive, just as when
+there is no such ascent. This proves the minimum rule in~\eqref{eq:h}.
+Earlier comparisons are unchanged. The left half of the selected gap
+is an ascent if internal. From $N$ to the end of the retained prefix
+the letters decrease, so there are no further internal breaks.
+
+\smallskip
+On both sides we insert one extra available gap after rank $t$ exactly
+when $b=1$. This proves the formulas for $m'$ and $I'$. An end that is
+illegal or closed cannot become available again, since an old occurrence
+persists and a closed end cannot be used. If $f=1$, truncation with
+$h<m$ loses the end. When $h=m$, the only way to lose it is to insert
+there and close the new right half. This proves the flag formula,
+including the case $m=0$.
+\end{proof}
+
+\section{Comparing the two insertion rules}\label{sec:operators}
+
+\subsection{Transitions on compositions}
+
+For $m\ge1$ let $V_m$ be the free abelian group with basis the compositions
+of $m$. We add the output basis vectors over insertion choices, counting
+repeated outputs with multiplicity. Operators act from right to left.
+For a composition $\alpha=(a_1,\ldots,a_s)$ with last part $k=a_s$ define
+\begin{align*}
+ X\alpha&=(a_1,\ldots,a_s,1),&
+ Y\alpha&=(a_1,\ldots,a_{s-1},k+1),\\
+ P\alpha&=\sum_{i=1}^{s}(a_1,\ldots,a_{i-1},a_i+\cdots+a_s),&
+ R\alpha&=\sum_{i=0}^{k-1}(a_1,\ldots,a_{s-1},i,k-i).
+\end{align*}
+In $R$ omit the zero part when $i=0$, keeping the term $\alpha$.
+Thus $X,Y$ raise the size by one, while $P,R$ preserve it.
+For $0<j<m$ let $\alpha|_j$ be the composition of $j$ with precisely the
+breaks of $\alpha$ strictly below $j$. On basis elements put
+\[
+ D_j\alpha=\ind{j\in I}\,\alpha|_j,\qquad
+ E_j\alpha=\ind{j\notin I}\,\alpha|_j.
+\]
+Extend all six operators linearly.
+
+\begin{lemma}\label{lem:table}
+Temporarily allow every available gap, ignoring the end restriction
+and the output flag. For $m>0$ the sums of outputs grouped by $h$
+in~\eqref{eq:h} are
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c}
+\toprule
+ \text{Group} & A & B\\
+\midrule
+ h=m,\ b=0 & P+\id & R+\id\\
+ h=m,\ b=1 & PX & YR+X\\
+ h=j,\ 0<j<m & X^b E_j & Y^b R D_j\\
+\bottomrule
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+On side $A$, choosing $t=0$ or a break keeps the parts up to $t$,
+merges the remaining parts, then adds $b$ to the last part. This gives
+$Y^bP$. Rank $m$ separately contributes $X^b$. For $b=1$ we have
+$YP+X=PX$, by distinguishing whether the appended part is merged
+with any earlier part. If $h=j<m$, the only choice is $t=j$ at a
+nonbreak. We truncate and append a part of size one if $b=1$.
+
+On side $B$, for each part with endpoints $s$ and $j$, exactly the ranks
+$s\le t<j$ in that part give $h=j$. Truncate at $j$ and split the last
+part at $t$, leaving it intact for $t=s$. Then increase its final part
+by $b$. For $j<m$ this gives $Y^b R D_j$. The last part gives $Y^bR$,
+to which rank $m$ contributes another $X^b$.
+\end{proof}
+
+\subsection{A signed map}
+
+The two columns in Lemma~\ref{lem:table} suggest exchanging the operation
+of merging a suffix with that of splitting the last part. We will do
+this while preserving the sum of all coefficients. The definitions give
+\begin{equation}\label{eq:ops}
+ RX=X,\qquad RY=YR+X,\qquad PY=YP,\qquad PX=YP+X.
+\end{equation}
+Indeed, a final part of size one admits only the trivial split, and
+lengthening a part permits just one extra split, with final part one.
+Merging a suffix commutes with lengthening the last part, and the last
+identity was used above. Since every term of $(R-\id)\alpha$ has
+strictly more parts than $\alpha$, $(R-\id)^m=0$ on $V_m$. Thus
+\[
+ R^{-1}=\sum_{i=0}^{m-1}(-1)^i(R-\id)^i.
+\]
+
+To match the full groups for $b=0$ we want $JP=RJ$. For the
+truncations we would like $JX=YJ$. These two requirements would force
+\[
+ JYP=JPX-JX=RJX-JX=(YR+X-Y)J.
+\]
+Using $JP=RJ$ at the smaller size suggests factoring the right side
+as $\bigl(Y+(X-Y)R^{-1}\bigr)JP$. Accordingly set $J_1=\id$ on $V_1$
+and define $J_m:V_m\to V_m$ recursively, suppressing size indices, by
+\begin{equation}\label{eq:J}
+ JX=YJ,\qquad JY=YJ+(X-Y)R^{-1}J .
+\end{equation}
+Every composition of size at least two arises uniquely by $X$ or $Y$
+according as its last part is one or larger. Thus these equations define
+$J$. If $\epsilon$ sums the coefficients, then $\epsilon J=\epsilon$
+by induction, since $\epsilon X=\epsilon Y=\epsilon$. Cancellation is
+essential to this description. For example,
+\[
+ J(1,2)=(1,2)+(2,1)-(1,1,1).
+\]
+
+\begin{lemma}\label{lem:inter}
+The maps $J_m$ satisfy
+\begin{equation}\label{eq:inter}
+ JP=RJ,\qquad D_jJ=R^{-1}JE_j\quad(0<j<m).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the first identity the base case $m=1$ is immediate. Assuming it on
+$V_m$, use~\eqref{eq:ops} and~\eqref{eq:J} to obtain
+\begin{align*}
+ JPX &= JYP+JX=(YR+X-Y)J+YJ=RYJ=RJX,\\
+ JPY &= JYP=(YR+X-Y)J,\\
+ RJY &= RYJ+(RX-RY)R^{-1}J=(YR+X-Y)J.
+\end{align*}
+Here $RX-RY=-YR$. This covers both ways to reach $V_{m+1}$.
+
+For the second identity use induction again, starting with no indices
+at size one. On inputs of size $m+1$, the index $j=m$ satisfies
+$D_mX=E_mY=\id$ and $D_mY=E_mX=0$. Hence $D_mJX=0$ and
+$D_mJY=R^{-1}J$, as required. For $j<m$ both extensions preserve
+the status of $j$ and the truncation there. Thus
+$D_jX=D_jY=D_j$ and $E_jX=E_jY=E_j$. Applying $D_j$ in~\eqref{eq:J}
+kills the correction term, reducing both cases to the hypothesis on $V_m$.
+\end{proof}
+
+\paragraph{Comparison with Norris's second change of variables.}
+This observation is separate from the proof and the Lean statements.
+Encode $(a_1,\ldots,a_s)$ by concatenating $x^{a_i-1}y$ for
+$i=s,s-1,\ldots,1$. The empty composition gives the empty word $1$,
+and $(1)$ gives $y$. On positive sizes, $X$ prefixes $y$ and $Y$
+prefixes $x$. In Norris's notation~\cite[Sections 5 and 7]{N}, the
+first $y$ of a nonempty word $w$ occurs at $h(w)=a_s$.
+The operator called $J$ there is our $R$. Indeed, replacing the first
+$i$ letters by $x^{i-1}y$ for $1\le i\le a_s$ replaces $a_s$ by
+$(a_s-i,i)$, omitting a zero part. The same prefix replacement summed
+over all $i$ with $w_i=y$ merges each possible suffix, giving $P$.
+Hence Norris's $K_*$, with its extra initial $x$, is $YP$.
+
+Norris's $\Psi$ fixes $1$ and $y$, since his $K_*$ and his $J$ both
+vanish on $1$. Its recursion therefore becomes, writing $Q$ for
+$\Psi$ in composition coordinates and taking inputs of positive size,
+\[
+ QY=XQ,\qquad QX=XQ+YPQ-XQR.
+\]
+Our $J$ satisfies $JQ=\id$ in size one. If this holds at size $m\ge1$, then $JQY=YJQ=Y$ and,
+using $JYP=(YR+X-Y)J$ from Lemma~\ref{lem:inter},
+\[
+ JQX=YJQ+(YR+X-Y)JQ-YJQR=Y+(YR+X-Y)-YR=X.
+\]
+This proves the assertion by induction. Each degree has finite rank,
+so the two integer matrices are inverses, as one sees over the rationals.
+
+\subsection{Restoring the word end}
+
+Let $V_0$ have the empty composition as its sole basis element, and set
+$J_0=\id$. Take two copies of $\bigoplus_{m\ge0}V_m$, one for each
+flag, and apply $J$ separately in each. For $c\in\{*,d,z\}$ let $A_c$
+and $B_c$ be the actual insertion operators, including all restrictions
+and the new flag from Lemma~\ref{lem:update}. The formulas define these
+operators on every basis state, whether or not it is reached from the
+empty word.
+
+\begin{lemma}\label{lem:transfer}
+For each instruction $c$ one has
+\begin{equation}\label{eq:transfer}
+ JA_c=B_cJ.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $m>0$ the two full groups of Lemma~\ref{lem:table} satisfy
+\[
+ J(P+\id)=(R+\id)J,\qquad
+ JPX=RJX=RYJ=(YR+X)J.
+\]
+For $0<j<m$, Lemma~\ref{lem:inter} gives
+\[
+ JX^bE_j=Y^bJE_j=Y^b R D_jJ.
+\]
+Every truncated group sets the flag to zero. For $b=1$ the full group
+preserves the input flag, proving~\eqref{eq:transfer} for $*$.
+
+For $b=0$ and $f=0$, instruction $d$ takes all choices and $z$ takes
+none. If $f=1$, rank $m$ is the actual end. On both sides its contribution
+is the identity on compositions with a change of flag from one to zero.
+Instruction $z$ takes precisely this term. Instruction $d$ removes it
+from the full group, leaving the other full terms at flag one and
+retaining all truncated groups. Isolating this identity term commutes
+with $J$. No such isolation is needed for the open insertion $*$.
+
+If $m=0$, rank zero is the sole choice and is the word end exactly when
+$f=1$. On either side, whenever permitted, $b=0$ gives the empty
+composition at flag zero and $b=1$ gives $(1)$ at flag $f$. Both
+$J_0$ and $J_1$ are identities.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:joint}]
+Start on each side with the empty composition at flag one. By
+\eqref{eq:transfer}, after any sequence of instructions the state vector
+on side $B$ is $J$ applied to that on side $A$. Since
+$\epsilon J=\epsilon$, their totals agree. By Section~\ref{sec:grow},
+for all $r\in[n]$ and $D\subseteq[n]\setminus\{r\}$ this gives
+$H_{2314}(D,r)=H_{3124}(D,r)$, where
+\[
+ H_q(D,r)=\#\{w\in\Av_n(q):D\subseteq T(w),\ e(w)=r\}.
+\]
+
+When $r\in S$ neither class contributes. Otherwise the count with
+$T(w)=S$ and $e(w)=r$ is
+\[
+ \sum_{S\subseteq D\subseteq[n]\setminus\{r\}}(-1)^{|D|-|S|}H_q(D,r).
+\]
+Indeed, each word with $T(w)\supseteq S$ and $e(w)=r$ contributes
+$(1-1)^{|T(w)\setminus S|}$, equal to one for $T(w)=S$ and zero
+otherwise. This proves the equality of exact counts. Equation~\eqref{eq:partition}
+then gives the joint distribution of $(T,U)$. At length zero the unique
+empty permutation has $T=U=\varnothing$ and no last entry.
+\end{proof}
+
+\section{The equivalence classes in length four}\label{sec:class}
+
+\subsection{Equivalences within the proposed classes}
+
+Let $c_n(x)=n+1-x$ on $[n]$, extended entrywise to words and by direct
+image to sets. It is an involution that reverses comparisons while
+preserving positions. Hence for $p\in\mathfrak S_4$ we have
+\[
+ w\in\Av_n(p)\ \Longleftrightarrow\ c_nw\in\Av_n(c_4p),\qquad
+ T(c_nw)=c_n(U(w)).
+\]
+The image $c_n(U(w))$ is obtained by relabeling each element.
+The $T$ marginal of Theorem~\ref{thm:joint} gives $2314\sim3124$.
+The $U$ marginal, together with $c_4(2314)=3241$ and $c_4(3124)=2431$,
+gives $3241\sim2431$.
+
+For the other five equivalences we use the following results, in each
+case retaining only the descent-top set.
+Zhang and Zhao~\cite[Theorems 1.2 and 1.3]{ZZ} give, respectively,
+\[
+ 2143\sim3421,\qquad 1243\sim3412.
+\]
+Their bijections also preserve ascent tops and reverse the word of peak
+values. A different bijection for the first pair is due to Dong, Liu
+and Zhao~\cite[Theorem 1.1]{DLZ}. The joint equidistributions of
+Zhou, Zang and Yan~\cite[Theorems 1.4--1.6]{ZZY}, as stated in
+Burstein~\cite[Theorem 18, p.~15]{B}, give
+\[
+ 3142\sim3241,\qquad 3142\sim4132,\qquad 2413\sim1423.
+\]
+In each statement the descent-top set is one coordinate, so summing
+over the other coordinates suffices. At lengths below four avoidance
+is automatic. Transitivity now connects each proposed class.
+
+\subsection{Separating the classes}
+
+Choose the lexicographically first pattern of each class. The five
+non-singleton classes give $1243$, $1423$, $2143$, $2314$ and $2431$.
+The twelve other representatives are
+\[
+ 1234,\ 1324,\ 1342,\ 1432,\ 2134,\ 2341,\ 3214,\ 4123,\ 4213,\ 4231,\ 4312,\ 4321.
+\]
+If $T(p)\ne T(q)$ then $N_p(4,T(p))=N_q(4,T(p))-1$, since avoiding a
+four-letter pattern at length four deletes just that pattern. The only
+repeated top sets among the seventeen representatives occur in the groups
+\[
+\begin{array}{c@{\qquad}l}
+ \{4\}   &1243,\ 1342,\ 1423,\ 2341,\ 4123\\
+ \{3\}   &1324,\ 2314\\
+ \{3,4\} &1432,\ 2431,\ 4231,\ 4312\\
+ \{2,4\} &2143,\ 4213 .
+\end{array}
+\]
+Thus $\binom{17}{2}-\binom52-\binom42-2=118$ pairs are separated
+at length four. Table~\ref{tab:sep} separates all eighteen remaining pairs.
+
+\begin{table}[t]
+\centering
+\caption{Separating counts when $T(p)=T(q)$. Each digit of $S$
+denotes one value, so $468$ denotes $\{4,6,8\}$. The last two columns
+give $N_p(n,S)$ and $N_q(n,S)$.}\label{tab:sep}
+\medskip
+\setlength{\tabcolsep}{13pt}
+\begin{tabular}{@{}cccrrr@{}}
+\toprule
+$p$ & $q$ & $n$ & $S$ & $N_p$ & $N_q$\\
+\midrule
+1243 & 1342 & 6 & 46 & 41 & 40\\
+1243 & 1423 & 6 & 46 & 41 & 40\\
+1243 & 2341 & 6 & 46 & 41 & 40\\
+1243 & 4123 & 8 & 468 & 325 & 323\\
+1342 & 1423 & 7 & 467 & 195 & 197\\
+1342 & 2341 & 6 & 56 & 60 & 61\\
+1342 & 4123 & 6 & 46 & 40 & 41\\
+1423 & 2341 & 6 & 56 & 60 & 61\\
+1423 & 4123 & 6 & 46 & 40 & 41\\
+2341 & 4123 & 6 & 46 & 40 & 41\\
+\midrule
+1324 & 2314 & 6 & 56 & 85 & 84\\
+\midrule
+1432 & 2431 & 6 & 456 & 57 & 56\\
+1432 & 4231 & 7 & 4567 & 119 & 120\\
+1432 & 4312 & 8 & 4678 & 574 & 576\\
+2431 & 4231 & 6 & 456 & 56 & 57\\
+2431 & 4312 & 6 & 456 & 56 & 57\\
+4231 & 4312 & 7 & 4567 & 120 & 119\\
+\midrule
+2143 & 4213 & 6 & 246 & 7 & 6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here is a finite recursion to reproduce the table. Start with an empty
+prefix and unused set $[n]$. For each unused $y$, append it, removing
+it from the unused set in that branch. If the prefix previously ended
+in $x$, take the branch only when
+\[
+ (x>y)\quad\Longleftrightarrow\quad (x\in S).
+\]
+When the unused set is empty, discard the word if its last letter
+belongs to $S$. These tests impose precisely $T=S$, with each qualifying
+word reached once. For a completed word let $i_x$ be the position of
+$x$. Test each $v_1<v_2<v_3<v_4$ in $[n]$ for
+\[
+ i_{v_{p_1}}<i_{v_{p_2}}<i_{v_{p_3}}<i_{v_{p_4}} .
+\]
+Count the word once for $p$ if every test fails, and likewise for $q$.
+An occurrence has a unique increasing list of its four values, so these
+tests are exhaustive. Each count uses at most $8!$ complete words
+and at most $\binom84$ tests per word. For instance, the first row
+starts with $69$ permutations having top set $\{4,6\}$. Of these, $28$
+contain $1243$ and $29$ contain $1342$, giving the counts $41$ and $40$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:class}]
+The five displayed classes and the twelve singletons account for
+$4\cdot2+4+12=24$ distinct patterns. Two patterns in the same class are
+equivalent by the preceding equivalences. Two patterns from different
+classes inherit the unequal counts of their respective representatives
+at the same $(n,S)$. Thus the classes are exact.
+\end{proof}
+
+\section{The formal proof}
+
+The Lean~4 namespace \texttt{P8} uses \texttt{IsPerm} for list
+permutations of $1,\ldots,n$ and \texttt{Avoid} to exclude a sublist
+matching the pattern in length and all pairwise strict comparisons.
+Indices start at zero. The predicates \texttt{T} and \texttt{U} test
+adjacent entries, \texttt{Last} tests the last value, and \texttt{InBox}
+restricts labels to $[n]$. Exact fibers require agreement at every label.
+The assertion \texttt{Equip} gives mutually inverse maps between fibers.
+
+Theorem \texttt{P8.marked} imposes required tops and a fixed last entry.
+The operators act by transposition on integer-valued test functions.
+For example, \texttt{P8.M.step\_jv} expresses
+$A_c^{\mathsf T}J^{\mathsf T}=J^{\mathsf T}B_c^{\mathsf T}$.
+The proof sums over truncations, while \texttt{P8.Slice.per\_j}
+transposes the second identity in~\eqref{eq:inter} for each $j=k+1$,
+with $k$ possible internal ranks. Finite cancellation one label at a
+time yields \texttt{P8.joint}, the last-entry assertion.
+Applying \texttt{P8.joint\_TU} gives the joint assertion including the
+empty word. Theorem \texttt{P8.Scope.preserveTogether} combines fibers
+into a bijection preserving $T$, $U$ and the optional last entry.
+The marginal and complement steps are \texttt{P8.both\_marginals},
+\texttt{P8.complement} and \texttt{P8.marked\_complement}.
+
+Theorems \texttt{P8.zhangZhao} and \texttt{P8.zhouZangYan} reprove
+the five known descent-top projections using the block decomposition of
+Zhou, Zang and Yan~\cite{ZZY} and its modification by Zhang and
+Zhao~\cite[Section~2]{ZZ}. The first matches records of maximum deletions.
+The second reorders blocks below successive thresholds and uses reversal
+and complementation.
+
+The bound $4\le n\le8$ applies only to \texttt{P8.separation}, which
+supplies unequal exact counts for all $\binom{24}{2}-4-\binom42=266$
+unordered pairs in different classes. Theorem \texttt{P8.classification}
+proves Theorem~\ref{thm:class} for all lengths and all descent-top sets.
+Theorem \texttt{P8.Scope.burstein11} gives its equivalent formulation
+via a descent-top-preserving bijection at each length. These results
+concern ordinary permutations. The shape-Wilf extensions
+\cite[Conjectures 16 and 17]{B} are outside this scope.
+
+\paragraph{Contributions and AI assistance.}
+% 由 Bowen Zuo 提供思路、决策和方法，AI 负责撰写代码等工作
+Bowen Zuo provided the ideas and methods and made the decisions.
+AI was responsible for writing code and related tasks. OpenAI Codex
+(GPT-6.3 Astra) assisted with mathematical derivations and their
+verification, Lean formalization, enumeration and manuscript drafting.
+Bowen Zuo discussed the approach with GPT and coordinated the research.
+Xiaojuan Luo oversaw the research direction.
+Both authors take responsibility for the entire paper.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{B}
+A.~Burstein,
+Distribution of sets of descent tops and descent bottoms on restricted
+permutations, \emph{Discrete Math. Theor. Comput. Sci.} \textbf{26}
+(2025), no.~1, article~8. \arxiv{2306.08065v6}.
+
+\bibitem{DLZ}
+Y.~Dong, L.~L.~Liu and T.~Zhao,
+Descent tops and pinnacles on $2143$- and $3421$-avoiding permutations,
+preprint (2026). \arxiv{2610.01077v1}.
+
+\bibitem{DM}
+Google DeepMind, \emph{formal-papers},
+\href{https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Combinatorics/PermutationPattern/BursteinConjecture.lean}{\path{PaperLib/Combinatorics/PermutationPattern/BursteinConjecture.lean}},
+commit \texttt{a83cc06f548cf3e81555fba2de928e8d66fbe8e5}.
+
+\bibitem{N}
+Finnegan Norris,
+A joint equidistribution theorem for the patterns $2314$ and $3124$, and
+two cases of a conjecture of Burstein, draft, December 2026.
+\href{https://github.com/12fn/descent-tops-2314-3124/blob/da0b9401e13bc8c4e5bcde0f14cc1102d56be2e6/paper/paper.tex}{\path{12fn/descent-tops-2314-3124}, \path{paper/paper.tex}},
+commit \texttt{da0b9401e13bc8c4e5bcde0f14cc1102d56be2e6} (22 December 2026).
+
+\bibitem{ZZ}
+Z.-R.~Zhang and H.~Zhao,
+Two refined Wilf-equivalences for patterns of length $4$ and a conjecture
+on Dumont permutations of the first kind, preprint (2026).
+\arxiv{2610.30975v1}.
+
+\bibitem{ZZY}
+R.~D.~P.~Zhou, Y.~Zang and S.~H.~F.~Yan,
+Further refinements of Wilf-equivalence for patterns of length $4$,
+\emph{J. Combin. Theory Ser.~A} \textbf{204} (2024), article~105863.
+\href{https://doi.org/10.1016/j.jcta.2024.105863}{\texttt{doi:10.1016/j.jcta.2024.105863}}.
+\end{thebibliography}
+\end{document}
