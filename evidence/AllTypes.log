@@ -1,0 +1,2408 @@
+P8.Word : Type
+'P8.Word' does not depend on any axioms
+P8.Labels : Type
+'P8.Labels' does not depend on any axioms
+P8.IsPerm (n : ℕ) (w : P8.Word) : Prop
+'P8.IsPerm' does not depend on any axioms
+P8.InBox (n : ℕ) (S : P8.Labels) : Prop
+'P8.InBox' does not depend on any axioms
+P8.SameOrder (u q : P8.Word) : Prop
+'P8.SameOrder' depends on axioms: [propext]
+P8.Avoid (w q : P8.Word) : Prop
+'P8.Avoid' depends on axioms: [propext]
+P8.T (w : P8.Word) (x : ℕ) : Prop
+'P8.T' does not depend on any axioms
+P8.U (w : P8.Word) (x : ℕ) : Prop
+'P8.U' does not depend on any axioms
+P8.Last (w : P8.Word) (x : ℕ) : Prop
+'P8.Last' does not depend on any axioms
+P8.Equip (A B : Type) : Prop
+'P8.Equip' does not depend on any axioms
+P8.Fiber (n : ℕ) (q : P8.Word) (P : P8.Word → Prop) : Type
+'P8.Fiber' depends on axioms: [propext]
+P8.SameDistribution (s : P8.Word → P8.Labels) (p q : P8.Word) : Prop
+'P8.SameDistribution' depends on axioms: [propext]
+P8.DT (p q : P8.Word) : Prop
+'P8.DT' depends on axioms: [propext]
+P8.AB (p q : P8.Word) : Prop
+'P8.AB' depends on axioms: [propext]
+P8.big : List (List P8.Word)
+'P8.big' does not depend on any axioms
+P8.Together (p q : P8.Word) : Prop
+'P8.Together' does not depend on any axioms
+P8.leftPattern : P8.Word
+'P8.leftPattern' does not depend on any axioms
+P8.rightPattern : P8.Word
+'P8.rightPattern' does not depend on any axioms
+P8.MarkedTarget : Prop
+'P8.MarkedTarget' depends on axioms: [propext]
+P8.JointTarget : Prop
+'P8.JointTarget' depends on axioms: [propext]
+P8.MarginalsTarget : Prop
+'P8.MarginalsTarget' depends on axioms: [propext]
+P8.compl (n : ℕ) (w : P8.Word) : P8.Word
+'P8.compl' does not depend on any axioms
+P8.ComplementTarget : Prop
+'P8.ComplementTarget' depends on axioms: [propext]
+P8.ComplementPairTarget : Prop
+'P8.ComplementPairTarget' depends on axioms: [propext]
+P8.ZhangZhaoTarget : Prop
+'P8.ZhangZhaoTarget' depends on axioms: [propext]
+P8.ZhouZangYanTarget : Prop
+'P8.ZhouZangYanTarget' depends on axioms: [propext]
+P8.Exact (n : ℕ) (p : P8.Word) (S : P8.Labels) (k : ℕ) : Prop
+'P8.Exact' depends on axioms: [propext]
+P8.SeparationTarget : Prop
+'P8.SeparationTarget' depends on axioms: [propext]
+P8.ClassificationTarget : Prop
+'P8.ClassificationTarget' depends on axioms: [propext]
+P8.mem_box {w : P8.Word} {n x : ℕ} (hw : P8.IsPerm n w) : x ∈ w ↔ 1 ≤ x ∧ x ≤ n
+'P8.mem_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.comp_perm {w : P8.Word} {n : ℕ} (hw : P8.IsPerm n w) : P8.IsPerm n (P8.compl n w)
+'P8.comp_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.comp_comp {w : P8.Word} {n : ℕ} (hw : P8.IsPerm n w) : P8.compl n (P8.compl n w) = w
+'P8.comp_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.reverse_cmp {n : ℕ} {w : P8.Word} (h : ∀ x ∈ w, x ≤ n) {i j : ℕ} (hi : i < List.length w) (hj : j < List.length w) :
+  (P8.compl n w)[i]?.getD 0 < (P8.compl n w)[j]?.getD 0 ↔ w[j]?.getD 0 < w[i]?.getD 0
+'P8.reverse_cmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.comp_order {n : ℕ} {w p v : P8.Word} (hw : P8.IsPerm n w) (hp : P8.IsPerm 4 p) (hv : List.Sublist v w) :
+  P8.SameOrder (P8.compl n v) (P8.compl 4 p) ↔ P8.SameOrder v p
+'P8.comp_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.comp_avoid {n : ℕ} {w p : P8.Word} (hw : P8.IsPerm n w) (hp : P8.IsPerm 4 p) :
+  P8.Avoid (P8.compl n w) (P8.compl 4 p) ↔ P8.Avoid w p
+'P8.comp_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.comp_stat {n x : ℕ} {w : P8.Word} (hw : P8.IsPerm n w) (hx : x ≤ n) : P8.T (P8.compl n w) (n + 1 - x) ↔ P8.U w x
+'P8.comp_stat' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.eq_sym {A B : Type} : P8.Equip A B → P8.Equip B A
+'P8.eq_sym' does not depend on any axioms
+P8.eq_trans {A B C : Type} : P8.Equip A B → P8.Equip B C → P8.Equip A C
+'P8.eq_trans' depends on axioms: [propext]
+P8.reflSet (n : ℕ) (S : P8.Labels) : P8.Labels
+'P8.reflSet' does not depend on any axioms
+P8.refl_in (n : ℕ) (S : P8.Labels) : P8.InBox n (P8.reflSet n S)
+'P8.refl_in' does not depend on any axioms
+P8.refl_twice {n : ℕ} {S : P8.Labels} (hs : P8.InBox n S) : P8.reflSet n (P8.reflSet n S) = S
+'P8.refl_twice' depends on axioms: [propext, Quot.sound]
+P8.comp_pred {w : P8.Word} {n : ℕ} {S : P8.Labels} (hw : P8.IsPerm n w) (hs : P8.InBox n S) :
+  (∀ (x : ℕ), P8.U w x ↔ S x) ↔ ∀ (x : ℕ), P8.T (P8.compl n w) x ↔ P8.reflSet n S x
+'P8.comp_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.comp_fiber {n : ℕ} {p : P8.Word} {S : P8.Labels} (hp : P8.IsPerm 4 p) (hs : P8.InBox n S) :
+  P8.Equip (P8.Fiber n p fun w => ∀ (x : ℕ), P8.U w x ↔ S x)
+    (P8.Fiber n (P8.compl 4 p) fun w => ∀ (x : ℕ), P8.T w x ↔ P8.reflSet n S x)
+'P8.comp_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.complement : P8.ComplementTarget
+'P8.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.dt_sym {p q : P8.Word} (e : P8.DT p q) : P8.DT q p
+'P8.dt_sym' depends on axioms: [propext]
+P8.dt_trans {p q r : P8.Word} (e : P8.DT p q) (f : P8.DT q r) : P8.DT p r
+'P8.dt_trans' depends on axioms: [propext]
+P8.dt_refl (p : P8.Word) : P8.DT p p
+'P8.dt_refl' depends on axioms: [propext]
+P8.other_pair (h : P8.MarginalsTarget) : P8.ComplementPairTarget
+'P8.other_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.fin_le {i j : ℕ} (f : Fin i → Fin j) (g : Fin j → Fin i) (h : ∀ (a : Fin i), g (f a) = a) : i ≤ j
+'P8.fin_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.fin_eq {i j : ℕ} : P8.Equip (Fin i) (Fin j) → i = j
+'P8.fin_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.separated (sep : P8.SeparationTarget) {p q : P8.Word} (hp : P8.IsPerm 4 p) (hq : P8.IsPerm 4 q) (e : P8.DT p q) :
+  P8.Together p q
+'P8.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.pairs (h : P8.MarginalsTarget) (z : P8.ZhangZhaoTarget) (y : P8.ZhouZangYanTarget) {p q : P8.Word} :
+  P8.Together p q → P8.DT p q
+'P8.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.classification_of_inputs (h : P8.MarginalsTarget) (z : P8.ZhangZhaoTarget) (y : P8.ZhouZangYanTarget)
+  (s : P8.SeparationTarget) : P8.ClassificationTarget
+'P8.classification_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.asEquip {A B : Type} (e : A ≃ B) : P8.Equip A B
+'P8.asEquip' depends on axioms: [Quot.sound]
+P8.asEquiv {A B : Type} (h : P8.Equip A B) : A ≃ B
+'P8.asEquiv' depends on axioms: [Classical.choice]
+P8.finite_fiber (n : ℕ) (p : P8.Word) (P : P8.Word → Prop) : Finite (P8.Fiber n p P)
+'P8.finite_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.cancel {A B : Type} [Finite A] [Finite B] (P : A → Prop) (Q : B → Prop) (e : P8.Equip A B)
+  (f : P8.Equip (Subtype P) (Subtype Q)) : P8.Equip { a // ¬P a } { b // ¬Q b }
+'P8.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.balanced (n : ℕ) (P : P8.Word → Prop) : Prop
+'P8.balanced' depends on axioms: [propext]
+P8.reshape {n : ℕ} {P Q : P8.Word → Prop} (e : P8.balanced n P) (h : ∀ (w : P8.Word), P8.IsPerm n w → (P w ↔ Q w)) :
+  P8.balanced n Q
+'P8.reshape' depends on axioms: [propext, Quot.sound]
+P8.split_fiber (n : ℕ) (p : P8.Word) (P Q : P8.Word → Prop) : P8.Equip { w // Q ↑w } (P8.Fiber n p fun w => P w ∧ Q w)
+'P8.split_fiber' depends on axioms: [propext]
+P8.exclude {n : ℕ} {P Q : P8.Word → Prop} (e : P8.balanced n P) (f : P8.balanced n fun w => P w ∧ Q w) :
+  P8.balanced n fun w => P w ∧ ¬Q w
+'P8.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.top_mem {w : P8.Word} {x : ℕ} (h : P8.T w x) : x ∈ w
+'P8.top_mem' depends on axioms: [propext]
+P8.not_last {n x : ℕ} {w : P8.Word} (hw : P8.IsPerm n w) (e : P8.Last w x) : ¬P8.T w x
+'P8.not_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.vacuous {n : ℕ} {P : P8.Word → Prop} (h : ∀ (w : P8.Word), P8.IsPerm n w → ¬P w) : P8.balanced n P
+'P8.vacuous' depends on axioms: [propext]
+P8.partialT (D : P8.Labels) (r k : ℕ) (w : P8.Word) : Prop
+'P8.partialT' does not depend on any axioms
+P8.invert (h : P8.MarkedTarget) {n r : ℕ} (a : 1 ≤ r) (b : r ≤ n) (k : ℕ) (hk : k ≤ n) (D : P8.Labels) :
+  P8.InBox n D → P8.balanced n (P8.partialT D r k)
+'P8.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.joint_of_marked (h : P8.MarkedTarget) : P8.JointTarget
+'P8.joint_of_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.suffix_unique {w a b c d : P8.Word} {x : ℕ} (nd : List.Nodup w) (e : w = a ++ x :: b) (f : w = c ++ x :: d) : b = d
+'P8.suffix_unique' depends on axioms: [propext, Quot.sound]
+P8.ascent_rule {w : P8.Word} {n x : ℕ} (hw : P8.IsPerm n w) : P8.U w x ↔ (1 ≤ x ∧ x ≤ n) ∧ ¬P8.Last w x ∧ ¬P8.T w x
+'P8.ascent_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.stats (w : P8.Word) : (ℕ → Prop) × Option ℕ
+'P8.stats' does not depend on any axioms
+P8.same_stats (h : P8.JointTarget) (n : ℕ) (k : P8.Labels × Option ℕ) : P8.balanced n fun w => P8.stats w = k
+'P8.same_stats' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.recombine (h : P8.JointTarget) {n : ℕ} (P : P8.Word → Prop)
+  (dep : ∀ (w v : P8.Word), P8.IsPerm n w → P8.IsPerm n v → P8.stats w = P8.stats v → (P w ↔ P v)) : P8.balanced n P
+'P8.recombine' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.marginals (h : P8.JointTarget) : P8.MarginalsTarget
+'P8.marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.joint_TU (h : P8.JointTarget) (n : ℕ) (S R : P8.Labels) :
+  P8.balanced n fun w => (∀ (x : ℕ), P8.T w x ↔ S x) ∧ ∀ (x : ℕ), P8.U w x ↔ R x
+'P8.joint_TU' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.reduction (m : P8.MarkedTarget) (z : P8.ZhangZhaoTarget) (y : P8.ZhouZangYanTarget) (s : P8.SeparationTarget) :
+  P8.ClassificationTarget
+'P8.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.Bits : Type
+'P8.M.Bits' does not depend on any axioms
+P8.M.F : Type
+'P8.M.F' does not depend on any axioms
+P8.M.X (a : P8.M.F) : P8.M.F
+'P8.M.X' does not depend on any axioms
+P8.M.Y (a : P8.M.F) : P8.M.F
+'P8.M.Y' does not depend on any axioms
+P8.M.add (a b : P8.M.F) : P8.M.F
+'P8.M.add' does not depend on any axioms
+P8.M.sub (a b : P8.M.F) : P8.M.F
+'P8.M.sub' does not depend on any axioms
+P8.M.P (a : P8.M.F) : P8.M.F
+'P8.M.P' does not depend on any axioms
+P8.M.R (a : P8.M.F) : P8.M.F
+'P8.M.R' does not depend on any axioms
+P8.M.I (a : P8.M.F) : P8.M.F
+'P8.M.I' does not depend on any axioms
+P8.M.H (a : P8.M.F) : P8.M.F
+'P8.M.H' does not depend on any axioms
+P8.M.J (a : P8.M.F) : P8.M.F
+'P8.M.J' does not depend on any axioms
+P8.M.L (a : P8.M.F) : P8.M.F
+'P8.M.L' does not depend on any axioms
+P8.M.K (a : P8.M.F) : P8.M.F
+'P8.M.K' does not depend on any axioms
+P8.M.R_add (a b : P8.M.F) : P8.M.R (P8.M.add a b) = P8.M.add (P8.M.R a) (P8.M.R b)
+'P8.M.R_add' depends on axioms: [propext, Quot.sound]
+P8.M.I_add (a b : P8.M.F) : P8.M.I (P8.M.add a b) = P8.M.add (P8.M.I a) (P8.M.I b)
+'P8.M.I_add' depends on axioms: [propext, Quot.sound]
+P8.M.I_zero : (P8.M.I fun x => 0) = fun x => 0
+'P8.M.I_zero' depends on axioms: [propext, Quot.sound]
+P8.M.R_I (a : P8.M.F) : P8.M.R (P8.M.I a) = a
+'P8.M.R_I' depends on axioms: [propext, Quot.sound]
+P8.M.I_R (a : P8.M.F) : P8.M.I (P8.M.R a) = a
+'P8.M.I_R' depends on axioms: [propext, Quot.sound]
+P8.M.H_add (a b : P8.M.F) : P8.M.H (P8.M.add a b) = P8.M.add (P8.M.H a) (P8.M.H b)
+'P8.M.H_add' depends on axioms: [propext, Quot.sound]
+P8.M.J_add (a b : P8.M.F) : P8.M.J (P8.M.add a b) = P8.M.add (P8.M.J a) (P8.M.J b)
+'P8.M.J_add' depends on axioms: [propext, Quot.sound]
+P8.M.J_const (i : ℤ) : (P8.M.J fun x => i) = fun x => i
+'P8.M.J_const' depends on axioms: [propext, Quot.sound]
+P8.M.H_R (a : P8.M.F) : P8.M.H (P8.M.R a) = P8.M.sub (P8.M.Y (P8.M.R a)) (P8.M.Y a)
+'P8.M.H_R' depends on axioms: [propext, Quot.sound]
+P8.M.R_H (a : P8.M.F) : P8.M.R (P8.M.H a) = P8.M.sub (P8.M.Y (P8.M.R a)) (P8.M.Y a)
+'P8.M.R_H' depends on axioms: [propext, Quot.sound]
+P8.M.P_J (a : P8.M.F) : P8.M.P (P8.M.J a) = P8.M.J (P8.M.R a)
+'P8.M.P_J' depends on axioms: [propext, Quot.sound]
+P8.M.H_K (a : P8.M.F) : P8.M.H (P8.M.K a) = P8.M.add (P8.M.K a) a
+'P8.M.H_K' depends on axioms: [propext, Quot.sound]
+P8.M.L_J (a : P8.M.F) : P8.M.L (P8.M.J a) = P8.M.J (P8.M.K a)
+'P8.M.L_J' depends on axioms: [propext, Quot.sound]
+P8.M.cuts {α : Type} (a : List α) (z : List α → α → List α → ℤ) : ℤ
+'P8.M.cuts' does not depend on any axioms
+P8.M.cuts_congr {α : Type} (a : List α) (z z' : List α → α → List α → ℤ)
+  (e : ∀ (l : List α) (x : α) (r : List α), a = l ++ x :: r → z l x r = z' l x r) : P8.M.cuts a z = P8.M.cuts a z'
+'P8.M.cuts_congr' depends on axioms: [propext]
+P8.M.cuts_snoc {α : Type} (a : List α) (x : α) (z : List α → α → List α → ℤ) :
+  P8.M.cuts (a ++ [x]) z = (P8.M.cuts a fun l y r => z l y (r ++ [x])) + z a x []
+'P8.M.cuts_snoc' depends on axioms: [propext]
+P8.M.snoc_ind {α : Type} {motive : List α → Prop} (nil : motive [])
+  (snoc : ∀ (l : List α) (c : α), motive l → motive (l ++ [c])) (l : List α) : motive l
+'P8.M.snoc_ind' depends on axioms: [propext]
+P8.M.atBits (a : P8.M.F) (s : P8.M.Bits) : ℤ
+'P8.M.atBits' does not depend on any axioms
+P8.M.pad (l : P8.M.Bits) (n : ℕ) : P8.M.Bits
+'P8.M.pad' does not depend on any axioms
+P8.M.aEntry (a z : P8.M.F) (l : P8.M.Bits) (c : Bool) (r : P8.M.Bits) : ℤ
+'P8.M.aEntry' does not depend on any axioms
+P8.M.pref : P8.M.Bits → ℕ
+'P8.M.pref' does not depend on any axioms
+P8.M.pref_append (r : P8.M.Bits) (c : Bool) :
+  P8.M.pref (r ++ [c]) = if true ∈ r ∨ c = true then P8.M.pref r else List.length r + 1
+'P8.M.pref_append' depends on axioms: [propext]
+P8.M.pref_none (r : P8.M.Bits) (h : true ∉ r) : P8.M.pref r = List.length r
+'P8.M.pref_none' depends on axioms: [propext]
+P8.M.bEntry (a z : P8.M.F) (l : P8.M.Bits) (_c : Bool) (r : P8.M.Bits) : ℤ
+'P8.M.bEntry' depends on axioms: [propext]
+P8.M.atBits_snoc (a : P8.M.F) (l : P8.M.Bits) (h : l ≠ []) (c : Bool) :
+  P8.M.atBits a (l ++ [c]) = P8.M.atBits (fun w => a (c :: w)) l
+'P8.M.atBits_snoc' depends on axioms: [propext]
+P8.M.pad_succ (l : P8.M.Bits) (n : ℕ) : P8.M.pad l (n + 1) = P8.M.pad l n ++ [false]
+'P8.M.pad_succ' depends on axioms: [propext]
+P8.M.pad_ne (l : P8.M.Bits) (n : ℕ) : P8.M.pad l n ≠ []
+'P8.M.pad_ne' depends on axioms: [propext]
+P8.M.a_snoc (a z : P8.M.F) (l : P8.M.Bits) (c d : Bool) (r : P8.M.Bits) :
+  P8.M.aEntry a z l c (r ++ [d]) = P8.M.aEntry (P8.M.Y a) z l c r
+'P8.M.a_snoc' depends on axioms: [propext]
+P8.M.b_snoc (a z : P8.M.F) (l : P8.M.Bits) (c d : Bool) (r : P8.M.Bits) :
+  P8.M.bEntry a z l c (r ++ [d]) = P8.M.bEntry (if d = true then z else P8.M.Y a) z l c r
+'P8.M.b_snoc' depends on axioms: [propext]
+P8.M.cuts_a (a z : P8.M.F) (w : P8.M.Bits) :
+  P8.M.cuts (true :: w) (P8.M.aEntry a z) = P8.M.P a (List.reverse w) + P8.M.L z (List.reverse w)
+'P8.M.cuts_a' depends on axioms: [propext, Quot.sound]
+P8.M.cuts_b (a z : P8.M.F) (w : P8.M.Bits) :
+  P8.M.cuts (true :: w) (P8.M.bEntry a z) = P8.M.R a (List.reverse w) + P8.M.K z (List.reverse w)
+'P8.M.cuts_b' depends on axioms: [propext, Quot.sound]
+P8.M.Act : Type
+'P8.M.Act' does not depend on any axioms
+P8.M.Act.free : P8.M.Act
+'P8.M.Act.free' does not depend on any axioms
+P8.M.Act.down : P8.M.Act
+'P8.M.Act.down' does not depend on any axioms
+P8.M.Act.last : P8.M.Act
+'P8.M.Act.last' does not depend on any axioms
+P8.M.allow : P8.M.Act → Bool → Bool
+'P8.M.allow' does not depend on any axioms
+P8.M.opened : P8.M.Act → Bool
+'P8.M.opened' depends on axioms: [propext]
+P8.M.V : Type
+'P8.M.V' does not depend on any axioms
+P8.M.front : P8.M.Bits → Option P8.M.Bits
+'P8.M.front' does not depend on any axioms
+P8.M.pack (raw : P8.M.Bits) : Option P8.M.Bits
+'P8.M.pack' does not depend on any axioms
+P8.M.pos (v : P8.M.V) (f : Bool) : P8.M.F
+'P8.M.pos' does not depend on any axioms
+P8.M.jv (v : P8.M.V) : P8.M.V
+'P8.M.jv' does not depend on any axioms
+P8.M.base (op : P8.M.Act) (v : P8.M.V) (f : Bool) : ℤ
+'P8.M.base' depends on axioms: [propext]
+P8.M.act (side : Bool) (op : P8.M.Act) (a z : P8.M.F) (f : Bool) : P8.M.F
+'P8.M.act' does not depend on any axioms
+P8.M.step (side : Bool) (op : P8.M.Act) (v : P8.M.V) : P8.M.V
+'P8.M.step' depends on axioms: [propext]
+P8.M.act_J (op : P8.M.Act) (a z : P8.M.F) (f : Bool) :
+  P8.M.act false op (P8.M.J a) (P8.M.J z) f = P8.M.J (P8.M.act true op a z f)
+'P8.M.act_J' depends on axioms: [propext, Quot.sound]
+P8.M.step_jv (op : P8.M.Act) (v : P8.M.V) : P8.M.step false op (P8.M.jv v) = P8.M.jv (P8.M.step true op v)
+'P8.M.step_jv' depends on axioms: [propext, Quot.sound]
+P8.M.jv_const (i : ℤ) : (P8.M.jv fun x x_1 => i) = fun x x_1 => i
+'P8.M.jv_const' depends on axioms: [propext, Quot.sound]
+P8.M.bump (b : Bool) (l : P8.M.Bits) : P8.M.Bits
+'P8.M.bump' does not depend on any axioms
+P8.M.newFront (side b : Bool) (l : P8.M.Bits) (c : Bool) (r : P8.M.Bits) : P8.M.Bits
+'P8.M.newFront' does not depend on any axioms
+P8.M.newFlag (side b f c : Bool) (r : P8.M.Bits) : Bool
+'P8.M.newFlag' does not depend on any axioms
+P8.M.cost (side : Bool) (op : P8.M.Act) (v : P8.M.V) (f : Bool) (l : P8.M.Bits) (c : Bool) (r : P8.M.Bits) : ℤ
+'P8.M.cost' depends on axioms: [propext]
+P8.M.v_front (v : P8.M.V) (f : Bool) (w : P8.M.Bits) (h : w ≠ []) : v f (P8.M.front w) = P8.M.atBits (P8.M.pos v f) w
+'P8.M.v_front' does not depend on any axioms
+P8.M.cuts_zero {α : Type} (a : List α) : (P8.M.cuts a fun x x_1 x_2 => 0) = 0
+'P8.M.cuts_zero' depends on axioms: [propext]
+P8.M.arrow (b : Bool) (a : P8.M.F) : P8.M.F
+'P8.M.arrow' does not depend on any axioms
+P8.M.sharp (b : Bool) (a : P8.M.F) : P8.M.F
+'P8.M.sharp' does not depend on any axioms
+P8.M.v_pad (v : P8.M.V) (f b : Bool) (l : P8.M.Bits) (n : ℕ) :
+  v f (P8.M.front (P8.M.pad l (n + b.toNat))) = P8.M.atBits (P8.M.arrow b (P8.M.pos v f)) (P8.M.pad l n)
+'P8.M.v_pad' depends on axioms: [propext]
+P8.M.v_bump (v : P8.M.V) (f b : Bool) (l : P8.M.Bits) (h : l ≠ []) :
+  v f (P8.M.front (P8.M.bump b l)) = P8.M.atBits (P8.M.sharp b (P8.M.pos v f)) l
+'P8.M.v_bump' depends on axioms: [propext]
+P8.M.snoc_not_empty (r : P8.M.Bits) (e : Bool) : List.isEmpty (r ++ [e]) = false
+'P8.M.snoc_not_empty' does not depend on any axioms
+P8.M.cost_a (op : P8.M.Act) (v : P8.M.V) (f : Bool) (l : P8.M.Bits) (c : Bool) (r : P8.M.Bits) (e : Bool)
+  (h : c = false → l ≠ []) (ha : P8.M.allow op false = true) :
+  P8.M.cost false op v f l c (r ++ [e]) =
+    P8.M.aEntry (P8.M.arrow (P8.M.opened op) (P8.M.pos v f)) (P8.M.sharp (P8.M.opened op) (P8.M.pos v false)) l c r
+'P8.M.cost_a' depends on axioms: [propext]
+P8.M.cost_b (op : P8.M.Act) (v : P8.M.V) (f : Bool) (l : P8.M.Bits) (c : Bool) (r : P8.M.Bits) (e : Bool)
+  (ha : P8.M.allow op false = true) :
+  P8.M.cost true op v f l c (r ++ [e]) =
+    P8.M.bEntry (P8.M.arrow (P8.M.opened op) (P8.M.pos v f)) (P8.M.arrow (P8.M.opened op) (P8.M.pos v false)) l c r
+'P8.M.cost_b' depends on axioms: [propext]
+P8.M.cost_end (side : Bool) (op : P8.M.Act) (v : P8.M.V) (f : Bool) (w : P8.M.Bits) (e : Bool) :
+  P8.M.cost side op v f (true :: w) e [] =
+    match op with
+    | P8.M.Act.free => P8.M.X (P8.M.pos v f) (List.reverse w)
+    | P8.M.Act.down => if f = true then 0 else P8.M.pos v f (List.reverse w)
+    | P8.M.Act.last => if f = true then P8.M.pos v false (List.reverse w) else 0
+'P8.M.cost_end' depends on axioms: [propext]
+P8.M.cost_skip (side : Bool) (v : P8.M.V) (f : Bool) (w : P8.M.Bits) (e : Bool) :
+  (P8.M.cuts w fun l c r => P8.M.cost side P8.M.Act.last v f l c (r ++ [e])) = 0
+'P8.M.cost_skip' depends on axioms: [propext, Quot.sound]
+P8.M.cost_all (side : Bool) (op : P8.M.Act) (v : P8.M.V) (f : Bool) (raw : P8.M.Bits)
+  (head : List.head? raw = some true) : P8.M.cuts raw (P8.M.cost side op v f) = P8.M.step side op v f (P8.M.pack raw)
+'P8.M.cost_all' depends on axioms: [propext, Quot.sound]
+P8.M.pat (s : Bool) : P8.Word
+'P8.M.pat' does not depend on any axioms
+P8.M.tri (s : Bool) (x y z : ℕ) : Prop
+'P8.M.tri' does not depend on any axioms
+P8.M.Good (s : Bool) (w : P8.Word) : Prop
+'P8.M.Good' does not depend on any axioms
+P8.M.Small (N : ℕ) (w : P8.Word) : Prop
+'P8.M.Small' does not depend on any axioms
+P8.M.Fall (w : P8.Word) : Prop
+'P8.M.Fall' does not depend on any axioms
+P8.M.Bound (a b : P8.Word) : Prop
+'P8.M.Bound' does not depend on any axioms
+P8.M.four_order {s : Bool} {x y z d : ℕ} :
+  P8.SameOrder [x, y, z, d] (P8.M.pat s) ↔ P8.M.tri s x y z ∧ x < d ∧ y < d ∧ z < d
+'P8.M.four_order' depends on axioms: [propext, Quot.sound]
+P8.M.four {s : Bool} {w : P8.Word} :
+  P8.Avoid w (P8.M.pat s) ↔ ∀ (x y z d : ℕ), P8.M.tri s x y z → x < d → y < d → z < d → ¬[x, y, z, d].Sublist w
+'P8.M.four' depends on axioms: [propext, Quot.sound]
+P8.M.Good.sub {s : Bool} {w u : P8.Word} (h : P8.M.Good s w) (e : List.Sublist u w) : P8.M.Good s u
+'P8.M.Good.sub' does not depend on any axioms
+P8.M.Small.sub {w : P8.Word} {N : ℕ} {u : P8.Word} (h : P8.M.Small N w) (e : List.Sublist u w) : P8.M.Small N u
+'P8.M.Small.sub' does not depend on any axioms
+P8.M.via_max {w a b : P8.Word} {N : ℕ} (h : List.Sublist w (a ++ N :: b)) :
+  List.Sublist w (a ++ b) ∨ ∃ l r, w = l ++ N :: r ∧ List.Sublist l a ∧ r.Sublist b
+'P8.M.via_max' depends on axioms: [propext]
+P8.M.legal {s : Bool} {a b : P8.Word} {N : ℕ} (h : P8.M.Small N (a ++ b)) :
+  P8.Avoid (a ++ N :: b) (P8.M.pat s) ↔ P8.Avoid (a ++ b) (P8.M.pat s) ∧ P8.M.Good s a
+'P8.M.legal' depends on axioms: [propext, Quot.sound]
+P8.M.good_max {s : Bool} {a b : P8.Word} {N : ℕ} (h : P8.M.Small N (a ++ b)) :
+  P8.M.Good s (a ++ N :: b) ↔ P8.M.Good s (a ++ b) ∧ if s = true then P8.M.Fall b else P8.M.Bound a b
+'P8.M.good_max' depends on axioms: [propext, Quot.sound]
+P8.M.good_end {s : Bool} {a : P8.Word} {N : ℕ} (h : P8.M.Small N a) : P8.M.Good s (a ++ [N]) ↔ P8.M.Good s a
+'P8.M.good_end' depends on axioms: [propext, Quot.sound]
+P8.M.bound_local {a b : P8.Word} {y : ℕ} (g : P8.M.Good false (a ++ y :: b)) (nd : List.Nodup (a ++ y :: b)) :
+  P8.M.Bound a (y :: b) ↔ ∀ x ∈ a, x < y
+'P8.M.bound_local' depends on axioms: [propext, Quot.sound]
+P8.M.fall_snoc {a : P8.Word} {x y : ℕ} (f : P8.M.Fall (a ++ [x])) : P8.M.Fall (a ++ [x] ++ [y]) ↔ ¬x < y
+'P8.M.fall_snoc' depends on axioms: [propext, Quot.sound]
+P8.M.Rule : Type
+'P8.M.Rule' does not depend on any axioms
+P8.M.fits : P8.M.Act → ℕ → P8.Word → Prop
+'P8.M.fits' does not depend on any axioms
+P8.M.Honest (q : P8.M.Rule) (w : P8.Word) : Prop
+'P8.M.Honest' does not depend on any axioms
+P8.M.avail (q : P8.M.Rule) (a : P8.Word) : Bool
+'P8.M.avail' depends on axioms: [propext]
+P8.M.honest_nil {q : P8.M.Rule} : P8.M.Honest q []
+'P8.M.honest_nil' depends on axioms: [propext]
+P8.M.honest_cons {w : P8.Word} {x : ℕ} {q : P8.M.Rule} : P8.M.Honest q (x :: w) ↔ P8.M.fits (q x) x w ∧ P8.M.Honest q w
+'P8.M.honest_cons' depends on axioms: [propext]
+P8.M.rise_open {a b : P8.Word} {x y : ℕ} {q : P8.M.Rule} (h : P8.M.Honest q (a ++ x :: y :: b)) (lt : x < y) :
+  P8.M.opened (q x) = true
+'P8.M.rise_open' depends on axioms: [propext, Quot.sound]
+P8.M.avail_end {a : P8.Word} {x : ℕ} {q : P8.M.Rule} : P8.M.avail q (a ++ [x]) = P8.M.opened (q x)
+'P8.M.avail_end' depends on axioms: [propext]
+P8.M.avail_tail {a b : P8.Word} {q : P8.M.Rule} (h : b ≠ []) : P8.M.avail q (a ++ b) = P8.M.avail q b
+'P8.M.avail_tail' depends on axioms: [propext]
+P8.M.fits_max {b : P8.Word} {N : ℕ} (h : P8.M.Small N b) (op : P8.M.Act) :
+  P8.M.fits op N b ↔ P8.M.allow op (List.isEmpty b) = true
+'P8.M.fits_max' depends on axioms: [propext]
+P8.M.fits_cut {b : P8.Word} {x N : ℕ} (i : x < N) (op : P8.M.Act) :
+  P8.M.fits op x (N :: b) ↔ P8.M.fits op x b ∧ P8.M.opened op = true
+'P8.M.fits_cut' depends on axioms: [propext]
+P8.M.honest_insert {a b : P8.Word} {N : ℕ} {q : P8.M.Rule} (h : P8.M.Small N (a ++ b)) :
+  P8.M.Honest q (a ++ N :: b) ↔
+    P8.M.Honest q (a ++ b) ∧ P8.M.avail q a = true ∧ P8.M.allow (q N) (List.isEmpty b) = true
+'P8.M.honest_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.perm_insert {a b : P8.Word} {n : ℕ} : P8.IsPerm (n + 1) (a ++ (n + 1) :: b) ↔ P8.IsPerm n (a ++ b)
+'P8.M.perm_insert' depends on axioms: [propext]
+P8.M.perm_small {w : P8.Word} {n : ℕ} (hw : P8.IsPerm n w) : P8.M.Small (n + 1) w
+'P8.M.perm_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.perm_nd {w : P8.Word} {n : ℕ} (hw : P8.IsPerm n w) : List.Nodup w
+'P8.M.perm_nd' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.Place : Type
+'P8.M.Place' does not depend on any axioms
+P8.M.arm (s : Bool) (q : P8.M.Rule) (a : P8.Word) : Prop
+'P8.M.arm' depends on axioms: [propext]
+P8.M.flag (s : Bool) (q : P8.M.Rule) (a : P8.Word) : Bool
+'P8.M.flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.tag (s : Bool) (a : P8.Word) : P8.Word → Bool
+'P8.M.tag' does not depend on any axioms
+P8.M.mark (s : Bool) (g : P8.M.Place) : Bool
+'P8.M.mark' does not depend on any axioms
+P8.M.here (s : Bool) (q : P8.M.Rule) (a b : P8.Word) : List P8.M.Place
+'P8.M.here' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.later (s : Bool) (q : P8.M.Rule) (a : P8.Word) : P8.Word → List P8.M.Place
+'P8.M.later' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.slots (s : Bool) (q : P8.M.Rule) (a b : P8.Word) : List P8.M.Place
+'P8.M.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.tailTags (s : Bool) (q : P8.M.Rule) (a b : P8.Word) : List Bool
+'P8.M.tailTags' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.raw (s : Bool) (q : P8.M.Rule) (w : P8.Word) : List Bool
+'P8.M.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.flag_iff {a : P8.Word} {s : Bool} {q : P8.M.Rule} : P8.M.flag s q a = true ↔ P8.M.arm s q a
+'P8.M.flag_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.arm_empty {s : Bool} {q : P8.M.Rule} : P8.M.arm s q []
+'P8.M.arm_empty' depends on axioms: [propext, Quot.sound]
+P8.M.tag_empty {b : P8.Word} {s : Bool} : P8.M.tag s [] b = true
+'P8.M.tag_empty' depends on axioms: [propext]
+P8.M.tag_max {a b : P8.Word} {s : Bool} {N : ℕ} (h : P8.M.Small N a) : P8.M.tag s a (N :: b) = true
+'P8.M.tag_max' depends on axioms: [propext, Quot.sound]
+P8.M.tag_right {a b : P8.Word} {N : ℕ} (ha : N ∈ a) (h : P8.M.Small N b) : P8.M.tag false a b = false
+'P8.M.tag_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.tag_after {a b : P8.Word} {s : Bool} {N : ℕ} (h : P8.M.Small N b) : P8.M.tag s (a ++ [N]) b = false
+'P8.M.tag_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.tag_true_snoc {a b : P8.Word} {x y : ℕ} : P8.M.tag true (a ++ [x]) (y :: b) = decide (x < y)
+'P8.M.tag_true_snoc' depends on axioms: [propext]
+P8.M.tag_terminal {a : P8.Word} {s : Bool} {x : ℕ} : P8.M.tag s (a ++ [x]) [] = false
+'P8.M.tag_terminal' depends on axioms: [propext]
+P8.M.here_mem {a b u v : P8.Word} {s : Bool} {q : P8.M.Rule} :
+  (u, v) ∈ P8.M.here s q a b ↔ P8.M.arm s q a ∧ a = u ∧ b = v
+'P8.M.here_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.later_cons {a b : P8.Word} {s : Bool} {q : P8.M.Rule} {x : ℕ} :
+  P8.M.later s q a (x :: b) = P8.M.slots s q (a ++ [x]) b
+'P8.M.later_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.slot_mem {a b u v : P8.Word} {s : Bool} {q : P8.M.Rule} :
+  (u, v) ∈ P8.M.slots s q a b ↔ P8.M.arm s q u ∧ ∃ t, b = t ++ v ∧ u = a ++ t
+'P8.M.slot_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.initial_mem {u v w : P8.Word} {s : Bool} {q : P8.M.Rule} :
+  (u, v) ∈ P8.M.slots s q [] w ↔ P8.M.arm s q u ∧ w = u ++ v
+'P8.M.initial_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.slot_nd {a b : P8.Word} {s : Bool} {q : P8.M.Rule} : (P8.M.slots s q a b).Nodup
+'P8.M.slot_nd' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.raw_head {w : P8.Word} {s : Bool} {q : P8.M.Rule} : (P8.M.raw s q w).head? = some true
+'P8.M.raw_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.dead_tail {a b : P8.Word} {s : Bool} {q : P8.M.Rule} (g : ¬P8.M.Good s a) : P8.M.tailTags s q a b = []
+'P8.M.dead_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.tail_nil {a : P8.Word} {s : Bool} {q : P8.M.Rule} : P8.M.tailTags s q a [] = []
+'P8.M.tail_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.tail_cons {a b : P8.Word} {s : Bool} {q : P8.M.Rule} {x : ℕ} :
+  P8.M.tailTags s q a (x :: b) =
+    (if P8.M.Good s (a ++ [x]) ∧ P8.M.opened (q x) = true then [P8.M.tag s (a ++ [x]) b] else []) ++
+      P8.M.tailTags s q (a ++ [x]) b
+'P8.M.tail_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.split_slots (s : Bool) (q : P8.M.Rule) (a u v v' : P8.Word) :
+  ∃ l l',
+    P8.M.slots s q a (u ++ v) = l ++ P8.M.slots s q (a ++ u) v ∧
+      P8.M.slots s q a (u ++ v') = l' ++ P8.M.slots s q (a ++ u) v' ∧
+        List.map (P8.M.mark s) l = List.map (P8.M.mark s) l'
+'P8.M.split_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.split_at {u : P8.Word} {s : Bool} {q : P8.M.Rule} (armU : P8.M.arm s q u) (v v' : P8.Word) :
+  ∃ l l',
+    P8.M.slots s q [] (u ++ v) = l ++ (u, v) :: P8.M.later s q u v ∧
+      P8.M.slots s q [] (u ++ v') = l' ++ (u, v') :: P8.M.later s q u v' ∧
+        List.map (P8.M.mark s) l = List.map (P8.M.mark s) l'
+'P8.M.split_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.tail_end {a b : P8.Word} {s : Bool} {q : P8.M.Rule} (h : P8.M.arm s q (a ++ b)) (hb : b ≠ []) :
+  ∃ w, P8.M.tailTags s q a b = w ++ [false]
+'P8.M.tail_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.end_test {a b : P8.Word} {s : Bool} {q : P8.M.Rule} (h : P8.M.arm s q a) :
+  (P8.M.flag s q (a ++ b) && (P8.M.tailTags s q a b).isEmpty) = List.isEmpty b
+'P8.M.end_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.tail_dead {a b : P8.Word} {s : Bool} {q : P8.M.Rule} {x : ℕ} (h : ¬P8.M.Good s (a ++ [x])) :
+  P8.M.tailTags s q a (x :: b) = []
+'P8.M.tail_dead' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.Guard (s : Bool) (a a' b : P8.Word) (c : Bool) : Prop
+'P8.M.Guard' does not depend on any axioms
+P8.M.guard_max {a b : P8.Word} {N : ℕ} {s : Bool} (h : P8.M.Small N (a ++ b)) (nd : List.Nodup (a ++ b)) :
+  P8.M.Guard s a (a ++ [N]) b (P8.M.tag s a b)
+'P8.M.guard_max' depends on axioms: [propext, Quot.sound]
+P8.M.fall_one {x : ℕ} : P8.M.Fall [x]
+'P8.M.fall_one' depends on axioms: [propext]
+P8.M.fall_cons {t : P8.Word} {x y : ℕ} : P8.M.Fall (x :: y :: t) ↔ ¬x < y ∧ P8.M.Fall (y :: t)
+'P8.M.fall_cons' depends on axioms: [propext, Quot.sound]
+P8.M.Guard.headA {a a' b : P8.Word} {x : ℕ} {c : Bool} (g : P8.M.Guard false a a' (x :: b) c) :
+  P8.M.Good false (a' ++ [x]) ↔ P8.M.Good false (a ++ [x]) ∧ c = true
+'P8.M.Guard.headA' depends on axioms: [propext]
+P8.M.Guard.headB {a a' b : P8.Word} {x : ℕ} {c : Bool} (g : P8.M.Guard true a a' (x :: b) c) :
+  P8.M.Good true (a' ++ [x]) ↔ P8.M.Good true (a ++ [x])
+'P8.M.Guard.headB' depends on axioms: [propext]
+P8.M.Guard.nextA {a a' b : P8.Word} {x : ℕ} {c : Bool} (g : P8.M.Guard false a a' (x :: b) c) :
+  P8.M.Guard false (a ++ [x]) (a' ++ [x]) b c
+'P8.M.Guard.nextA' depends on axioms: [propext]
+P8.M.Guard.nextB {a a' b : P8.Word} {x y : ℕ} {c : Bool} (g : P8.M.Guard true a a' (x :: y :: b) c) (d : ¬x < y) :
+  P8.M.Guard true (a ++ [x]) (a' ++ [x]) (y :: b) c
+'P8.M.Guard.nextB' depends on axioms: [propext, Quot.sound]
+P8.M.Guard.stopB {a a' b : P8.Word} {x y : ℕ} {c : Bool} (g : P8.M.Guard true a a' (x :: y :: b) c) (d : x < y) :
+  ¬P8.M.Good true (a' ++ [x] ++ [y])
+'P8.M.Guard.stopB' depends on axioms: [propext, Quot.sound]
+P8.M.afterA {a a' b : P8.Word} {N : ℕ} {c : Bool} {q : P8.M.Rule} (g : P8.M.Guard false a a' b c) (hn : N ∈ a')
+  (sm : P8.M.Small N b) :
+  P8.M.tailTags false q a' b = if c = true then List.replicate (P8.M.tailTags false q a b).length false else []
+'P8.M.afterA' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.clip : P8.M.Bits → P8.M.Bits
+'P8.M.clip' does not depend on any axioms
+P8.M.afterB {a a' b : P8.Word} {c : Bool} {q : P8.M.Rule} (g : P8.M.Guard true a a' b c) (ok : P8.M.Honest q (a ++ b)) :
+  P8.M.tailTags true q a' b = P8.M.clip (P8.M.tailTags true q a b)
+'P8.M.afterB' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.visible_fall {a b : P8.Word} {q : P8.M.Rule} (ok : P8.M.Honest q (a ++ b)) (g : P8.M.Good true (a ++ b)) :
+  P8.M.Fall b ↔ true ∉ P8.M.tailTags true q a b
+'P8.M.visible_fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.retain (s c : Bool) (r : P8.M.Bits) : P8.M.Bits
+'P8.M.retain' does not depend on any axioms
+P8.M.retained {a b : P8.Word} {N : ℕ} {s : Bool} {q : P8.M.Rule} (h : P8.M.Small N (a ++ b)) (nd : List.Nodup (a ++ b))
+  (ok : P8.M.Honest q (a ++ b)) :
+  P8.M.tailTags s q (a ++ [N]) b = P8.M.retain s (P8.M.tag s a b) (P8.M.tailTags s q a b)
+'P8.M.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.flag_insert {a b : P8.Word} {N : ℕ} {s : Bool} {q : P8.M.Rule} (h : P8.M.Small N (a ++ b))
+  (nd : List.Nodup (a ++ b)) (ok : P8.M.Honest q (a ++ b)) (g : P8.M.arm s q a) :
+  P8.M.flag s q (a ++ N :: b) =
+    P8.M.newFlag s (P8.M.opened (q N)) (P8.M.flag s q (a ++ b)) (P8.M.tag s a b) (P8.M.tailTags s q a b)
+'P8.M.flag_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.push (b : Bool) (w : P8.M.Bits) : P8.M.Bits
+'P8.M.push' does not depend on any axioms
+P8.M.inserted_suffix {a b : P8.Word} {N : ℕ} {s : Bool} {q : P8.M.Rule} (h : P8.M.Small N (a ++ b))
+  (nd : List.Nodup (a ++ b)) (ok : P8.M.Honest q (a ++ b)) (g : P8.M.arm s q a) :
+  P8.M.tailTags s q a (N :: b) = P8.M.push (P8.M.opened (q N)) (P8.M.retain s (P8.M.tag s a b) (P8.M.tailTags s q a b))
+'P8.M.inserted_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.clip_front (r : P8.M.Bits) (d : Bool) : List.dropLast (P8.M.clip (r ++ [d])) = List.replicate (P8.M.pref r) false
+'P8.M.clip_front' depends on axioms: [propext]
+P8.M.pushed (l r : P8.M.Bits) (b : Bool) (n : ℕ) (hr : r ≠ []) (e : List.dropLast r = List.replicate n false) :
+  List.dropLast (l ++ true :: P8.M.push b r) = P8.M.pad l (n + b.toNat)
+'P8.M.pushed' depends on axioms: [propext]
+P8.M.pushed_empty (l : P8.M.Bits) (b : Bool) : List.dropLast (l ++ true :: P8.M.push b []) = P8.M.bump b l
+'P8.M.pushed_empty' depends on axioms: [propext]
+P8.M.front_insert {s c : Bool} (l r : P8.M.Bits) (b : Bool) :
+  List.dropLast (l ++ true :: P8.M.push b (P8.M.retain s c r)) = P8.M.newFront s b l c r
+'P8.M.front_insert' depends on axioms: [propext]
+P8.M.locate {α : Type} {w a b c d : List α} {x : α} (nd : w.Nodup) (e : w = a ++ x :: b) (f : w = c ++ x :: d) :
+  a = c ∧ b = d
+'P8.M.locate' depends on axioms: [propext, Quot.sound]
+P8.M.cuts_map {α : Type} (k : α → Bool) (z : P8.M.Bits → Bool → P8.M.Bits → ℤ) (w : List α) (f : α → ℤ)
+  (eq : ∀ (l : List α) (p : α) (r : List α), w = l ++ p :: r → z (List.map k l) (k p) (List.map k r) = f p) :
+  P8.M.cuts (List.map k w) z = (List.map f w).sum
+'P8.M.cuts_map' depends on axioms: [propext]
+P8.M.plug (N : ℕ) (p : P8.M.Place) : P8.Word
+'P8.M.plug' does not depend on any axioms
+P8.M.permitted (op : P8.M.Act) (p : P8.M.Place) : Bool
+'P8.M.permitted' does not depend on any axioms
+P8.M.kids (s : Bool) (q : P8.M.Rule) (N : ℕ) (w : P8.Word) : List P8.Word
+'P8.M.kids' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.value (s : Bool) (q : P8.M.Rule) (v : P8.M.V) (w : P8.Word) : ℤ
+'P8.M.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.raw_insert {a b : P8.Word} {s : Bool} {q : P8.M.Rule} {N : ℕ} (h : P8.M.Small N (a ++ b))
+  (nd : List.Nodup (a ++ b)) (ok : P8.M.Honest q (a ++ b)) (g : P8.M.arm s q a) {l r : List P8.M.Place}
+  (e : P8.M.slots s q [] (a ++ b) = l ++ (a, b) :: r) :
+  r = P8.M.later s q a b ∧
+    (P8.M.raw s q (a ++ N :: b)).dropLast =
+      P8.M.newFront s (P8.M.opened (q N)) (List.map (P8.M.mark s) l) (P8.M.tag s a b) (List.map (P8.M.mark s) r)
+'P8.M.raw_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.cut_value {w : P8.Word} {s : Bool} {q : P8.M.Rule} {N : ℕ} (h : P8.M.Small N w) (nd : List.Nodup w)
+  (ok : P8.M.Honest q w) (v : P8.M.V) (l : List P8.M.Place) (p : P8.M.Place) (r : List P8.M.Place)
+  (e : P8.M.slots s q [] w = l ++ p :: r) :
+  P8.M.cost s (q N) v (P8.M.flag s q w) (List.map (P8.M.mark s) l) (P8.M.mark s p) (List.map (P8.M.mark s) r) =
+    if P8.M.permitted (q N) p = true then P8.M.value s q v (P8.M.plug N p) else 0
+'P8.M.cut_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.sum_choose {α β : Type} (w : List α) (p : α → Bool) (z : α → β) (f : β → ℤ) :
+  (List.map f (List.map z (List.filter p w))).sum = (List.map (fun x => if p x = true then f (z x) else 0) w).sum
+'P8.M.sum_choose' depends on axioms: [propext]
+P8.M.one_step {w : P8.Word} {q : P8.M.Rule} {n : ℕ} (s : Bool) (v : P8.M.V) (hw : P8.IsPerm n w)
+  (ok : P8.M.Honest q w) :
+  (List.map (P8.M.value s q v) (P8.M.kids s q (n + 1) w)).sum = P8.M.value s q (P8.M.step s (q (n + 1)) v) w
+'P8.M.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.Valid (s : Bool) (q : P8.M.Rule) (n : ℕ) (w : P8.Word) : Prop
+'P8.M.Valid' depends on axioms: [propext]
+P8.M.gen (s : Bool) (q : P8.M.Rule) : ℕ → List P8.Word
+'P8.M.gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.valid_insert {a b : P8.Word} {n : ℕ} {q : P8.M.Rule} {s : Bool} :
+  P8.M.Valid s q (n + 1) (a ++ (n + 1) :: b) ↔
+    P8.M.Valid s q n (a ++ b) ∧ P8.M.arm s q a ∧ P8.M.allow (q (n + 1)) (List.isEmpty b) = true
+'P8.M.valid_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.kid_mem {w z : P8.Word} {N : ℕ} {q : P8.M.Rule} {s : Bool} :
+  z ∈ P8.M.kids s q N w ↔
+    ∃ a b, w = a ++ b ∧ z = a ++ N :: b ∧ P8.M.arm s q a ∧ P8.M.allow (q N) (List.isEmpty b) = true
+'P8.M.kid_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.gen_mem {w : P8.Word} {n : ℕ} {q : P8.M.Rule} {s : Bool} : w ∈ P8.M.gen s q n ↔ P8.M.Valid s q n w
+'P8.M.gen_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.kid_nd {w : P8.Word} {n : ℕ} {q : P8.M.Rule} {s : Bool} (hw : P8.IsPerm n w) : (P8.M.kids s q (n + 1) w).Nodup
+'P8.M.kid_nd' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.parent_unique {u w z : P8.Word} {n : ℕ} {q : P8.M.Rule} {s : Bool} (hw : P8.IsPerm n w)
+  (h : z ∈ P8.M.kids s q (n + 1) w) (k : z ∈ P8.M.kids s q (n + 1) u) : w = u
+'P8.M.parent_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.flatten_nd {n : ℕ} {q : P8.M.Rule} {s : Bool} (l : List P8.Word) (nd : l.Nodup) (h : ∀ w ∈ l, P8.IsPerm n w) :
+  (List.flatMap (P8.M.kids s q (n + 1)) l).Nodup
+'P8.M.flatten_nd' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.gen_nd (s : Bool) (q : P8.M.Rule) (n : ℕ) : (P8.M.gen s q n).Nodup
+'P8.M.gen_nd' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.total (s : Bool) (q : P8.M.Rule) (n : ℕ) (v : P8.M.V) : ℤ
+'P8.M.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.eval_flat {α β : Type} (l : List α) (z : α → List β) (f : β → ℤ) :
+  (List.map f (List.flatMap z l)).sum = (List.map (fun a => (List.map f (z a)).sum) l).sum
+'P8.M.eval_flat' depends on axioms: [propext]
+P8.M.total_step (s : Bool) (q : P8.M.Rule) (n : ℕ) (v : P8.M.V) :
+  P8.M.total s q (n + 1) v = P8.M.total s q n (P8.M.step s (q (n + 1)) v)
+'P8.M.total_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.total_zero (s : Bool) (q : P8.M.Rule) (v : P8.M.V) : P8.M.total s q 0 v = v true none
+'P8.M.total_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.transfer (q : P8.M.Rule) (n : ℕ) (v : P8.M.V) : P8.M.total false q n (P8.M.jv v) = P8.M.total true q n v
+'P8.M.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.total_one (s : Bool) (q : P8.M.Rule) (n : ℕ) :
+  (P8.M.total s q n fun x x_1 => 1) = Int.ofNat (P8.M.gen s q n).length
+'P8.M.total_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.gen_length (q : P8.M.Rule) (n : ℕ) : (P8.M.gen false q n).length = (P8.M.gen true q n).length
+'P8.M.gen_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.rules (D : P8.Labels) (r : ℕ) : P8.M.Rule
+'P8.M.rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.required (D : P8.Labels) (r : ℕ) (w : P8.Word) : Prop
+'P8.M.required' does not depend on any axioms
+P8.M.honest_required {D : P8.Labels} {r n : ℕ} {w : P8.Word} (hw : P8.IsPerm n w) (box : P8.InBox n D) (lo : 1 ≤ r)
+  (hi : r ≤ n) (out : ¬D r) : P8.M.Honest (P8.M.rules D r) w ↔ P8.M.required D r w
+'P8.M.honest_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.M.indexed {D : P8.Labels} {r n : ℕ} (s : Bool) (box : P8.InBox n D) (lo : 1 ≤ r) (hi : r ≤ n) (out : ¬D r) :
+  Fin (P8.M.gen s (P8.M.rules D r) n).length ≃ P8.Fiber n (P8.M.pat s) (P8.M.required D r)
+'P8.M.indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.marked : P8.MarkedTarget
+'P8.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.joint : P8.JointTarget
+'P8.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.both_marginals : P8.MarginalsTarget
+'P8.both_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.marked_complement : P8.ComplementPairTarget
+'P8.marked_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.Blocks : Type
+'P8.ZZ.Blocks' does not depend on any axioms
+P8.ZZ.Bad (d : Bool) (a b : ℕ) : Prop
+'P8.ZZ.Bad' does not depend on any axioms
+P8.ZZ.Mono (d : Bool) (v : P8.Word) : Prop
+'P8.ZZ.Mono' does not depend on any axioms
+P8.ZZ.Low (d : Bool) (x : ℕ) (v : P8.Word) : Prop
+'P8.ZZ.Low' does not depend on any axioms
+P8.ZZ.Site (d : Bool) (x : ℕ) : P8.Word → P8.Word → Prop
+'P8.ZZ.Site' does not depend on any axioms
+P8.ZZ.Good (d : Bool) : P8.Word → P8.Word → Prop
+'P8.ZZ.Good' does not depend on any axioms
+P8.ZZ.Free (d : Bool) : P8.ZZ.Blocks → P8.Word → Prop
+'P8.ZZ.Free' does not depend on any axioms
+P8.ZZ.Full (B : P8.ZZ.Blocks) : Prop
+'P8.ZZ.Full' does not depend on any axioms
+P8.ZZ.Valid (d : Bool) (n : ℕ) (F G : P8.ZZ.Blocks) : Prop
+'P8.ZZ.Valid' does not depend on any axioms
+P8.ZZ.Small (m : ℕ) (w : P8.Word) : Prop
+'P8.ZZ.Small' does not depend on any axioms
+P8.ZZ.small_empty {m : ℕ} : P8.ZZ.Small m []
+'P8.ZZ.small_empty' depends on axioms: [propext, Quot.sound]
+P8.ZZ.small_cons {x m : ℕ} {w : P8.Word} : P8.ZZ.Small m (x :: w) ↔ x < m ∧ P8.ZZ.Small m w
+'P8.ZZ.small_cons' depends on axioms: [propext, Quot.sound]
+P8.ZZ.small_append {m : ℕ} {u v : P8.Word} : P8.ZZ.Small m (u ++ v) ↔ P8.ZZ.Small m u ∧ P8.ZZ.Small m v
+'P8.ZZ.small_append' depends on axioms: [propext, Quot.sound]
+P8.ZZ.full_empty : P8.ZZ.Full []
+'P8.ZZ.full_empty' depends on axioms: [propext, Quot.sound]
+P8.ZZ.full_cons {w : P8.Word} {F : P8.ZZ.Blocks} : P8.ZZ.Full (w :: F) ↔ w ≠ [] ∧ P8.ZZ.Full F
+'P8.ZZ.full_cons' depends on axioms: [propext, Quot.sound]
+P8.ZZ.full_append {F G : P8.ZZ.Blocks} : P8.ZZ.Full (F ++ G) ↔ P8.ZZ.Full F ∧ P8.ZZ.Full G
+'P8.ZZ.full_append' depends on axioms: [propext, Quot.sound]
+P8.ZZ.Mono.sub {d : Bool} {u v : P8.Word} (h : P8.ZZ.Mono d v) (s : List.Sublist u v) : P8.ZZ.Mono d u
+'P8.ZZ.Mono.sub' does not depend on any axioms
+P8.ZZ.Mono.low {d : Bool} {x : ℕ} {v : P8.Word} (h : P8.ZZ.Mono d v) : P8.ZZ.Low d x v
+'P8.ZZ.Mono.low' does not depend on any axioms
+P8.ZZ.mono_site {d : Bool} {x : ℕ} {w t : P8.Word} (h : P8.ZZ.Mono d (w ++ t)) : P8.ZZ.Site d x w t
+'P8.ZZ.mono_site' does not depend on any axioms
+P8.ZZ.mono_good {d : Bool} {w t : P8.Word} (h : P8.ZZ.Mono d (w ++ t)) : P8.ZZ.Good d w t
+'P8.ZZ.mono_good' does not depend on any axioms
+P8.ZZ.mono_free {d : Bool} {t : P8.Word} {F : P8.ZZ.Blocks} (h : P8.ZZ.Mono d (List.flatten F ++ t)) : P8.ZZ.Free d F t
+'P8.ZZ.mono_free' depends on axioms: [propext]
+P8.ZZ.remove_big {m : ℕ} {u v q : P8.Word} (h : m ∉ q) : List.Sublist q (u ++ m :: v) ↔ List.Sublist q (u ++ v)
+'P8.ZZ.remove_big' depends on axioms: [propext]
+P8.ZZ.low_del {d : Bool} {x m : ℕ} {u v : P8.Word} (h : x < m) : P8.ZZ.Low d x (u ++ m :: v) ↔ P8.ZZ.Low d x (u ++ v)
+'P8.ZZ.low_del' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.site_del {d : Bool} {x m : ℕ} {w u v : P8.Word} (h : x < m) :
+  P8.ZZ.Site d x w (u ++ m :: v) ↔ P8.ZZ.Site d x w (u ++ v)
+'P8.ZZ.site_del' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.good_del {d : Bool} {m : ℕ} {w u v : P8.Word} (h : P8.ZZ.Small m w) :
+  P8.ZZ.Good d w (u ++ m :: v) ↔ P8.ZZ.Good d w (u ++ v)
+'P8.ZZ.good_del' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.free_del {d : Bool} {m : ℕ} {u v : P8.Word} {F : P8.ZZ.Blocks} (h : P8.ZZ.Small m (List.flatten F)) :
+  P8.ZZ.Free d F (u ++ m :: v) ↔ P8.ZZ.Free d F (u ++ v)
+'P8.ZZ.free_del' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.site_split {d : Bool} {x m : ℕ} {t r l : P8.Word} (h : x < m) :
+  P8.ZZ.Site d x (l ++ m :: r) t ↔ P8.ZZ.Site d x l (r ++ t)
+'P8.ZZ.site_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.site_max {d : Bool} {m : ℕ} {t r : P8.Word} (h : P8.ZZ.Small m r) : P8.ZZ.Site d m r t ↔ P8.ZZ.Low d m t
+'P8.ZZ.site_max' depends on axioms: [propext, Quot.sound]
+P8.ZZ.low_max {d : Bool} {m : ℕ} {t : P8.Word} (h : P8.ZZ.Small m t) : P8.ZZ.Low d m t ↔ P8.ZZ.Mono d t
+'P8.ZZ.low_max' depends on axioms: [propext]
+P8.ZZ.good_split {d : Bool} {m : ℕ} {t r l : P8.Word} (hl : P8.ZZ.Small m l) (hr : P8.ZZ.Small m r)
+  (ht : P8.ZZ.Small m t) : P8.ZZ.Good d (l ++ m :: r) t ↔ P8.ZZ.Good d l (r ++ t) ∧ P8.ZZ.Good d r t ∧ P8.ZZ.Mono d t
+'P8.ZZ.good_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.free_append {d : Bool} {t : P8.Word} {F G : P8.ZZ.Blocks} :
+  P8.ZZ.Free d (F ++ G) t ↔ P8.ZZ.Free d F (List.flatten G ++ t) ∧ P8.ZZ.Free d G t
+'P8.ZZ.free_append' depends on axioms: [propext]
+P8.ZZ.pat : Bool → P8.Word
+'P8.ZZ.pat' does not depend on any axioms
+P8.ZZ.Hind (d : Bool) (x : ℕ) (w : P8.Word) : Prop
+'P8.ZZ.Hind' does not depend on any axioms
+P8.ZZ.Clear (d : Bool) (w : P8.Word) : Prop
+'P8.ZZ.Clear' does not depend on any axioms
+P8.ZZ.site_end {d : Bool} {x : ℕ} {w : P8.Word} : P8.ZZ.Site d x w [] ↔ P8.ZZ.Hind d x w
+'P8.ZZ.site_end' depends on axioms: [propext, Quot.sound]
+P8.ZZ.clear_good {d : Bool} {w : P8.Word} : P8.ZZ.Good d w [] ↔ P8.ZZ.Clear d w
+'P8.ZZ.clear_good' depends on axioms: [propext, Quot.sound]
+P8.ZZ.order_pat {d : Bool} {x y a b : ℕ} :
+  P8.SameOrder [x, y, a, b] (P8.ZZ.pat d) ↔ x < y ∧ a < x ∧ b < x ∧ P8.ZZ.Bad d a b
+'P8.ZZ.order_pat' depends on axioms: [propext, Quot.sound]
+P8.ZZ.clear_avoid {d : Bool} {w : P8.Word} : P8.ZZ.Clear d w ↔ P8.Avoid w (P8.ZZ.pat d)
+'P8.ZZ.clear_avoid' depends on axioms: [propext, Quot.sound]
+P8.ZZ.rev_order {v p : P8.Word} (h : P8.SameOrder v p) : P8.SameOrder (List.reverse v) (List.reverse p)
+'P8.ZZ.rev_order' depends on axioms: [propext, Quot.sound]
+P8.ZZ.rev_avoid {w p : P8.Word} (h : P8.Avoid w p) : P8.Avoid (List.reverse w) (List.reverse p)
+'P8.ZZ.rev_avoid' depends on axioms: [propext, Quot.sound]
+P8.ZZ.rev_perm {n : ℕ} {w : P8.Word} (h : P8.IsPerm n w) : P8.IsPerm n (List.reverse w)
+'P8.ZZ.rev_perm' depends on axioms: [propext]
+P8.ZZ.one_valid {d : Bool} {n : ℕ} {w : P8.Word} (h : P8.IsPerm n w) (e : w ≠ []) :
+  P8.ZZ.Valid d n [w] [] ↔ P8.Avoid w (P8.ZZ.pat d)
+'P8.ZZ.one_valid' depends on axioms: [propext, Quot.sound]
+P8.ZZ.Top (b : Bool) (w : P8.Word) (x : ℕ) : Prop
+'P8.ZZ.Top' does not depend on any axioms
+P8.ZZ.Has (b : Bool) (F : P8.ZZ.Blocks) (x : ℕ) : Prop
+'P8.ZZ.Has' does not depend on any axioms
+P8.ZZ.pack : P8.Word → P8.ZZ.Blocks
+'P8.ZZ.pack' does not depend on any axioms
+P8.ZZ.pack_full {w : P8.Word} : P8.ZZ.Full (P8.ZZ.pack w)
+'P8.ZZ.pack_full' depends on axioms: [propext, Quot.sound]
+P8.ZZ.pack_flatten {w : P8.Word} : List.flatten (P8.ZZ.pack w) = w
+'P8.ZZ.pack_flatten' depends on axioms: [propext]
+P8.ZZ.pack_free {d : Bool} {w t : P8.Word} : P8.ZZ.Free d (P8.ZZ.pack w) t ↔ P8.ZZ.Good d w t
+'P8.ZZ.pack_free' depends on axioms: [propext]
+P8.ZZ.has_nil {b : Bool} {x : ℕ} : ¬P8.ZZ.Has b [] x
+'P8.ZZ.has_nil' depends on axioms: [propext, Quot.sound]
+P8.ZZ.has_cons {b : Bool} {x : ℕ} {w : P8.Word} {F : P8.ZZ.Blocks} :
+  P8.ZZ.Has b (w :: F) x ↔ P8.ZZ.Top b w x ∨ P8.ZZ.Has b F x
+'P8.ZZ.has_cons' depends on axioms: [propext, Quot.sound]
+P8.ZZ.has_append {b : Bool} {x : ℕ} {F G : P8.ZZ.Blocks} : P8.ZZ.Has b (F ++ G) x ↔ P8.ZZ.Has b F x ∨ P8.ZZ.Has b G x
+'P8.ZZ.has_append' depends on axioms: [propext, Quot.sound]
+P8.ZZ.t_nil {x : ℕ} : ¬P8.T [] x
+'P8.ZZ.t_nil' depends on axioms: [propext]
+P8.ZZ.top_nil {b : Bool} {x : ℕ} : ¬P8.ZZ.Top b [] x
+'P8.ZZ.top_nil' depends on axioms: [propext]
+P8.ZZ.pack_has {b : Bool} {x : ℕ} {w : P8.Word} : P8.ZZ.Has b (P8.ZZ.pack w) x ↔ P8.ZZ.Top b w x
+'P8.ZZ.pack_has' depends on axioms: [propext, Quot.sound]
+P8.ZZ.t_cons {x y : ℕ} {w : P8.Word} : P8.T (y :: w) x ↔ P8.T w x ∨ x = y ∧ ∃ z v, w = z :: v ∧ z < y
+'P8.ZZ.t_cons' depends on axioms: [propext, Quot.sound]
+P8.ZZ.t_split {x m : ℕ} {l r : P8.Word} (hl : P8.ZZ.Small m l) (hr : P8.ZZ.Small m r) :
+  P8.T (l ++ m :: r) x ↔ P8.T l x ∨ P8.T r x ∨ x = m ∧ r ≠ []
+'P8.ZZ.t_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.top_split {b : Bool} {x m : ℕ} {l r : P8.Word} (hl : P8.ZZ.Small m l) (hr : P8.ZZ.Small m r) :
+  P8.ZZ.Top b (l ++ m :: r) x ↔ P8.ZZ.Top b l x ∨ P8.ZZ.Top b r x ∨ x = m ∧ (if b = true then l else r) ≠ []
+'P8.ZZ.top_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.perm_del {n : ℕ} {u v : P8.Word} : P8.IsPerm (n + 1) (u ++ (n + 1) :: v) ↔ P8.IsPerm n (u ++ v)
+'P8.ZZ.perm_del' depends on axioms: [propext]
+P8.ZZ.perm_small {n : ℕ} {w : P8.Word} (h : P8.IsPerm n w) : P8.ZZ.Small (n + 1) w
+'P8.ZZ.perm_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.valid_free_aux {d : Bool} {n : ℕ} {l r : P8.Word} {P Q G : P8.ZZ.Blocks}
+  (hs : P8.ZZ.Small (n + 1) (List.flatten P ++ l ++ r ++ List.flatten Q ++ List.flatten G)) :
+  P8.ZZ.Free d (P ++ (l ++ (n + 1) :: r) :: Q) (List.flatten G) ∧ P8.ZZ.Mono d (List.flatten G) ↔
+    P8.ZZ.Free d (P ++ P8.ZZ.pack l ++ P8.ZZ.pack r) (List.flatten (Q ++ G)) ∧ P8.ZZ.Mono d (List.flatten (Q ++ G))
+'P8.ZZ.valid_free_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.valid_free {d : Bool} {n : ℕ} {l r : P8.Word} {P Q G : P8.ZZ.Blocks} :
+  P8.ZZ.Valid d (n + 1) (P ++ (l ++ (n + 1) :: r) :: Q) G ↔ P8.ZZ.Valid d n (P ++ P8.ZZ.pack l ++ P8.ZZ.pack r) (Q ++ G)
+'P8.ZZ.valid_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.mono_first {w : P8.Word} {m : ℕ} (h : P8.ZZ.Small m w) : P8.ZZ.Mono false (m :: w) ↔ P8.ZZ.Mono false w
+'P8.ZZ.mono_first' does not depend on any axioms
+P8.ZZ.mono_last {w : P8.Word} {m : ℕ} (h : P8.ZZ.Small m w) : P8.ZZ.Mono true (w ++ [m]) ↔ P8.ZZ.Mono true w
+'P8.ZZ.mono_last' depends on axioms: [propext, Quot.sound]
+P8.ZZ.valid_first {n : ℕ} {r : P8.Word} {F G : P8.ZZ.Blocks} :
+  P8.ZZ.Valid false (n + 1) F (((n + 1) :: r) :: G) ↔ P8.ZZ.Valid false n F (P8.ZZ.pack r ++ G)
+'P8.ZZ.valid_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.valid_last {n : ℕ} {r : P8.Word} {F G : P8.ZZ.Blocks} :
+  P8.ZZ.Valid true (n + 1) F (G ++ [r ++ [n + 1]]) ↔ P8.ZZ.Valid true n F (G ++ P8.ZZ.pack r)
+'P8.ZZ.valid_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.Action : Type
+'P8.ZZ.Action' does not depend on any axioms
+P8.ZZ.Action.cut (i j : ℕ) (a b : Bool) : P8.ZZ.Action
+'P8.ZZ.Action.cut' does not depend on any axioms
+P8.ZZ.Action.edge (a : Bool) : P8.ZZ.Action
+'P8.ZZ.Action.edge' does not depend on any axioms
+P8.ZZ.cutTag (d : Bool) (P Q : P8.ZZ.Blocks) (l r : P8.Word) : P8.ZZ.Action
+'P8.ZZ.cutTag' does not depend on any axioms
+P8.ZZ.Move (n : ℕ) : Bool → P8.ZZ.Blocks → P8.ZZ.Blocks → P8.ZZ.Action → P8.ZZ.Blocks → P8.ZZ.Blocks → Prop
+'P8.ZZ.Move' does not depend on any axioms
+P8.ZZ.Move.cut {n : ℕ} (d : Bool) (P Q G : P8.ZZ.Blocks) (l r : P8.Word) :
+  P8.ZZ.Move n d (P ++ (l ++ (n + 1) :: r) :: Q) G (P8.ZZ.cutTag d P Q l r) (P ++ P8.ZZ.pack l ++ P8.ZZ.pack r) (Q ++ G)
+'P8.ZZ.Move.cut' does not depend on any axioms
+P8.ZZ.Move.first {n : ℕ} (F G : P8.ZZ.Blocks) (r : P8.Word) :
+  P8.ZZ.Move n false F (((n + 1) :: r) :: G) (P8.ZZ.Action.edge (List.isEmpty r)) F (P8.ZZ.pack r ++ G)
+'P8.ZZ.Move.first' does not depend on any axioms
+P8.ZZ.Move.last {n : ℕ} (F G : P8.ZZ.Blocks) (r : P8.Word) :
+  P8.ZZ.Move n true F (G ++ [r ++ [n + 1]]) (P8.ZZ.Action.edge (List.isEmpty r)) F (G ++ P8.ZZ.pack r)
+'P8.ZZ.Move.last' does not depend on any axioms
+P8.ZZ.Move.valid {d : Bool} {n : ℕ} {F G L R : P8.ZZ.Blocks} {a : P8.ZZ.Action} (h : P8.ZZ.Move n d F G a L R) :
+  P8.ZZ.Valid d (n + 1) F G ↔ P8.ZZ.Valid d n L R
+'P8.ZZ.Move.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.cut_at {m : ℕ} {F : P8.ZZ.Blocks} (h : m ∈ List.flatten F) : ∃ P Q l r, F = P ++ (l ++ m :: r) :: Q
+'P8.ZZ.cut_at' depends on axioms: [propext, Quot.sound]
+P8.ZZ.full_flat {F : P8.ZZ.Blocks} (e : P8.ZZ.Full F) (h : List.flatten F = []) : F = []
+'P8.ZZ.full_flat' depends on axioms: [propext, Quot.sound]
+P8.ZZ.leftmost {m : ℕ} {u v : P8.Word} (h : P8.ZZ.Mono false (u ++ m :: v)) (e : P8.ZZ.Small m u) : u = []
+'P8.ZZ.leftmost' depends on axioms: [propext, Quot.sound]
+P8.ZZ.rightmost {m : ℕ} {u v : P8.Word} (h : P8.ZZ.Mono true (u ++ m :: v)) (e : P8.ZZ.Small m v) : v = []
+'P8.ZZ.rightmost' depends on axioms: [propext, Quot.sound]
+P8.ZZ.decompose {d : Bool} {n : ℕ} {F G : P8.ZZ.Blocks} (h : P8.ZZ.Valid d (n + 1) F G) :
+  ∃ a L R, P8.ZZ.Move n d F G a L R
+'P8.ZZ.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.Adds (d b : Bool) : P8.ZZ.Action → Prop
+'P8.ZZ.Adds' does not depend on any axioms
+P8.ZZ.adds_flip {d b : Bool} {a : P8.ZZ.Action} : P8.ZZ.Adds (!d) (!b) a ↔ P8.ZZ.Adds d b a
+'P8.ZZ.adds_flip' depends on axioms: [propext]
+P8.ZZ.Move.tops {d b : Bool} {n x : ℕ} {F G L R : P8.ZZ.Blocks} {a : P8.ZZ.Action} (h : P8.ZZ.Move n d F G a L R)
+  (e : P8.ZZ.Valid d n L R) : P8.ZZ.Has b (F ++ G) x ↔ P8.ZZ.Has b (L ++ R) x ∨ x = n + 1 ∧ P8.ZZ.Adds d b a
+'P8.ZZ.Move.tops' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.head_unique {α : Type} {p q s t : List α} {x y : α} (C : α → Prop) (e : p ++ x :: s = q ++ y :: t) (hx : C x)
+  (hy : C y) (hp : ∀ a ∈ p, ¬C a) (hq : ∀ a ∈ q, ¬C a) : p = q ∧ x = y ∧ s = t
+'P8.ZZ.head_unique' depends on axioms: [propext, Quot.sound]
+P8.ZZ.cut_bounds {d : Bool} {n : ℕ} {P Q G : P8.ZZ.Blocks} {l r : P8.Word}
+  (e : P8.ZZ.Valid d (n + 1) (P ++ (l ++ (n + 1) :: r) :: Q) G) :
+  P8.ZZ.Small (n + 1) (List.flatten P) ∧ P8.ZZ.Small (n + 1) l ∧ P8.ZZ.Small (n + 1) (List.flatten G)
+'P8.ZZ.cut_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.small_excl {m : ℕ} {F : P8.ZZ.Blocks} (h : P8.ZZ.Small m (List.flatten F)) (v : P8.Word) : v ∈ F → m ∉ v
+'P8.ZZ.small_excl' depends on axioms: [propext, Quot.sound]
+P8.ZZ.cut_unique {m : ℕ} {P Q P' Q' : P8.ZZ.Blocks} {l r l' r' : P8.Word}
+  (e : P ++ (l ++ m :: r) :: Q = P' ++ (l' ++ m :: r') :: Q') (hp : P8.ZZ.Small m (List.flatten P))
+  (hl : P8.ZZ.Small m l) (hp' : P8.ZZ.Small m (List.flatten P')) (hl' : P8.ZZ.Small m l') :
+  P = P' ∧ Q = Q' ∧ l = l' ∧ r = r'
+'P8.ZZ.cut_unique' depends on axioms: [propext, Quot.sound]
+P8.ZZ.move_det {d : Bool} {n : ℕ} {F G L R F' G' L' R' : P8.ZZ.Blocks} {a a' : P8.ZZ.Action}
+  (h : P8.ZZ.Move n d F G a L R) (h' : P8.ZZ.Move n d F' G' a' L' R') (e : P8.ZZ.Valid d (n + 1) F G) (f : F = F')
+  (g : G = G') : a = a' ∧ L = L' ∧ R = R'
+'P8.ZZ.move_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.pack_len {l : P8.Word} : List.length (P8.ZZ.pack l) = if List.isEmpty l = true then 0 else 1
+'P8.ZZ.pack_len' does not depend on any axioms
+P8.ZZ.pack_inj {l r : P8.Word} (e : P8.ZZ.pack l = P8.ZZ.pack r) : l = r
+'P8.ZZ.pack_inj' depends on axioms: [propext]
+P8.ZZ.move_inj {d : Bool} {n : ℕ} {F G L R F' G' L' R' : P8.ZZ.Blocks} {a a' : P8.ZZ.Action}
+  (h : P8.ZZ.Move n d F G a L R) (h' : P8.ZZ.Move n d F' G' a' L' R') (e : a = a') (f : L = L') (g : R = R') :
+  F = F' ∧ G = G'
+'P8.ZZ.move_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.split_len {F G L : P8.ZZ.Blocks} (h : List.length L = List.length F + List.length G) :
+  ∃ U V, L = U ++ V ∧ List.length U = List.length F ∧ List.length V = List.length G
+'P8.ZZ.split_len' depends on axioms: [propext, Quot.sound]
+P8.ZZ.read_pack {F : P8.ZZ.Blocks} (w : P8.Word) (e : P8.ZZ.Full F) (h : List.length F = List.length (P8.ZZ.pack w)) :
+  ∃ z, F = P8.ZZ.pack z ∧ List.isEmpty z = List.isEmpty w
+'P8.ZZ.read_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.move_lift {d : Bool} {n : ℕ} {F G L R L' R' : P8.ZZ.Blocks} {a : P8.ZZ.Action} (h : P8.ZZ.Move n d F G a L R)
+  (e : P8.ZZ.Valid (!d) n L' R') (f : List.length L' = List.length L) (g : List.length R' = List.length R) :
+  ∃ F' G', P8.ZZ.Move n (!d) F' G' a L' R' ∧ List.length F' = List.length F ∧ List.length G' = List.length G
+'P8.ZZ.move_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.Twin (d d' : Bool) : ℕ → P8.ZZ.Blocks → P8.ZZ.Blocks → P8.ZZ.Blocks → P8.ZZ.Blocks → Prop
+'P8.ZZ.Twin' does not depend on any axioms
+P8.ZZ.Twin.base {d d' : Bool} : P8.ZZ.Twin d d' 0 [] [] [] []
+'P8.ZZ.Twin.base' does not depend on any axioms
+P8.ZZ.Twin.next {d d' : Bool} {n : ℕ} {F G F' G' L R L' R' : P8.ZZ.Blocks} {a : P8.ZZ.Action} :
+  P8.ZZ.Move n d F G a L R →
+    P8.ZZ.Move n d' F' G' a L' R' → P8.ZZ.Twin d d' n L R L' R' → P8.ZZ.Twin d d' (n + 1) F G F' G'
+'P8.ZZ.Twin.next' does not depend on any axioms
+P8.ZZ.Twin.swap {d d' : Bool} {n : ℕ} {F G F' G' : P8.ZZ.Blocks} (h : P8.ZZ.Twin d d' n F G F' G') :
+  P8.ZZ.Twin d' d n F' G' F G
+'P8.ZZ.Twin.swap' does not depend on any axioms
+P8.ZZ.Twin.unique {d d' : Bool} {n : ℕ} {F G L R F' G' : P8.ZZ.Blocks} (h : P8.ZZ.Twin d d' n F G F' G')
+  (e : P8.ZZ.Valid d n F G) (k : P8.ZZ.Twin d d' n F G L R) : F' = L ∧ G' = R
+'P8.ZZ.Twin.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.Twin.tops {d b : Bool} {n : ℕ} {F G F' G' : P8.ZZ.Blocks} (h : P8.ZZ.Twin d (!d) n F G F' G')
+  (e : P8.ZZ.Valid d n F G) (e' : P8.ZZ.Valid (!d) n F' G') (x : ℕ) :
+  P8.ZZ.Has b (F ++ G) x ↔ P8.ZZ.Has (!b) (F' ++ G') x
+'P8.ZZ.Twin.tops' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.twin_exists {d : Bool} {n : ℕ} {F G : P8.ZZ.Blocks} (e : P8.ZZ.Valid d n F G) :
+  ∃ F' G',
+    P8.ZZ.Twin d (!d) n F G F' G' ∧
+      P8.ZZ.Valid (!d) n F' G' ∧ List.length F' = List.length F ∧ List.length G' = List.length G
+'P8.ZZ.twin_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.Cell (d b : Bool) (n : ℕ) (S : P8.Labels) : Type
+'P8.ZZ.Cell' does not depend on any axioms
+P8.ZZ.valid_pack {d : Bool} {n : ℕ} {w : P8.Word} :
+  P8.ZZ.Valid d n (P8.ZZ.pack w) [] ↔ P8.IsPerm n w ∧ P8.Avoid w (P8.ZZ.pat d)
+'P8.ZZ.valid_pack' depends on axioms: [propext, Quot.sound]
+P8.ZZ.cell_match {d b : Bool} {n : ℕ} {S : P8.Labels} (v : P8.ZZ.Cell d b n S) :
+  ∃ u, P8.ZZ.Twin d (!d) n (P8.ZZ.pack ↑v) [] (P8.ZZ.pack ↑u) []
+'P8.ZZ.cell_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.cell_bij {d b : Bool} {n : ℕ} {S : P8.Labels} : P8.Equip (P8.ZZ.Cell d b n S) (P8.ZZ.Cell (!d) (!b) n S)
+'P8.ZZ.cell_bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZZ.reverse_cell (d : Bool) (n : ℕ) (S : P8.Labels) :
+  P8.Equip (P8.Fiber n (List.reverse (P8.ZZ.pat d)) fun w => ∀ (x : ℕ), P8.T w x ↔ S x) (P8.ZZ.Cell d true n S)
+'P8.ZZ.reverse_cell' depends on axioms: [propext, Quot.sound]
+P8.ZZ.plain_cell (d : Bool) (n : ℕ) (S : P8.Labels) :
+  P8.Equip (P8.ZZ.Cell d false n S) (P8.Fiber n (P8.ZZ.pat d) fun w => ∀ (x : ℕ), P8.T w x ↔ S x)
+'P8.ZZ.plain_cell' depends on axioms: [propext, Quot.sound]
+P8.ZZ.pair (d : Bool) : P8.DT (List.reverse (P8.ZZ.pat d)) (P8.ZZ.pat !d)
+'P8.ZZ.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.zhangZhao : P8.ZhangZhaoTarget
+'P8.zhangZhao' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.p (w : P8.Word) (x : ℕ) : ℕ
+'P8.ZY.p' does not depend on any axioms
+P8.ZY.strict {w : P8.Word} {x y : ℕ} (hx : x ∈ w) (ne : x ≠ y) : P8.ZY.p w x ≠ P8.ZY.p w y
+'P8.ZY.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.byPos {w : P8.Word} {R : ℕ → ℕ → Prop} (hw : List.Nodup w) :
+  List.Pairwise R w ↔ ∀ x ∈ w, ∀ y ∈ w, P8.ZY.p w x < P8.ZY.p w y → R x y
+'P8.ZY.byPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.byOrder {v w : P8.Word} (hw : List.Nodup w) (hv : List.Nodup v) (e : List.Perm w v)
+  (h : ∀ x ∈ w, ∀ y ∈ w, P8.ZY.p w x < P8.ZY.p w y → P8.ZY.p v x < P8.ZY.p v y) : w = v
+'P8.ZY.byOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.L (k : ℕ) (w : P8.Word) (x : ℕ) : Prop
+'P8.ZY.L' does not depend on any axioms
+P8.ZY.A (k : ℕ) (w : P8.Word) (x : ℕ) : Prop
+'P8.ZY.A' does not depend on any axioms
+P8.ZY.anchor {w : P8.Word} {k x : ℕ} (hx : x ∈ w) (h : k ≤ x) : P8.ZY.A k w x
+'P8.ZY.anchor' depends on axioms: [propext, Quot.sound]
+P8.ZY.pre {w : P8.Word} {k x : ℕ} (hx : x ∈ w) (h : P8.ZY.p w x ≤ P8.ZY.p w k) : P8.ZY.A k w x
+'P8.ZY.pre' depends on axioms: [propext, Quot.sound]
+P8.ZY.A.bound {w : P8.Word} {k a : ℕ} (ha : P8.ZY.A k w a) (h : P8.ZY.p w k < P8.ZY.p w a) : k < a
+'P8.ZY.A.bound' depends on axioms: [propext, Quot.sound]
+P8.ZY.casesAL {w : P8.Word} {x : ℕ} (hx : x ∈ w) (k : ℕ) : P8.ZY.A k w x ∨ P8.ZY.L k w x
+'P8.ZY.casesAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.front (k : ℕ) (w : P8.Word) (x : ℕ) : Finset ℕ
+'P8.ZY.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.s (k : ℕ) (w : P8.Word) (x : ℕ) : ℕ
+'P8.ZY.s' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.memFront {w : P8.Word} {k x a : ℕ} : a ∈ P8.ZY.front k w x ↔ P8.ZY.A k w a ∧ P8.ZY.p w a < P8.ZY.p w x
+'P8.ZY.memFront' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.frontMono {w : P8.Word} {k x y : ℕ} (h : P8.ZY.p w x ≤ P8.ZY.p w y) : P8.ZY.front k w x ⊆ P8.ZY.front k w y
+'P8.ZY.frontMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.smono {w : P8.Word} {x y : ℕ} (k : ℕ) (h : P8.ZY.p w x ≤ P8.ZY.p w y) : P8.ZY.s k w x ≤ P8.ZY.s k w y
+'P8.ZY.smono' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.slt {w : P8.Word} {k x y : ℕ} (h : P8.ZY.s k w x < P8.ZY.s k w y) : P8.ZY.p w x < P8.ZY.p w y
+'P8.ZY.slt' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.beforeA {w : P8.Word} {k x a : ℕ} (ha : P8.ZY.A k w a) : P8.ZY.p w a < P8.ZY.p w x ↔ P8.ZY.s k w a < P8.ZY.s k w x
+'P8.ZY.beforeA' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.afterL {w : P8.Word} {k x a : ℕ} (ha : P8.ZY.A k w a) (hx : P8.ZY.L k w x) :
+  P8.ZY.p w x < P8.ZY.p w a ↔ P8.ZY.s k w x ≤ P8.ZY.s k w a
+'P8.ZY.afterL' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.gap {w : P8.Word} {k x y : ℕ} (hx : P8.ZY.L k w x) (h : P8.ZY.s k w x < P8.ZY.s k w y) :
+  ∃ a, P8.ZY.A k w a ∧ P8.ZY.p w x < P8.ZY.p w a ∧ P8.ZY.p w a < P8.ZY.p w y
+'P8.ZY.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.inside {w : P8.Word} {k x y z : ℕ} (_hx : P8.ZY.L k w x) (hz : z ∈ w) (h : P8.ZY.s k w x = P8.ZY.s k w y)
+  (l : P8.ZY.p w x < P8.ZY.p w z) (r : P8.ZY.p w z < P8.ZY.p w y) : P8.ZY.L k w z ∧ P8.ZY.s k w z = P8.ZY.s k w x
+'P8.ZY.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match (k : ℕ) (w v : P8.Word) : Prop
+'P8.ZY.Match' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.mk {k : ℕ} {w v : P8.Word} (perm : List.Perm w v) (low : ∀ (x : ℕ), P8.ZY.L k w x ↔ P8.ZY.L k v x)
+  (fixed : ∀ {a : ℕ}, P8.ZY.A k w a → P8.ZY.s k w a = P8.ZY.s k v a)
+  (fwd : ∀ {x : ℕ}, P8.ZY.L k w x → ∃ y, P8.ZY.L k v y ∧ P8.ZY.s k v y = P8.ZY.s k w x)
+  (bwd : ∀ {x : ℕ}, P8.ZY.L k v x → ∃ y, P8.ZY.L k w y ∧ P8.ZY.s k w y = P8.ZY.s k v x)
+  (block : ∀ {x y : ℕ}, P8.ZY.L k w x → P8.ZY.L k w y → (P8.ZY.s k w x = P8.ZY.s k w y ↔ P8.ZY.s k v x = P8.ZY.s k v y))
+  (inner :
+    ∀ {x y : ℕ},
+      P8.ZY.L k w x →
+        P8.ZY.L k w y → P8.ZY.s k w x = P8.ZY.s k w y → (P8.ZY.p w x < P8.ZY.p w y ↔ P8.ZY.p v x < P8.ZY.p v y)) :
+  P8.ZY.Match k w v
+'P8.ZY.Match.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.perm {k : ℕ} {w v : P8.Word} (self : P8.ZY.Match k w v) : List.Perm w v
+'P8.ZY.Match.perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.low {k : ℕ} {w v : P8.Word} (self : P8.ZY.Match k w v) (x : ℕ) : P8.ZY.L k w x ↔ P8.ZY.L k v x
+'P8.ZY.Match.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.fixed {k : ℕ} {w v : P8.Word} (self : P8.ZY.Match k w v) {a : ℕ} :
+  P8.ZY.A k w a → P8.ZY.s k w a = P8.ZY.s k v a
+'P8.ZY.Match.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.fwd {k : ℕ} {w v : P8.Word} (self : P8.ZY.Match k w v) {x : ℕ} :
+  P8.ZY.L k w x → ∃ y, P8.ZY.L k v y ∧ P8.ZY.s k v y = P8.ZY.s k w x
+'P8.ZY.Match.fwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.bwd {k : ℕ} {w v : P8.Word} (self : P8.ZY.Match k w v) {x : ℕ} :
+  P8.ZY.L k v x → ∃ y, P8.ZY.L k w y ∧ P8.ZY.s k w y = P8.ZY.s k v x
+'P8.ZY.Match.bwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.block {k : ℕ} {w v : P8.Word} (self : P8.ZY.Match k w v) {x y : ℕ} :
+  P8.ZY.L k w x → P8.ZY.L k w y → (P8.ZY.s k w x = P8.ZY.s k w y ↔ P8.ZY.s k v x = P8.ZY.s k v y)
+'P8.ZY.Match.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.inner {k : ℕ} {w v : P8.Word} (self : P8.ZY.Match k w v) {x y : ℕ} :
+  P8.ZY.L k w x →
+    P8.ZY.L k w y → P8.ZY.s k w x = P8.ZY.s k w y → (P8.ZY.p w x < P8.ZY.p w y ↔ P8.ZY.p v x < P8.ZY.p v y)
+'P8.ZY.Match.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.anc {v w : P8.Word} {k : ℕ} (m : P8.ZY.Match k w v) (a : ℕ) : P8.ZY.A k w a ↔ P8.ZY.A k v a
+'P8.ZY.Match.anc' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.symm {v w : P8.Word} {k : ℕ} (m : P8.ZY.Match k w v) : P8.ZY.Match k v w
+'P8.ZY.Match.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.trans {u v w : P8.Word} {k : ℕ} (m : P8.ZY.Match k w v) (q : P8.ZY.Match k v u) : P8.ZY.Match k w u
+'P8.ZY.Match.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.aa {v w : P8.Word} {k a b : ℕ} (m : P8.ZY.Match k w v) (ha : P8.ZY.A k w a) (hb : P8.ZY.A k w b) :
+  P8.ZY.p w a < P8.ZY.p w b ↔ P8.ZY.p v a < P8.ZY.p v b
+'P8.ZY.Match.aa' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.al {v w : P8.Word} {k x y a : ℕ} (m : P8.ZY.Match k w v) (ha : P8.ZY.A k w a)
+  (e : P8.ZY.s k w x = P8.ZY.s k v y) : P8.ZY.p w a < P8.ZY.p w x ↔ P8.ZY.p v a < P8.ZY.p v y
+'P8.ZY.Match.al' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.la {v w : P8.Word} {k x y a : ℕ} (m : P8.ZY.Match k w v) (ha : P8.ZY.A k w a) (hx : P8.ZY.L k w x)
+  (hy : P8.ZY.L k v y) (e : P8.ZY.s k w x = P8.ZY.s k v y) : P8.ZY.p w x < P8.ZY.p w a ↔ P8.ZY.p v y < P8.ZY.p v a
+'P8.ZY.Match.la' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.cmp (d : Bool) (x y : ℕ) : Prop
+'P8.ZY.cmp' does not depend on any axioms
+P8.ZY.score (d : Bool) (k x : ℕ) : ℕ
+'P8.ZY.score' does not depend on any axioms
+P8.ZY.score_lt {d : Bool} {k x y : ℕ} (hx : x < k) (hy : y < k) :
+  P8.ZY.score d k x < P8.ZY.score d k y ↔ P8.ZY.cmp d x y
+'P8.ZY.score_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.asym {d : Bool} {x y : ℕ} (h : P8.ZY.cmp d x y) : ¬P8.ZY.cmp d y x
+'P8.ZY.asym' depends on axioms: [propext, Quot.sound]
+P8.ZY.cmpFlip {d : Bool} {x y : ℕ} (h : x ≠ y) : P8.ZY.cmp (!d) x y ↔ ¬P8.ZY.cmp d x y
+'P8.ZY.cmpFlip' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.reverseCmp {d : Bool} {x y : ℕ} (h : x ≠ y) : P8.ZY.cmp d y x ↔ ¬P8.ZY.cmp d x y
+'P8.ZY.reverseCmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Hit (k : ℕ) (w : P8.Word) (x y : ℕ) : Prop
+'P8.ZY.Hit' does not depend on any axioms
+P8.ZY.Rule (d : Bool) (k : ℕ) (w : P8.Word) : Prop
+'P8.ZY.Rule' does not depend on any axioms
+P8.ZY.Shadow (k : ℕ) (w : P8.Word) (i j : ℕ) : Prop
+'P8.ZY.Shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Hit.order {w : P8.Word} {k x y : ℕ} (h : P8.ZY.Hit k w x y) : P8.ZY.p w x < P8.ZY.p w y
+'P8.ZY.Hit.order' does not depend on any axioms
+P8.ZY.Hit.zero {w : P8.Word} {k x y : ℕ} (h : P8.ZY.Hit k w x y) : P8.ZY.Hit 0 w x y
+'P8.ZY.Hit.zero' depends on axioms: [propext, Quot.sound]
+P8.ZY.hitShadow {w : P8.Word} {k x y : ℕ} (hx : P8.ZY.L k w x) (hy : P8.ZY.L k w y) :
+  P8.ZY.Hit k w x y ↔ P8.ZY.Shadow k w (P8.ZY.s k w x) (P8.ZY.s k w y)
+'P8.ZY.hitShadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.lowHit {w : P8.Word} {k x y i : ℕ} (hk : k ∈ w) (hx : P8.ZY.L k w x) (hy : P8.ZY.L k w y)
+  (lt : P8.ZY.s k w x < P8.ZY.s k w y) (ht : i < k) : P8.ZY.Hit i w x y
+'P8.ZY.lowHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Rule.sign {d : Bool} {w : P8.Word} {k x y : ℕ} (r : P8.ZY.Rule d k w) (hk : k ∈ w) (hx : P8.ZY.L k w x)
+  (hy : P8.ZY.L k w y) (lt : P8.ZY.s k w x < P8.ZY.s k w y) :
+  P8.ZY.cmp d x y ↔ P8.ZY.Shadow k w (P8.ZY.s k w x) (P8.ZY.s k w y)
+'P8.ZY.Rule.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Rule.uniform {d : Bool} {w : P8.Word} {k x y a b : ℕ} (r : P8.ZY.Rule d k w) (hk : k ∈ w) (hx : P8.ZY.L k w x)
+  (hy : P8.ZY.L k w y) (ha : P8.ZY.L k w a) (hb : P8.ZY.L k w b) (e : P8.ZY.s k w x = P8.ZY.s k w a)
+  (f : P8.ZY.s k w y = P8.ZY.s k w b) (ne : P8.ZY.s k w x ≠ P8.ZY.s k w y) : P8.ZY.cmp d x y ↔ P8.ZY.cmp d a b
+'P8.ZY.Rule.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.shadow {v w : P8.Word} {k i j : ℕ} (m : P8.ZY.Match k w v) (h : P8.ZY.Shadow k w i j) : P8.ZY.Shadow k v i j
+'P8.ZY.Match.shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.sign {d : Bool} {v w : P8.Word} {k x y a b : ℕ} (m : P8.ZY.Match k w v) (hk : k ∈ w) (rw : P8.ZY.Rule d k w)
+  (rv : P8.ZY.Rule d k v) (hx : P8.ZY.L k w x) (hy : P8.ZY.L k w y) (ha : P8.ZY.L k v a) (hb : P8.ZY.L k v b)
+  (e : P8.ZY.s k w x = P8.ZY.s k v a) (f : P8.ZY.s k w y = P8.ZY.s k v b) (g : P8.ZY.s k w x < P8.ZY.s k w y) :
+  P8.ZY.cmp d x y ↔ P8.ZY.cmp d a b
+'P8.ZY.Match.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.rigid {d : Bool} {v w : P8.Word} {k x : ℕ} (m : P8.ZY.Match k w v) (hk : k ∈ w) (rw : P8.ZY.Rule d k w)
+  (rv : P8.ZY.Rule d k v) (hx : P8.ZY.L k w x) : P8.ZY.s k w x = P8.ZY.s k v x
+'P8.ZY.Match.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.unique {d : Bool} {v w : P8.Word} {k : ℕ} (m : P8.ZY.Match k w v) (hw : List.Nodup w) (hk : k ∈ w)
+  (rw : P8.ZY.Rule d k w) (rv : P8.ZY.Rule d k v) : w = v
+'P8.ZY.Match.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.slots (k : ℕ) (w : P8.Word) : Finset ℕ
+'P8.ZY.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.slot {w : P8.Word} {k i : ℕ} : i ∈ P8.ZY.slots k w ↔ ∃ x, P8.ZY.L k w x ∧ P8.ZY.s k w x = i
+'P8.ZY.slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.L.slotMem {w : P8.Word} {k x : ℕ} (hx : P8.ZY.L k w x) : P8.ZY.s k w x ∈ P8.ZY.slots k w
+'P8.ZY.L.slotMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Rep (k : ℕ) (w : P8.Word) (i : ℕ) : ℕ
+'P8.ZY.Rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.rep {w : P8.Word} {k i : ℕ} (h : i ∈ P8.ZY.slots k w) :
+  P8.ZY.L k w (P8.ZY.Rep k w i) ∧ P8.ZY.s k w (P8.ZY.Rep k w i) = i
+'P8.ZY.rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Arranged (d : Bool) (k : ℕ) (w : P8.Word) : Prop
+'P8.ZY.Arranged' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.rearrange (D : Finset ℕ) (f : ℕ → ℕ) (h : Set.InjOn f ↑D) :
+  ∃ g, (∀ i ∈ D, g i ∈ D) ∧ (∀ i ∈ D, ∃ j ∈ D, g j = i) ∧ ∀ i ∈ D, ∀ j ∈ D, g i < g j ↔ f i < f j
+'P8.ZY.rearrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.obtainSlots {d : Bool} {w : P8.Word} {k : ℕ} (hk : k ∈ w) (r : P8.ZY.Rule d k w) :
+  ∃ g,
+    (∀ i ∈ P8.ZY.slots k w, g i ∈ P8.ZY.slots k w) ∧
+      (∀ i ∈ P8.ZY.slots k w, ∃ j ∈ P8.ZY.slots k w, g j = i) ∧
+        Set.InjOn g ↑(P8.ZY.slots k w) ∧
+          ∀ (x y : ℕ), P8.ZY.L k w x → P8.ZY.L k w y → g (P8.ZY.s k w x) < g (P8.ZY.s k w y) → P8.ZY.cmp d x y
+'P8.ZY.obtainSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.stable {w : P8.Word} (hw : List.Nodup w) (f : ℕ → ℕ) :
+  ∃ v, List.Perm v w ∧ ∀ x ∈ w, ∀ y ∈ w, P8.ZY.p v x < P8.ZY.p v y ↔ f x < f y ∨ f x = f y ∧ P8.ZY.p w x < P8.ZY.p w y
+'P8.ZY.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.sorted {d : Bool} {w : P8.Word} {k : ℕ} (hw : List.Nodup w) (hk : k ∈ w) (r : P8.ZY.Rule d k w) :
+  ∃ v, P8.ZY.Match k w v ∧ P8.ZY.Arranged d k v
+'P8.ZY.sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Cut (d : Bool) (k : ℕ) (w : P8.Word) : Prop
+'P8.ZY.Cut' does not depend on any axioms
+P8.ZY.Rule.cut {d : Bool} {w : P8.Word} {k : ℕ} (r : P8.ZY.Rule d k w) : P8.ZY.Cut d k w
+'P8.ZY.Rule.cut' depends on axioms: [propext, Quot.sound]
+P8.ZY.Arranged.cut {d : Bool} {w : P8.Word} {k : ℕ} (r : P8.ZY.Arranged d k w) : P8.ZY.Cut d k w
+'P8.ZY.Arranged.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.cut {d : Bool} {v w : P8.Word} {k y a b : ℕ} (m : P8.ZY.Match k w v) (hk : k ∈ w) (cw : P8.ZY.Cut d k w)
+  (cv : P8.ZY.Cut d k v) (ha : a ∈ w) (hb : b ∈ w) (t : k < a) (u : a < b) (e : P8.ZY.p w a < P8.ZY.p w k)
+  (hy : P8.ZY.L k w y) (g : P8.ZY.p w b < P8.ZY.p w y) : P8.ZY.p v b < P8.ZY.p v y
+'P8.ZY.Match.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Separated (k : ℕ) (w : P8.Word) : Prop
+'P8.ZY.Separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Arranged.sep {d : Bool} {w : P8.Word} {k : ℕ} (r : P8.ZY.Arranged d k w) : P8.ZY.Separated k w
+'P8.ZY.Arranged.sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.sep {v w : P8.Word} {k : ℕ} (m : P8.ZY.Match k w v) (r : P8.ZY.Separated k v) : P8.ZY.Separated k w
+'P8.ZY.Match.sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.high {d : Bool} {v w : P8.Word} {k x y : ℕ} (m : P8.ZY.Match k w v) (r : P8.ZY.Rule d k w) (hx : x ∈ v)
+  (hy : y ∈ v) (h : k ≤ x ∨ k ≤ y) (hit : P8.ZY.Hit 0 v x y) : P8.ZY.cmp d x y
+'P8.ZY.Match.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.prefixHit {v w : P8.Word} {k x y i : ℕ} (m : P8.ZY.Match k w v) (hx : x ∈ w) (hy : y ∈ w)
+  (h : P8.ZY.p w y ≤ P8.ZY.p w k) (hit : P8.ZY.Hit i w x y) : P8.ZY.Hit i v x y
+'P8.ZY.Match.prefixHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.outerHit {d : Bool} {v w : P8.Word} {k x y i : ℕ} (m : P8.ZY.Match k w v) (hk : k ∈ w)
+  (cw : P8.ZY.Cut d k w) (cv : P8.ZY.Cut d k v) (hx : x ∈ w) (h : P8.ZY.p w x < P8.ZY.p w k) (hy : P8.ZY.L k w y)
+  (hit : P8.ZY.Hit i w x y) : P8.ZY.Hit i v x y
+'P8.ZY.Match.outerHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.innerHit {v w : P8.Word} {k x y i : ℕ} (m : P8.ZY.Match k w v) (sep : P8.ZY.Separated k w)
+  (hx : P8.ZY.L k w x) (hy : P8.ZY.L k w y) (es : P8.ZY.s k w x = P8.ZY.s k w y) (hit : P8.ZY.Hit i w x y) :
+  P8.ZY.Hit i v x y ∧ i + 1 < k
+'P8.ZY.Match.innerHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.step {d : Bool} {v w : P8.Word} {k : ℕ} (m : P8.ZY.Match (k + 1) w v) (hk : k + 1 ∈ w)
+  (r : P8.ZY.Rule d (k + 1) w) (arr : P8.ZY.Arranged d (k + 1) v) : P8.ZY.Rule d k v
+'P8.ZY.Match.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.pat (d : Bool) : P8.Word
+'P8.ZY.pat' does not depend on any axioms
+P8.ZY.isPat (d : Bool) : P8.IsPerm 4 (P8.ZY.pat d)
+'P8.ZY.isPat' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.patSame {d : Bool} {x y a b : ℕ} :
+  P8.SameOrder [a, x, b, y] (P8.ZY.pat d) ↔ x < a ∧ y < a ∧ a < b ∧ P8.ZY.cmp d x y
+'P8.ZY.patSame' depends on axioms: [propext, Quot.sound]
+P8.ZY.idxOrder {w : P8.Word} (hw : List.Nodup w) : List.Pairwise (fun x y => P8.ZY.p w x < P8.ZY.p w y) w
+'P8.ZY.idxOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.ofOrdered {v w : P8.Word} (hw : List.Nodup w) (h : v ⊆ w)
+  (e : List.Pairwise (fun x y => P8.ZY.p w x < P8.ZY.p w y) v) : List.Sublist v w
+'P8.ZY.ofOrdered' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.getFour {w : P8.Word} (h : List.length w = 4) : ∃ a x b y, w = [a, x, b, y]
+'P8.ZY.getFour' depends on axioms: [propext, Quot.sound]
+P8.ZY.avoid_iff {d : Bool} {w : P8.Word} (hw : List.Nodup w) :
+  P8.Avoid w (P8.ZY.pat d) ↔ ∀ x ∈ w, ∀ y ∈ w, P8.ZY.Hit 0 w x y → ¬P8.ZY.cmp d x y
+'P8.ZY.avoid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.nd {w : P8.Word} {n : ℕ} (hw : P8.IsPerm n w) : List.Nodup w
+'P8.ZY.nd' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.start {d : Bool} {w : P8.Word} {n : ℕ} (hw : P8.IsPerm n w) (h : P8.Avoid w (P8.ZY.pat d)) : P8.ZY.Rule d n w
+'P8.ZY.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.finish {d : Bool} {w : P8.Word} (hw : List.Nodup w) (h : P8.ZY.Rule d 0 w) : P8.Avoid w (P8.ZY.pat !d)
+'P8.ZY.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Edge (w : P8.Word) (x y : ℕ) : Prop
+'P8.ZY.Edge' does not depend on any axioms
+P8.ZY.InStat (d : Bool) (w : P8.Word) (y : ℕ) : Prop
+'P8.ZY.InStat' does not depend on any axioms
+P8.ZY.Next (w : P8.Word) (x y : ℕ) : Prop
+'P8.ZY.Next' does not depend on any axioms
+P8.ZY.Next.mk {w : P8.Word} {x y : ℕ} (left : x ∈ w) (right : y ∈ w) (step : P8.ZY.p w x + 1 = P8.ZY.p w y) :
+  P8.ZY.Next w x y
+'P8.ZY.Next.mk' does not depend on any axioms
+P8.ZY.Next.left {w : P8.Word} {x y : ℕ} (self : P8.ZY.Next w x y) : x ∈ w
+'P8.ZY.Next.left' does not depend on any axioms
+P8.ZY.Next.right {w : P8.Word} {x y : ℕ} (self : P8.ZY.Next w x y) : y ∈ w
+'P8.ZY.Next.right' does not depend on any axioms
+P8.ZY.Next.step {w : P8.Word} {x y : ℕ} (self : P8.ZY.Next w x y) : P8.ZY.p w x + 1 = P8.ZY.p w y
+'P8.ZY.Next.step' does not depend on any axioms
+P8.ZY.Next.lt {w : P8.Word} {x y : ℕ} (n : P8.ZY.Next w x y) : P8.ZY.p w x < P8.ZY.p w y
+'P8.ZY.Next.lt' depends on axioms: [propext, Quot.sound]
+P8.ZY.nextIff {w : P8.Word} {x y : ℕ} (hw : List.Nodup w) : P8.ZY.Next w x y ↔ P8.ZY.Edge w x y
+'P8.ZY.nextIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.nextMake {w : P8.Word} {x y : ℕ} (hw : List.Nodup w) (hx : x ∈ w) (hy : y ∈ w) (h : P8.ZY.p w x < P8.ZY.p w y)
+  (none : ∀ z ∈ w, P8.ZY.p w x < P8.ZY.p w z → P8.ZY.p w z < P8.ZY.p w y → False) : P8.ZY.Next w x y
+'P8.ZY.nextMake' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.nextR {w : P8.Word} {x y : ℕ} (hw : List.Nodup w) (hx : x ∈ w) (hy : y ∈ w) (h : P8.ZY.p w x < P8.ZY.p w y) :
+  ∃ z, P8.ZY.Next w x z
+'P8.ZY.nextR' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.nextL {w : P8.Word} {x y : ℕ} (hw : List.Nodup w) (hy : y ∈ w) (h : P8.ZY.p w x < P8.ZY.p w y) :
+  ∃ z, P8.ZY.Next w z y
+'P8.ZY.nextL' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Next.rEq {w : P8.Word} {x y z : ℕ} (n : P8.ZY.Next w x y) (q : P8.ZY.Next w x z) : y = z
+'P8.ZY.Next.rEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Next.lEq {w : P8.Word} {x y z : ℕ} (n : P8.ZY.Next w x y) (q : P8.ZY.Next w z y) : x = z
+'P8.ZY.Next.lEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Next.al {w : P8.Word} {k x y : ℕ} (n : P8.ZY.Next w x y) (ax : P8.ZY.A k w x) (ly : P8.ZY.L k w y) : y < x
+'P8.ZY.Next.al' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Next.la {w : P8.Word} {k x y : ℕ} (n : P8.ZY.Next w x y) (lx : P8.ZY.L k w x) (ay : P8.ZY.A k w y) : x < y
+'P8.ZY.Next.la' depends on axioms: [propext, Quot.sound]
+P8.ZY.Match.nextAA {v w : P8.Word} {k x y : ℕ} (m : P8.ZY.Match k w v) (hv : List.Nodup v) (ax : P8.ZY.A k w x)
+  (ay : P8.ZY.A k w y) (n : P8.ZY.Next w x y) : P8.ZY.Next v x y
+'P8.ZY.Match.nextAA' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.nextLL {v w : P8.Word} {k x y : ℕ} (m : P8.ZY.Match k w v) (hv : List.Nodup v) (lx : P8.ZY.L k w x)
+  (ly : P8.ZY.L k w y) (n : P8.ZY.Next w x y) : P8.ZY.Next v x y
+'P8.ZY.Match.nextLL' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.nextAL {v w : P8.Word} {k x y : ℕ} (m : P8.ZY.Match k w v) (hw : List.Nodup w) (hv : List.Nodup v)
+  (ax : P8.ZY.A k w x) (ly : P8.ZY.L k w y) (n : P8.ZY.Next w x y) : ∃ z, P8.ZY.Next v x z ∧ P8.ZY.L k v z
+'P8.ZY.Match.nextAL' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.nextLA {v w : P8.Word} {k x y : ℕ} (m : P8.ZY.Match k w v) (hw : List.Nodup w) (hv : List.Nodup v)
+  (lx : P8.ZY.L k w x) (ay : P8.ZY.A k w y) (n : P8.ZY.Next w x y) : ∃ z, P8.ZY.Next v z y ∧ P8.ZY.L k v z
+'P8.ZY.Match.nextLA' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.top {v w : P8.Word} {k x : ℕ} (m : P8.ZY.Match k w v) (hw : List.Nodup w) (h : P8.T w x) : P8.T v x
+'P8.ZY.Match.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Match.inStat {d : Bool} {v w : P8.Word} {k y : ℕ} (m : P8.ZY.Match k w v) (hw : List.Nodup w)
+  (h : P8.ZY.InStat d w y) : P8.ZY.InStat d v y
+'P8.ZY.Match.inStat' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Stable (P : P8.Word → Prop) : Prop
+'P8.ZY.Stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.Stage (d : Bool) (n k : ℕ) (P : P8.Word → Prop) : Type
+'P8.ZY.Stage' does not depend on any axioms
+P8.ZY.embedStep {k n : ℕ} {P : P8.Word → Prop} (d : Bool) (hp : P8.ZY.Stable P) (h : k + 1 ≤ n) :
+  Nonempty (P8.ZY.Stage d n (k + 1) P ↪ P8.ZY.Stage d n k P)
+'P8.ZY.embedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.embedSteps {k n : ℕ} {P : P8.Word → Prop} (d : Bool) (hp : P8.ZY.Stable P) (h : k ≤ n) :
+  Nonempty (P8.ZY.Stage d n k P ↪ P8.ZY.Stage d n 0 P)
+'P8.ZY.embedSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.embedAvoid {P : P8.Word → Prop} (d : Bool) (n : ℕ) (hp : P8.ZY.Stable P) :
+  Nonempty (P8.Fiber n (P8.ZY.pat d) P ↪ P8.Fiber n (P8.ZY.pat !d) P)
+'P8.ZY.embedAvoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.equipAvoid {P : P8.Word → Prop} (n : ℕ) (hp : P8.ZY.Stable P) :
+  P8.Equip (P8.Fiber n (P8.ZY.pat true) P) (P8.Fiber n (P8.ZY.pat false) P)
+'P8.ZY.equipAvoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.top : P8.DT (P8.ZY.pat true) (P8.ZY.pat false)
+'P8.ZY.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.incoming (d : Bool) : P8.SameDistribution (P8.ZY.InStat d) (P8.ZY.pat true) (P8.ZY.pat false)
+'P8.ZY.incoming' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.revSame {q w : P8.Word} (h : P8.SameOrder w q) : P8.SameOrder (List.reverse w) (List.reverse q)
+'P8.ZY.revSame' depends on axioms: [propext, Quot.sound]
+P8.ZY.revAvoid {q w : P8.Word} (h : P8.Avoid w q) : P8.Avoid (List.reverse w) (List.reverse q)
+'P8.ZY.revAvoid' depends on axioms: [propext, Quot.sound]
+P8.ZY.revPerm {w : P8.Word} {n : ℕ} (h : P8.IsPerm n w) : P8.IsPerm n (List.reverse w)
+'P8.ZY.revPerm' depends on axioms: [propext]
+P8.ZY.revEdge {w : P8.Word} {x y : ℕ} (h : P8.ZY.Edge w x y) : P8.ZY.Edge (List.reverse w) y x
+'P8.ZY.revEdge' depends on axioms: [propext]
+P8.ZY.out (d : Bool) (w : P8.Word) (x : ℕ) : Prop
+'P8.ZY.out' does not depend on any axioms
+P8.ZY.revStat {d : Bool} {w : P8.Word} {y : ℕ} : P8.ZY.InStat d w y ↔ P8.ZY.out d (List.reverse w) y
+'P8.ZY.revStat' depends on axioms: [propext]
+P8.ZY.revFiber (d : Bool) (n : ℕ) (q : P8.Word) (S : P8.Labels) :
+  P8.Equip (P8.Fiber n q fun w => ∀ (x : ℕ), P8.ZY.InStat d w x ↔ S x)
+    (P8.Fiber n (List.reverse q) fun w => ∀ (x : ℕ), P8.ZY.out d w x ↔ S x)
+'P8.ZY.revFiber' depends on axioms: [propext, Quot.sound]
+P8.ZY.reverseDist (d : Bool) :
+  P8.SameDistribution (P8.ZY.out d) (List.reverse (P8.ZY.pat true)) (List.reverse (P8.ZY.pat false))
+'P8.ZY.reverseDist' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.upper : P8.DT [2, 4, 1, 3] [1, 4, 2, 3]
+'P8.ZY.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.ZY.lower : P8.DT [3, 1, 4, 2] [4, 1, 3, 2]
+'P8.ZY.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.zhouZangYan : P8.ZhouZangYanTarget
+'P8.zhouZangYan' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.down (x : ℕ) : Option ℕ → Bool
+'P8.Sep.down' does not depend on any axioms
+P8.Sep.allow (s : P8.Word) (x : ℕ) (next : Option ℕ) : Bool
+'P8.Sep.allow' does not depend on any axioms
+P8.Sep.gen (s : P8.Word) : ℕ → P8.Word → (Option ℕ → Bool) → List P8.Word
+'P8.Sep.gen' does not depend on any axioms
+P8.Sep.Test : Type
+'P8.Sep.Test' does not depend on any axioms
+P8.Sep.Test.mk (two : ℕ → ℕ → Bool) (three : ℕ → ℕ → ℕ → Bool) (four : ℕ → ℕ → ℕ → ℕ → Bool) : P8.Sep.Test
+'P8.Sep.Test.mk' does not depend on any axioms
+P8.Sep.Test.two (self : P8.Sep.Test) : ℕ → ℕ → Bool
+'P8.Sep.Test.two' does not depend on any axioms
+P8.Sep.Test.three (self : P8.Sep.Test) : ℕ → ℕ → ℕ → Bool
+'P8.Sep.Test.three' does not depend on any axioms
+P8.Sep.Test.four (self : P8.Sep.Test) : ℕ → ℕ → ℕ → ℕ → Bool
+'P8.Sep.Test.four' does not depend on any axioms
+P8.Sep.someTail (f : ℕ → P8.Word → Bool) : P8.Word → Bool
+'P8.Sep.someTail' does not depend on any axioms
+P8.Sep.hit (r : P8.Sep.Test) : P8.Word → Bool
+'P8.Sep.hit' does not depend on any axioms
+P8.Sep.pass (r : P8.Sep.Test) (a b c d : ℕ) : Bool
+'P8.Sep.pass' does not depend on any axioms
+P8.Sep.tally (n : ℕ) (s : P8.Word) (r : P8.Sep.Test) : ℕ
+'P8.Sep.tally' does not depend on any axioms
+P8.Sep.branch (k : ℕ) (s : P8.Word) (r : P8.Sep.Test) (x : ℕ) : ℕ
+'P8.Sep.branch' does not depend on any axioms
+P8.Sep.nodup_gen (s : P8.Word) {k : ℕ} (g : Option ℕ → Bool) {l : P8.Word} (hl : List.Nodup l) :
+  (P8.Sep.gen s k l g).Nodup
+'P8.Sep.nodup_gen' depends on axioms: [propext, Quot.sound]
+P8.Sep.T_mem {w : P8.Word} {x : ℕ} (h : P8.T w x) : x ∈ w
+'P8.Sep.T_mem' depends on axioms: [propext]
+P8.Sep.T_cons {x y : ℕ} {w : P8.Word} : P8.T (x :: w) y ↔ x = y ∧ P8.Sep.down x (List.head? w) = true ∨ P8.T w y
+'P8.Sep.T_cons' does not depend on any axioms
+P8.Sep.valid (s w : P8.Word) : Prop
+'P8.Sep.valid' does not depend on any axioms
+P8.Sep.valid_cons {s w : P8.Word} {x : ℕ} (h : x ∉ w) :
+  P8.Sep.valid s (x :: w) ↔ P8.Sep.allow s x (List.head? w) = true ∧ P8.Sep.valid s w
+'P8.Sep.valid_cons' depends on axioms: [propext, Quot.sound]
+P8.Sep.mem_gen {s w l : P8.Word} {k : ℕ} {g : Option ℕ → Bool} (hl : List.Nodup l) (hk : List.length l = k) :
+  w ∈ P8.Sep.gen s k l g ↔ List.Perm w l ∧ g (List.head? w) = true ∧ P8.Sep.valid s w
+'P8.Sep.mem_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.tail_iff {P : P8.Word → Prop} {f : ℕ → P8.Word → Bool} {w : P8.Word} (hn : ¬P [])
+  (step : ∀ (x : ℕ) (t : P8.Word), f x t = true ↔ ∃ v, v.Sublist t ∧ P (x :: v)) :
+  P8.Sep.someTail f w = true ↔ ∃ v, List.Sublist v w ∧ P v
+'P8.Sep.tail_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.last_tail (f : ℕ → Bool) (w : P8.Word) :
+  P8.Sep.someTail (fun x x_1 => f x) w = true ↔ ∃ v, v.Sublist w ∧ ∃ x, v = [x] ∧ f x = true
+'P8.Sep.last_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.hit_iff (r : P8.Sep.Test) (w : P8.Word) :
+  P8.Sep.hit r w = true ↔ ∃ v, v.Sublist w ∧ ∃ a b c d, v = [a, b, c, d] ∧ P8.Sep.pass r a b c d = true
+'P8.Sep.hit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.correct (p : P8.Word) (r : P8.Sep.Test) : Prop
+'P8.Sep.correct' depends on axioms: [propext]
+P8.Sep.avoid_iff {p : P8.Word} {r : P8.Sep.Test} (hr : P8.Sep.correct p r) (w : P8.Word) :
+  (!P8.Sep.hit r w) = true ↔ P8.Avoid w p
+'P8.Sep.avoid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.equip_list {P : P8.Word → Prop} {l : List P8.Word} (hn : l.Nodup) (hm : ∀ (w : P8.Word), w ∈ l ↔ P w) :
+  P8.Equip { w // P w } (Fin l.length)
+'P8.Sep.equip_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.labels (s : P8.Word) : P8.Labels
+'P8.Sep.labels' does not depend on any axioms
+P8.Sep.exact_tally {n k : ℕ} {p s : P8.Word} {r : P8.Sep.Test} (hr : P8.Sep.correct p r)
+  (hs : P8.InBox n (P8.Sep.labels s)) (hc : P8.Sep.tally n s r = k) : P8.Exact n p (P8.Sep.labels s) k
+'P8.Sep.exact_tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.tally_sum (k : ℕ) (s : P8.Word) (r : P8.Sep.Test) :
+  P8.Sep.tally (k + 1) s r = (List.map (P8.Sep.branch k s r) (List.range' 1 (k + 1))).sum
+'P8.Sep.tally_sum' depends on axioms: [propext, Quot.sound]
+P8.Sep.swap4 (P : ℕ → ℕ → Prop) : (∀ (i j : ℕ), i < 4 → j < 4 → P i j) ↔ ∀ i < 4, ∀ j < 4, P i j
+'P8.Sep.swap4' does not depend on any axioms
+P8.Sep.t1234 : P8.Sep.Test
+'P8.Sep.t1234' does not depend on any axioms
+P8.Sep.ok1234 : P8.Sep.correct [1, 2, 3, 4] P8.Sep.t1234
+'P8.Sep.ok1234' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.t1243 : P8.Sep.Test
+'P8.Sep.t1243' does not depend on any axioms
+P8.Sep.ok1243 : P8.Sep.correct [1, 2, 4, 3] P8.Sep.t1243
+'P8.Sep.ok1243' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.t1324 : P8.Sep.Test
+'P8.Sep.t1324' does not depend on any axioms
+P8.Sep.ok1324 : P8.Sep.correct [1, 3, 2, 4] P8.Sep.t1324
+'P8.Sep.ok1324' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.t1342 : P8.Sep.Test
+'P8.Sep.t1342' does not depend on any axioms
+P8.Sep.ok1342 : P8.Sep.correct [1, 3, 4, 2] P8.Sep.t1342
+'P8.Sep.ok1342' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.t1423 : P8.Sep.Test
+'P8.Sep.t1423' does not depend on any axioms
+P8.Sep.ok1423 : P8.Sep.correct [1, 4, 2, 3] P8.Sep.t1423
+'P8.Sep.ok1423' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.t1432 : P8.Sep.Test
+'P8.Sep.t1432' does not depend on any axioms
+P8.Sep.ok1432 : P8.Sep.correct [1, 4, 3, 2] P8.Sep.t1432
+'P8.Sep.ok1432' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.t2134 : P8.Sep.Test
+'P8.Sep.t2134' does not depend on any axioms
+P8.Sep.ok2134 : P8.Sep.correct [2, 1, 3, 4] P8.Sep.t2134
+'P8.Sep.ok2134' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.t2143 : P8.Sep.Test
+'P8.Sep.t2143' does not depend on any axioms
+P8.Sep.ok2143 : P8.Sep.correct [2, 1, 4, 3] P8.Sep.t2143
+'P8.Sep.ok2143' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.t2314 : P8.Sep.Test
+'P8.Sep.t2314' does not depend on any axioms
+P8.Sep.ok2314 : P8.Sep.correct [2, 3, 1, 4] P8.Sep.t2314
+'P8.Sep.ok2314' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.t2341 : P8.Sep.Test
+'P8.Sep.t2341' does not depend on any axioms
+P8.Sep.ok2341 : P8.Sep.correct [2, 3, 4, 1] P8.Sep.t2341
+'P8.Sep.ok2341' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.t2413 : P8.Sep.Test
+'P8.Sep.t2413' does not depend on any axioms
+P8.Sep.ok2413 : P8.Sep.correct [2, 4, 1, 3] P8.Sep.t2413
+'P8.Sep.ok2413' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.t2431 : P8.Sep.Test
+'P8.Sep.t2431' does not depend on any axioms
+P8.Sep.ok2431 : P8.Sep.correct [2, 4, 3, 1] P8.Sep.t2431
+'P8.Sep.ok2431' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.t3124 : P8.Sep.Test
+'P8.Sep.t3124' does not depend on any axioms
+P8.Sep.ok3124 : P8.Sep.correct [3, 1, 2, 4] P8.Sep.t3124
+'P8.Sep.ok3124' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.t3142 : P8.Sep.Test
+'P8.Sep.t3142' does not depend on any axioms
+P8.Sep.ok3142 : P8.Sep.correct [3, 1, 4, 2] P8.Sep.t3142
+'P8.Sep.ok3142' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.t3214 : P8.Sep.Test
+'P8.Sep.t3214' does not depend on any axioms
+P8.Sep.ok3214 : P8.Sep.correct [3, 2, 1, 4] P8.Sep.t3214
+'P8.Sep.ok3214' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.t3241 : P8.Sep.Test
+'P8.Sep.t3241' does not depend on any axioms
+P8.Sep.ok3241 : P8.Sep.correct [3, 2, 4, 1] P8.Sep.t3241
+'P8.Sep.ok3241' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.t3412 : P8.Sep.Test
+'P8.Sep.t3412' does not depend on any axioms
+P8.Sep.ok3412 : P8.Sep.correct [3, 4, 1, 2] P8.Sep.t3412
+'P8.Sep.ok3412' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.t3421 : P8.Sep.Test
+'P8.Sep.t3421' does not depend on any axioms
+P8.Sep.ok3421 : P8.Sep.correct [3, 4, 2, 1] P8.Sep.t3421
+'P8.Sep.ok3421' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.t4123 : P8.Sep.Test
+'P8.Sep.t4123' does not depend on any axioms
+P8.Sep.ok4123 : P8.Sep.correct [4, 1, 2, 3] P8.Sep.t4123
+'P8.Sep.ok4123' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.t4132 : P8.Sep.Test
+'P8.Sep.t4132' does not depend on any axioms
+P8.Sep.ok4132 : P8.Sep.correct [4, 1, 3, 2] P8.Sep.t4132
+'P8.Sep.ok4132' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.t4213 : P8.Sep.Test
+'P8.Sep.t4213' does not depend on any axioms
+P8.Sep.ok4213 : P8.Sep.correct [4, 2, 1, 3] P8.Sep.t4213
+'P8.Sep.ok4213' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.t4231 : P8.Sep.Test
+'P8.Sep.t4231' does not depend on any axioms
+P8.Sep.ok4231 : P8.Sep.correct [4, 2, 3, 1] P8.Sep.t4231
+'P8.Sep.ok4231' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.t4312 : P8.Sep.Test
+'P8.Sep.t4312' does not depend on any axioms
+P8.Sep.ok4312 : P8.Sep.correct [4, 3, 1, 2] P8.Sep.t4312
+'P8.Sep.ok4312' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.t4321 : P8.Sep.Test
+'P8.Sep.t4321' does not depend on any axioms
+P8.Sep.ok4321 : P8.Sep.correct [4, 3, 2, 1] P8.Sep.t4321
+'P8.Sep.ok4321' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.in4_ : P8.InBox 4 (P8.Sep.labels [])
+'P8.Sep.in4_' depends on axioms: [propext, Quot.sound]
+P8.Sep.in4_2 : P8.InBox 4 (P8.Sep.labels [2])
+'P8.Sep.in4_2' depends on axioms: [propext, Quot.sound]
+P8.Sep.in4_23 : P8.InBox 4 (P8.Sep.labels [2, 3])
+'P8.Sep.in4_23' depends on axioms: [propext, Quot.sound]
+P8.Sep.in4_24 : P8.InBox 4 (P8.Sep.labels [2, 4])
+'P8.Sep.in4_24' depends on axioms: [propext, Quot.sound]
+P8.Sep.in4_3 : P8.InBox 4 (P8.Sep.labels [3])
+'P8.Sep.in4_3' depends on axioms: [propext, Quot.sound]
+P8.Sep.in4_34 : P8.InBox 4 (P8.Sep.labels [3, 4])
+'P8.Sep.in4_34' depends on axioms: [propext, Quot.sound]
+P8.Sep.in4_4 : P8.InBox 4 (P8.Sep.labels [4])
+'P8.Sep.in4_4' depends on axioms: [propext, Quot.sound]
+P8.Sep.count4__1234 : P8.Sep.tally 4 [] P8.Sep.t1234 = 0
+'P8.Sep.count4__1234' does not depend on any axioms
+P8.Sep.e4__1234 : P8.Exact 4 [1, 2, 3, 4] (P8.Sep.labels []) 0
+'P8.Sep.e4__1234' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4__1243 : P8.Sep.tally 4 [] P8.Sep.t1243 = 1
+'P8.Sep.count4__1243' does not depend on any axioms
+P8.Sep.e4__1243 : P8.Exact 4 [1, 2, 4, 3] (P8.Sep.labels []) 1
+'P8.Sep.e4__1243' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4__1324 : P8.Sep.tally 4 [] P8.Sep.t1324 = 1
+'P8.Sep.count4__1324' does not depend on any axioms
+P8.Sep.e4__1324 : P8.Exact 4 [1, 3, 2, 4] (P8.Sep.labels []) 1
+'P8.Sep.e4__1324' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4__1342 : P8.Sep.tally 4 [] P8.Sep.t1342 = 1
+'P8.Sep.count4__1342' does not depend on any axioms
+P8.Sep.e4__1342 : P8.Exact 4 [1, 3, 4, 2] (P8.Sep.labels []) 1
+'P8.Sep.e4__1342' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4__1423 : P8.Sep.tally 4 [] P8.Sep.t1423 = 1
+'P8.Sep.count4__1423' does not depend on any axioms
+P8.Sep.e4__1423 : P8.Exact 4 [1, 4, 2, 3] (P8.Sep.labels []) 1
+'P8.Sep.e4__1423' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4__1432 : P8.Sep.tally 4 [] P8.Sep.t1432 = 1
+'P8.Sep.count4__1432' does not depend on any axioms
+P8.Sep.e4__1432 : P8.Exact 4 [1, 4, 3, 2] (P8.Sep.labels []) 1
+'P8.Sep.e4__1432' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4__2134 : P8.Sep.tally 4 [] P8.Sep.t2134 = 1
+'P8.Sep.count4__2134' does not depend on any axioms
+P8.Sep.e4__2134 : P8.Exact 4 [2, 1, 3, 4] (P8.Sep.labels []) 1
+'P8.Sep.e4__2134' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4__2143 : P8.Sep.tally 4 [] P8.Sep.t2143 = 1
+'P8.Sep.count4__2143' does not depend on any axioms
+P8.Sep.e4__2143 : P8.Exact 4 [2, 1, 4, 3] (P8.Sep.labels []) 1
+'P8.Sep.e4__2143' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4__2314 : P8.Sep.tally 4 [] P8.Sep.t2314 = 1
+'P8.Sep.count4__2314' does not depend on any axioms
+P8.Sep.e4__2314 : P8.Exact 4 [2, 3, 1, 4] (P8.Sep.labels []) 1
+'P8.Sep.e4__2314' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4__2341 : P8.Sep.tally 4 [] P8.Sep.t2341 = 1
+'P8.Sep.count4__2341' does not depend on any axioms
+P8.Sep.e4__2341 : P8.Exact 4 [2, 3, 4, 1] (P8.Sep.labels []) 1
+'P8.Sep.e4__2341' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4__2413 : P8.Sep.tally 4 [] P8.Sep.t2413 = 1
+'P8.Sep.count4__2413' does not depend on any axioms
+P8.Sep.e4__2413 : P8.Exact 4 [2, 4, 1, 3] (P8.Sep.labels []) 1
+'P8.Sep.e4__2413' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4__2431 : P8.Sep.tally 4 [] P8.Sep.t2431 = 1
+'P8.Sep.count4__2431' does not depend on any axioms
+P8.Sep.e4__2431 : P8.Exact 4 [2, 4, 3, 1] (P8.Sep.labels []) 1
+'P8.Sep.e4__2431' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4__3124 : P8.Sep.tally 4 [] P8.Sep.t3124 = 1
+'P8.Sep.count4__3124' does not depend on any axioms
+P8.Sep.e4__3124 : P8.Exact 4 [3, 1, 2, 4] (P8.Sep.labels []) 1
+'P8.Sep.e4__3124' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4__3142 : P8.Sep.tally 4 [] P8.Sep.t3142 = 1
+'P8.Sep.count4__3142' does not depend on any axioms
+P8.Sep.e4__3142 : P8.Exact 4 [3, 1, 4, 2] (P8.Sep.labels []) 1
+'P8.Sep.e4__3142' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4__3214 : P8.Sep.tally 4 [] P8.Sep.t3214 = 1
+'P8.Sep.count4__3214' does not depend on any axioms
+P8.Sep.e4__3214 : P8.Exact 4 [3, 2, 1, 4] (P8.Sep.labels []) 1
+'P8.Sep.e4__3214' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4__3241 : P8.Sep.tally 4 [] P8.Sep.t3241 = 1
+'P8.Sep.count4__3241' does not depend on any axioms
+P8.Sep.e4__3241 : P8.Exact 4 [3, 2, 4, 1] (P8.Sep.labels []) 1
+'P8.Sep.e4__3241' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4__3412 : P8.Sep.tally 4 [] P8.Sep.t3412 = 1
+'P8.Sep.count4__3412' does not depend on any axioms
+P8.Sep.e4__3412 : P8.Exact 4 [3, 4, 1, 2] (P8.Sep.labels []) 1
+'P8.Sep.e4__3412' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4__3421 : P8.Sep.tally 4 [] P8.Sep.t3421 = 1
+'P8.Sep.count4__3421' does not depend on any axioms
+P8.Sep.e4__3421 : P8.Exact 4 [3, 4, 2, 1] (P8.Sep.labels []) 1
+'P8.Sep.e4__3421' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4__4123 : P8.Sep.tally 4 [] P8.Sep.t4123 = 1
+'P8.Sep.count4__4123' does not depend on any axioms
+P8.Sep.e4__4123 : P8.Exact 4 [4, 1, 2, 3] (P8.Sep.labels []) 1
+'P8.Sep.e4__4123' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4__4132 : P8.Sep.tally 4 [] P8.Sep.t4132 = 1
+'P8.Sep.count4__4132' does not depend on any axioms
+P8.Sep.e4__4132 : P8.Exact 4 [4, 1, 3, 2] (P8.Sep.labels []) 1
+'P8.Sep.e4__4132' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4__4213 : P8.Sep.tally 4 [] P8.Sep.t4213 = 1
+'P8.Sep.count4__4213' does not depend on any axioms
+P8.Sep.e4__4213 : P8.Exact 4 [4, 2, 1, 3] (P8.Sep.labels []) 1
+'P8.Sep.e4__4213' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4__4231 : P8.Sep.tally 4 [] P8.Sep.t4231 = 1
+'P8.Sep.count4__4231' does not depend on any axioms
+P8.Sep.e4__4231 : P8.Exact 4 [4, 2, 3, 1] (P8.Sep.labels []) 1
+'P8.Sep.e4__4231' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4__4312 : P8.Sep.tally 4 [] P8.Sep.t4312 = 1
+'P8.Sep.count4__4312' does not depend on any axioms
+P8.Sep.e4__4312 : P8.Exact 4 [4, 3, 1, 2] (P8.Sep.labels []) 1
+'P8.Sep.e4__4312' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4__4321 : P8.Sep.tally 4 [] P8.Sep.t4321 = 1
+'P8.Sep.count4__4321' does not depend on any axioms
+P8.Sep.e4__4321 : P8.Exact 4 [4, 3, 2, 1] (P8.Sep.labels []) 1
+'P8.Sep.e4__4321' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_2_1243 : P8.Sep.tally 4 [2] P8.Sep.t1243 = 1
+'P8.Sep.count4_2_1243' does not depend on any axioms
+P8.Sep.e4_2_1243 : P8.Exact 4 [1, 2, 4, 3] (P8.Sep.labels [2]) 1
+'P8.Sep.e4_2_1243' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_2_1324 : P8.Sep.tally 4 [2] P8.Sep.t1324 = 1
+'P8.Sep.count4_2_1324' does not depend on any axioms
+P8.Sep.e4_2_1324 : P8.Exact 4 [1, 3, 2, 4] (P8.Sep.labels [2]) 1
+'P8.Sep.e4_2_1324' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_2_1342 : P8.Sep.tally 4 [2] P8.Sep.t1342 = 1
+'P8.Sep.count4_2_1342' does not depend on any axioms
+P8.Sep.e4_2_1342 : P8.Exact 4 [1, 3, 4, 2] (P8.Sep.labels [2]) 1
+'P8.Sep.e4_2_1342' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_2_1423 : P8.Sep.tally 4 [2] P8.Sep.t1423 = 1
+'P8.Sep.count4_2_1423' does not depend on any axioms
+P8.Sep.e4_2_1423 : P8.Exact 4 [1, 4, 2, 3] (P8.Sep.labels [2]) 1
+'P8.Sep.e4_2_1423' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_2_1432 : P8.Sep.tally 4 [2] P8.Sep.t1432 = 1
+'P8.Sep.count4_2_1432' does not depend on any axioms
+P8.Sep.e4_2_1432 : P8.Exact 4 [1, 4, 3, 2] (P8.Sep.labels [2]) 1
+'P8.Sep.e4_2_1432' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_2_2134 : P8.Sep.tally 4 [2] P8.Sep.t2134 = 0
+'P8.Sep.count4_2_2134' does not depend on any axioms
+P8.Sep.e4_2_2134 : P8.Exact 4 [2, 1, 3, 4] (P8.Sep.labels [2]) 0
+'P8.Sep.e4_2_2134' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_2_2143 : P8.Sep.tally 4 [2] P8.Sep.t2143 = 1
+'P8.Sep.count4_2_2143' does not depend on any axioms
+P8.Sep.e4_2_2143 : P8.Exact 4 [2, 1, 4, 3] (P8.Sep.labels [2]) 1
+'P8.Sep.e4_2_2143' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_2_2314 : P8.Sep.tally 4 [2] P8.Sep.t2314 = 1
+'P8.Sep.count4_2_2314' does not depend on any axioms
+P8.Sep.e4_2_2314 : P8.Exact 4 [2, 3, 1, 4] (P8.Sep.labels [2]) 1
+'P8.Sep.e4_2_2314' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_2_2341 : P8.Sep.tally 4 [2] P8.Sep.t2341 = 1
+'P8.Sep.count4_2_2341' does not depend on any axioms
+P8.Sep.e4_2_2341 : P8.Exact 4 [2, 3, 4, 1] (P8.Sep.labels [2]) 1
+'P8.Sep.e4_2_2341' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_2_2413 : P8.Sep.tally 4 [2] P8.Sep.t2413 = 1
+'P8.Sep.count4_2_2413' does not depend on any axioms
+P8.Sep.e4_2_2413 : P8.Exact 4 [2, 4, 1, 3] (P8.Sep.labels [2]) 1
+'P8.Sep.e4_2_2413' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_2_2431 : P8.Sep.tally 4 [2] P8.Sep.t2431 = 1
+'P8.Sep.count4_2_2431' does not depend on any axioms
+P8.Sep.e4_2_2431 : P8.Exact 4 [2, 4, 3, 1] (P8.Sep.labels [2]) 1
+'P8.Sep.e4_2_2431' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_2_3124 : P8.Sep.tally 4 [2] P8.Sep.t3124 = 1
+'P8.Sep.count4_2_3124' does not depend on any axioms
+P8.Sep.e4_2_3124 : P8.Exact 4 [3, 1, 2, 4] (P8.Sep.labels [2]) 1
+'P8.Sep.e4_2_3124' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_2_3142 : P8.Sep.tally 4 [2] P8.Sep.t3142 = 1
+'P8.Sep.count4_2_3142' does not depend on any axioms
+P8.Sep.e4_2_3142 : P8.Exact 4 [3, 1, 4, 2] (P8.Sep.labels [2]) 1
+'P8.Sep.e4_2_3142' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_2_3214 : P8.Sep.tally 4 [2] P8.Sep.t3214 = 1
+'P8.Sep.count4_2_3214' does not depend on any axioms
+P8.Sep.e4_2_3214 : P8.Exact 4 [3, 2, 1, 4] (P8.Sep.labels [2]) 1
+'P8.Sep.e4_2_3214' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_2_3241 : P8.Sep.tally 4 [2] P8.Sep.t3241 = 1
+'P8.Sep.count4_2_3241' does not depend on any axioms
+P8.Sep.e4_2_3241 : P8.Exact 4 [3, 2, 4, 1] (P8.Sep.labels [2]) 1
+'P8.Sep.e4_2_3241' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_2_3412 : P8.Sep.tally 4 [2] P8.Sep.t3412 = 1
+'P8.Sep.count4_2_3412' does not depend on any axioms
+P8.Sep.e4_2_3412 : P8.Exact 4 [3, 4, 1, 2] (P8.Sep.labels [2]) 1
+'P8.Sep.e4_2_3412' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_2_3421 : P8.Sep.tally 4 [2] P8.Sep.t3421 = 1
+'P8.Sep.count4_2_3421' does not depend on any axioms
+P8.Sep.e4_2_3421 : P8.Exact 4 [3, 4, 2, 1] (P8.Sep.labels [2]) 1
+'P8.Sep.e4_2_3421' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_2_4123 : P8.Sep.tally 4 [2] P8.Sep.t4123 = 1
+'P8.Sep.count4_2_4123' does not depend on any axioms
+P8.Sep.e4_2_4123 : P8.Exact 4 [4, 1, 2, 3] (P8.Sep.labels [2]) 1
+'P8.Sep.e4_2_4123' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_2_4132 : P8.Sep.tally 4 [2] P8.Sep.t4132 = 1
+'P8.Sep.count4_2_4132' does not depend on any axioms
+P8.Sep.e4_2_4132 : P8.Exact 4 [4, 1, 3, 2] (P8.Sep.labels [2]) 1
+'P8.Sep.e4_2_4132' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_2_4213 : P8.Sep.tally 4 [2] P8.Sep.t4213 = 1
+'P8.Sep.count4_2_4213' does not depend on any axioms
+P8.Sep.e4_2_4213 : P8.Exact 4 [4, 2, 1, 3] (P8.Sep.labels [2]) 1
+'P8.Sep.e4_2_4213' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_2_4231 : P8.Sep.tally 4 [2] P8.Sep.t4231 = 1
+'P8.Sep.count4_2_4231' does not depend on any axioms
+P8.Sep.e4_2_4231 : P8.Exact 4 [4, 2, 3, 1] (P8.Sep.labels [2]) 1
+'P8.Sep.e4_2_4231' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_2_4312 : P8.Sep.tally 4 [2] P8.Sep.t4312 = 1
+'P8.Sep.count4_2_4312' does not depend on any axioms
+P8.Sep.e4_2_4312 : P8.Exact 4 [4, 3, 1, 2] (P8.Sep.labels [2]) 1
+'P8.Sep.e4_2_4312' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_2_4321 : P8.Sep.tally 4 [2] P8.Sep.t4321 = 1
+'P8.Sep.count4_2_4321' does not depend on any axioms
+P8.Sep.e4_2_4321 : P8.Exact 4 [4, 3, 2, 1] (P8.Sep.labels [2]) 1
+'P8.Sep.e4_2_4321' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_23_1432 : P8.Sep.tally 4 [2, 3] P8.Sep.t1432 = 1
+'P8.Sep.count4_23_1432' does not depend on any axioms
+P8.Sep.e4_23_1432 : P8.Exact 4 [1, 4, 3, 2] (P8.Sep.labels [2, 3]) 1
+'P8.Sep.e4_23_1432' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_23_2143 : P8.Sep.tally 4 [2, 3] P8.Sep.t2143 = 1
+'P8.Sep.count4_23_2143' does not depend on any axioms
+P8.Sep.e4_23_2143 : P8.Exact 4 [2, 1, 4, 3] (P8.Sep.labels [2, 3]) 1
+'P8.Sep.e4_23_2143' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_23_2431 : P8.Sep.tally 4 [2, 3] P8.Sep.t2431 = 1
+'P8.Sep.count4_23_2431' does not depend on any axioms
+P8.Sep.e4_23_2431 : P8.Exact 4 [2, 4, 3, 1] (P8.Sep.labels [2, 3]) 1
+'P8.Sep.e4_23_2431' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_23_3142 : P8.Sep.tally 4 [2, 3] P8.Sep.t3142 = 1
+'P8.Sep.count4_23_3142' does not depend on any axioms
+P8.Sep.e4_23_3142 : P8.Exact 4 [3, 1, 4, 2] (P8.Sep.labels [2, 3]) 1
+'P8.Sep.e4_23_3142' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_23_3214 : P8.Sep.tally 4 [2, 3] P8.Sep.t3214 = 0
+'P8.Sep.count4_23_3214' does not depend on any axioms
+P8.Sep.e4_23_3214 : P8.Exact 4 [3, 2, 1, 4] (P8.Sep.labels [2, 3]) 0
+'P8.Sep.e4_23_3214' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_23_3241 : P8.Sep.tally 4 [2, 3] P8.Sep.t3241 = 1
+'P8.Sep.count4_23_3241' does not depend on any axioms
+P8.Sep.e4_23_3241 : P8.Exact 4 [3, 2, 4, 1] (P8.Sep.labels [2, 3]) 1
+'P8.Sep.e4_23_3241' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_23_3421 : P8.Sep.tally 4 [2, 3] P8.Sep.t3421 = 1
+'P8.Sep.count4_23_3421' does not depend on any axioms
+P8.Sep.e4_23_3421 : P8.Exact 4 [3, 4, 2, 1] (P8.Sep.labels [2, 3]) 1
+'P8.Sep.e4_23_3421' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_23_4132 : P8.Sep.tally 4 [2, 3] P8.Sep.t4132 = 1
+'P8.Sep.count4_23_4132' does not depend on any axioms
+P8.Sep.e4_23_4132 : P8.Exact 4 [4, 1, 3, 2] (P8.Sep.labels [2, 3]) 1
+'P8.Sep.e4_23_4132' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_23_4213 : P8.Sep.tally 4 [2, 3] P8.Sep.t4213 = 1
+'P8.Sep.count4_23_4213' does not depend on any axioms
+P8.Sep.e4_23_4213 : P8.Exact 4 [4, 2, 1, 3] (P8.Sep.labels [2, 3]) 1
+'P8.Sep.e4_23_4213' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_23_4231 : P8.Sep.tally 4 [2, 3] P8.Sep.t4231 = 1
+'P8.Sep.count4_23_4231' does not depend on any axioms
+P8.Sep.e4_23_4231 : P8.Exact 4 [4, 2, 3, 1] (P8.Sep.labels [2, 3]) 1
+'P8.Sep.e4_23_4231' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_23_4312 : P8.Sep.tally 4 [2, 3] P8.Sep.t4312 = 1
+'P8.Sep.count4_23_4312' does not depend on any axioms
+P8.Sep.e4_23_4312 : P8.Exact 4 [4, 3, 1, 2] (P8.Sep.labels [2, 3]) 1
+'P8.Sep.e4_23_4312' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_23_4321 : P8.Sep.tally 4 [2, 3] P8.Sep.t4321 = 1
+'P8.Sep.count4_23_4321' does not depend on any axioms
+P8.Sep.e4_23_4321 : P8.Exact 4 [4, 3, 2, 1] (P8.Sep.labels [2, 3]) 1
+'P8.Sep.e4_23_4321' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_24_1432 : P8.Sep.tally 4 [2, 4] P8.Sep.t1432 = 3
+'P8.Sep.count4_24_1432' does not depend on any axioms
+P8.Sep.e4_24_1432 : P8.Exact 4 [1, 4, 3, 2] (P8.Sep.labels [2, 4]) 3
+'P8.Sep.e4_24_1432' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_24_2143 : P8.Sep.tally 4 [2, 4] P8.Sep.t2143 = 2
+'P8.Sep.count4_24_2143' does not depend on any axioms
+P8.Sep.e4_24_2143 : P8.Exact 4 [2, 1, 4, 3] (P8.Sep.labels [2, 4]) 2
+'P8.Sep.e4_24_2143' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_24_2431 : P8.Sep.tally 4 [2, 4] P8.Sep.t2431 = 3
+'P8.Sep.count4_24_2431' does not depend on any axioms
+P8.Sep.e4_24_2431 : P8.Exact 4 [2, 4, 3, 1] (P8.Sep.labels [2, 4]) 3
+'P8.Sep.e4_24_2431' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_24_3142 : P8.Sep.tally 4 [2, 4] P8.Sep.t3142 = 3
+'P8.Sep.count4_24_3142' does not depend on any axioms
+P8.Sep.e4_24_3142 : P8.Exact 4 [3, 1, 4, 2] (P8.Sep.labels [2, 4]) 3
+'P8.Sep.e4_24_3142' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_24_3241 : P8.Sep.tally 4 [2, 4] P8.Sep.t3241 = 3
+'P8.Sep.count4_24_3241' does not depend on any axioms
+P8.Sep.e4_24_3241 : P8.Exact 4 [3, 2, 4, 1] (P8.Sep.labels [2, 4]) 3
+'P8.Sep.e4_24_3241' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_24_3421 : P8.Sep.tally 4 [2, 4] P8.Sep.t3421 = 2
+'P8.Sep.count4_24_3421' does not depend on any axioms
+P8.Sep.e4_24_3421 : P8.Exact 4 [3, 4, 2, 1] (P8.Sep.labels [2, 4]) 2
+'P8.Sep.e4_24_3421' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_24_4132 : P8.Sep.tally 4 [2, 4] P8.Sep.t4132 = 3
+'P8.Sep.count4_24_4132' does not depend on any axioms
+P8.Sep.e4_24_4132 : P8.Exact 4 [4, 1, 3, 2] (P8.Sep.labels [2, 4]) 3
+'P8.Sep.e4_24_4132' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_24_4213 : P8.Sep.tally 4 [2, 4] P8.Sep.t4213 = 2
+'P8.Sep.count4_24_4213' does not depend on any axioms
+P8.Sep.e4_24_4213 : P8.Exact 4 [4, 2, 1, 3] (P8.Sep.labels [2, 4]) 2
+'P8.Sep.e4_24_4213' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_24_4231 : P8.Sep.tally 4 [2, 4] P8.Sep.t4231 = 3
+'P8.Sep.count4_24_4231' does not depend on any axioms
+P8.Sep.e4_24_4231 : P8.Exact 4 [4, 2, 3, 1] (P8.Sep.labels [2, 4]) 3
+'P8.Sep.e4_24_4231' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_24_4312 : P8.Sep.tally 4 [2, 4] P8.Sep.t4312 = 3
+'P8.Sep.count4_24_4312' does not depend on any axioms
+P8.Sep.e4_24_4312 : P8.Exact 4 [4, 3, 1, 2] (P8.Sep.labels [2, 4]) 3
+'P8.Sep.e4_24_4312' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_24_4321 : P8.Sep.tally 4 [2, 4] P8.Sep.t4321 = 3
+'P8.Sep.count4_24_4321' does not depend on any axioms
+P8.Sep.e4_24_4321 : P8.Exact 4 [4, 3, 2, 1] (P8.Sep.labels [2, 4]) 3
+'P8.Sep.e4_24_4321' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_3_1243 : P8.Sep.tally 4 [3] P8.Sep.t1243 = 3
+'P8.Sep.count4_3_1243' does not depend on any axioms
+P8.Sep.e4_3_1243 : P8.Exact 4 [1, 2, 4, 3] (P8.Sep.labels [3]) 3
+'P8.Sep.e4_3_1243' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_3_1324 : P8.Sep.tally 4 [3] P8.Sep.t1324 = 2
+'P8.Sep.count4_3_1324' does not depend on any axioms
+P8.Sep.e4_3_1324 : P8.Exact 4 [1, 3, 2, 4] (P8.Sep.labels [3]) 2
+'P8.Sep.e4_3_1324' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_3_1342 : P8.Sep.tally 4 [3] P8.Sep.t1342 = 3
+'P8.Sep.count4_3_1342' does not depend on any axioms
+P8.Sep.e4_3_1342 : P8.Exact 4 [1, 3, 4, 2] (P8.Sep.labels [3]) 3
+'P8.Sep.e4_3_1342' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_3_1423 : P8.Sep.tally 4 [3] P8.Sep.t1423 = 3
+'P8.Sep.count4_3_1423' does not depend on any axioms
+P8.Sep.e4_3_1423 : P8.Exact 4 [1, 4, 2, 3] (P8.Sep.labels [3]) 3
+'P8.Sep.e4_3_1423' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_3_1432 : P8.Sep.tally 4 [3] P8.Sep.t1432 = 3
+'P8.Sep.count4_3_1432' does not depend on any axioms
+P8.Sep.e4_3_1432 : P8.Exact 4 [1, 4, 3, 2] (P8.Sep.labels [3]) 3
+'P8.Sep.e4_3_1432' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_3_2143 : P8.Sep.tally 4 [3] P8.Sep.t2143 = 3
+'P8.Sep.count4_3_2143' does not depend on any axioms
+P8.Sep.e4_3_2143 : P8.Exact 4 [2, 1, 4, 3] (P8.Sep.labels [3]) 3
+'P8.Sep.e4_3_2143' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_3_2314 : P8.Sep.tally 4 [3] P8.Sep.t2314 = 2
+'P8.Sep.count4_3_2314' does not depend on any axioms
+P8.Sep.e4_3_2314 : P8.Exact 4 [2, 3, 1, 4] (P8.Sep.labels [3]) 2
+'P8.Sep.e4_3_2314' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_3_2341 : P8.Sep.tally 4 [3] P8.Sep.t2341 = 3
+'P8.Sep.count4_3_2341' does not depend on any axioms
+P8.Sep.e4_3_2341 : P8.Exact 4 [2, 3, 4, 1] (P8.Sep.labels [3]) 3
+'P8.Sep.e4_3_2341' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_3_2413 : P8.Sep.tally 4 [3] P8.Sep.t2413 = 3
+'P8.Sep.count4_3_2413' does not depend on any axioms
+P8.Sep.e4_3_2413 : P8.Exact 4 [2, 4, 1, 3] (P8.Sep.labels [3]) 3
+'P8.Sep.e4_3_2413' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_3_2431 : P8.Sep.tally 4 [3] P8.Sep.t2431 = 3
+'P8.Sep.count4_3_2431' does not depend on any axioms
+P8.Sep.e4_3_2431 : P8.Exact 4 [2, 4, 3, 1] (P8.Sep.labels [3]) 3
+'P8.Sep.e4_3_2431' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_3_3124 : P8.Sep.tally 4 [3] P8.Sep.t3124 = 2
+'P8.Sep.count4_3_3124' does not depend on any axioms
+P8.Sep.e4_3_3124 : P8.Exact 4 [3, 1, 2, 4] (P8.Sep.labels [3]) 2
+'P8.Sep.e4_3_3124' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_3_3142 : P8.Sep.tally 4 [3] P8.Sep.t3142 = 3
+'P8.Sep.count4_3_3142' does not depend on any axioms
+P8.Sep.e4_3_3142 : P8.Exact 4 [3, 1, 4, 2] (P8.Sep.labels [3]) 3
+'P8.Sep.e4_3_3142' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_3_3214 : P8.Sep.tally 4 [3] P8.Sep.t3214 = 3
+'P8.Sep.count4_3_3214' does not depend on any axioms
+P8.Sep.e4_3_3214 : P8.Exact 4 [3, 2, 1, 4] (P8.Sep.labels [3]) 3
+'P8.Sep.e4_3_3214' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_3_3241 : P8.Sep.tally 4 [3] P8.Sep.t3241 = 3
+'P8.Sep.count4_3_3241' does not depend on any axioms
+P8.Sep.e4_3_3241 : P8.Exact 4 [3, 2, 4, 1] (P8.Sep.labels [3]) 3
+'P8.Sep.e4_3_3241' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_3_3412 : P8.Sep.tally 4 [3] P8.Sep.t3412 = 3
+'P8.Sep.count4_3_3412' does not depend on any axioms
+P8.Sep.e4_3_3412 : P8.Exact 4 [3, 4, 1, 2] (P8.Sep.labels [3]) 3
+'P8.Sep.e4_3_3412' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_3_3421 : P8.Sep.tally 4 [3] P8.Sep.t3421 = 3
+'P8.Sep.count4_3_3421' does not depend on any axioms
+P8.Sep.e4_3_3421 : P8.Exact 4 [3, 4, 2, 1] (P8.Sep.labels [3]) 3
+'P8.Sep.e4_3_3421' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_3_4123 : P8.Sep.tally 4 [3] P8.Sep.t4123 = 3
+'P8.Sep.count4_3_4123' does not depend on any axioms
+P8.Sep.e4_3_4123 : P8.Exact 4 [4, 1, 2, 3] (P8.Sep.labels [3]) 3
+'P8.Sep.e4_3_4123' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_3_4132 : P8.Sep.tally 4 [3] P8.Sep.t4132 = 3
+'P8.Sep.count4_3_4132' does not depend on any axioms
+P8.Sep.e4_3_4132 : P8.Exact 4 [4, 1, 3, 2] (P8.Sep.labels [3]) 3
+'P8.Sep.e4_3_4132' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_3_4213 : P8.Sep.tally 4 [3] P8.Sep.t4213 = 3
+'P8.Sep.count4_3_4213' does not depend on any axioms
+P8.Sep.e4_3_4213 : P8.Exact 4 [4, 2, 1, 3] (P8.Sep.labels [3]) 3
+'P8.Sep.e4_3_4213' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_3_4231 : P8.Sep.tally 4 [3] P8.Sep.t4231 = 3
+'P8.Sep.count4_3_4231' does not depend on any axioms
+P8.Sep.e4_3_4231 : P8.Exact 4 [4, 2, 3, 1] (P8.Sep.labels [3]) 3
+'P8.Sep.e4_3_4231' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_3_4312 : P8.Sep.tally 4 [3] P8.Sep.t4312 = 3
+'P8.Sep.count4_3_4312' does not depend on any axioms
+P8.Sep.e4_3_4312 : P8.Exact 4 [4, 3, 1, 2] (P8.Sep.labels [3]) 3
+'P8.Sep.e4_3_4312' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_3_4321 : P8.Sep.tally 4 [3] P8.Sep.t4321 = 3
+'P8.Sep.count4_3_4321' does not depend on any axioms
+P8.Sep.e4_3_4321 : P8.Exact 4 [4, 3, 2, 1] (P8.Sep.labels [3]) 3
+'P8.Sep.e4_3_4321' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_34_1432 : P8.Sep.tally 4 [3, 4] P8.Sep.t1432 = 6
+'P8.Sep.count4_34_1432' does not depend on any axioms
+P8.Sep.e4_34_1432 : P8.Exact 4 [1, 4, 3, 2] (P8.Sep.labels [3, 4]) 6
+'P8.Sep.e4_34_1432' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_34_2431 : P8.Sep.tally 4 [3, 4] P8.Sep.t2431 = 6
+'P8.Sep.count4_34_2431' does not depend on any axioms
+P8.Sep.e4_34_2431 : P8.Exact 4 [2, 4, 3, 1] (P8.Sep.labels [3, 4]) 6
+'P8.Sep.e4_34_2431' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_34_3142 : P8.Sep.tally 4 [3, 4] P8.Sep.t3142 = 6
+'P8.Sep.count4_34_3142' does not depend on any axioms
+P8.Sep.e4_34_3142 : P8.Exact 4 [3, 1, 4, 2] (P8.Sep.labels [3, 4]) 6
+'P8.Sep.e4_34_3142' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_34_3241 : P8.Sep.tally 4 [3, 4] P8.Sep.t3241 = 6
+'P8.Sep.count4_34_3241' does not depend on any axioms
+P8.Sep.e4_34_3241 : P8.Exact 4 [3, 2, 4, 1] (P8.Sep.labels [3, 4]) 6
+'P8.Sep.e4_34_3241' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_34_4132 : P8.Sep.tally 4 [3, 4] P8.Sep.t4132 = 6
+'P8.Sep.count4_34_4132' does not depend on any axioms
+P8.Sep.e4_34_4132 : P8.Exact 4 [4, 1, 3, 2] (P8.Sep.labels [3, 4]) 6
+'P8.Sep.e4_34_4132' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_34_4231 : P8.Sep.tally 4 [3, 4] P8.Sep.t4231 = 6
+'P8.Sep.count4_34_4231' does not depend on any axioms
+P8.Sep.e4_34_4231 : P8.Exact 4 [4, 2, 3, 1] (P8.Sep.labels [3, 4]) 6
+'P8.Sep.e4_34_4231' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_34_4312 : P8.Sep.tally 4 [3, 4] P8.Sep.t4312 = 6
+'P8.Sep.count4_34_4312' does not depend on any axioms
+P8.Sep.e4_34_4312 : P8.Exact 4 [4, 3, 1, 2] (P8.Sep.labels [3, 4]) 6
+'P8.Sep.e4_34_4312' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_34_4321 : P8.Sep.tally 4 [3, 4] P8.Sep.t4321 = 7
+'P8.Sep.count4_34_4321' does not depend on any axioms
+P8.Sep.e4_34_4321 : P8.Exact 4 [4, 3, 2, 1] (P8.Sep.labels [3, 4]) 7
+'P8.Sep.e4_34_4321' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_4_1243 : P8.Sep.tally 4 [4] P8.Sep.t1243 = 6
+'P8.Sep.count4_4_1243' does not depend on any axioms
+P8.Sep.e4_4_1243 : P8.Exact 4 [1, 2, 4, 3] (P8.Sep.labels [4]) 6
+'P8.Sep.e4_4_1243' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_4_1342 : P8.Sep.tally 4 [4] P8.Sep.t1342 = 6
+'P8.Sep.count4_4_1342' does not depend on any axioms
+P8.Sep.e4_4_1342 : P8.Exact 4 [1, 3, 4, 2] (P8.Sep.labels [4]) 6
+'P8.Sep.e4_4_1342' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_4_1423 : P8.Sep.tally 4 [4] P8.Sep.t1423 = 6
+'P8.Sep.count4_4_1423' does not depend on any axioms
+P8.Sep.e4_4_1423 : P8.Exact 4 [1, 4, 2, 3] (P8.Sep.labels [4]) 6
+'P8.Sep.e4_4_1423' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_4_1432 : P8.Sep.tally 4 [4] P8.Sep.t1432 = 7
+'P8.Sep.count4_4_1432' does not depend on any axioms
+P8.Sep.e4_4_1432 : P8.Exact 4 [1, 4, 3, 2] (P8.Sep.labels [4]) 7
+'P8.Sep.e4_4_1432' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_4_2143 : P8.Sep.tally 4 [4] P8.Sep.t2143 = 7
+'P8.Sep.count4_4_2143' does not depend on any axioms
+P8.Sep.e4_4_2143 : P8.Exact 4 [2, 1, 4, 3] (P8.Sep.labels [4]) 7
+'P8.Sep.e4_4_2143' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_4_2341 : P8.Sep.tally 4 [4] P8.Sep.t2341 = 6
+'P8.Sep.count4_4_2341' does not depend on any axioms
+P8.Sep.e4_4_2341 : P8.Exact 4 [2, 3, 4, 1] (P8.Sep.labels [4]) 6
+'P8.Sep.e4_4_2341' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_4_2413 : P8.Sep.tally 4 [4] P8.Sep.t2413 = 6
+'P8.Sep.count4_4_2413' does not depend on any axioms
+P8.Sep.e4_4_2413 : P8.Exact 4 [2, 4, 1, 3] (P8.Sep.labels [4]) 6
+'P8.Sep.e4_4_2413' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_4_2431 : P8.Sep.tally 4 [4] P8.Sep.t2431 = 7
+'P8.Sep.count4_4_2431' does not depend on any axioms
+P8.Sep.e4_4_2431 : P8.Exact 4 [2, 4, 3, 1] (P8.Sep.labels [4]) 7
+'P8.Sep.e4_4_2431' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_4_3142 : P8.Sep.tally 4 [4] P8.Sep.t3142 = 7
+'P8.Sep.count4_4_3142' does not depend on any axioms
+P8.Sep.e4_4_3142 : P8.Exact 4 [3, 1, 4, 2] (P8.Sep.labels [4]) 7
+'P8.Sep.e4_4_3142' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_4_3214 : P8.Sep.tally 4 [4] P8.Sep.t3214 = 7
+'P8.Sep.count4_4_3214' does not depend on any axioms
+P8.Sep.e4_4_3214 : P8.Exact 4 [3, 2, 1, 4] (P8.Sep.labels [4]) 7
+'P8.Sep.e4_4_3214' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_4_3241 : P8.Sep.tally 4 [4] P8.Sep.t3241 = 7
+'P8.Sep.count4_4_3241' does not depend on any axioms
+P8.Sep.e4_4_3241 : P8.Exact 4 [3, 2, 4, 1] (P8.Sep.labels [4]) 7
+'P8.Sep.e4_4_3241' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_4_3412 : P8.Sep.tally 4 [4] P8.Sep.t3412 = 6
+'P8.Sep.count4_4_3412' does not depend on any axioms
+P8.Sep.e4_4_3412 : P8.Exact 4 [3, 4, 1, 2] (P8.Sep.labels [4]) 6
+'P8.Sep.e4_4_3412' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_4_3421 : P8.Sep.tally 4 [4] P8.Sep.t3421 = 7
+'P8.Sep.count4_4_3421' does not depend on any axioms
+P8.Sep.e4_4_3421 : P8.Exact 4 [3, 4, 2, 1] (P8.Sep.labels [4]) 7
+'P8.Sep.e4_4_3421' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_4_4123 : P8.Sep.tally 4 [4] P8.Sep.t4123 = 6
+'P8.Sep.count4_4_4123' does not depend on any axioms
+P8.Sep.e4_4_4123 : P8.Exact 4 [4, 1, 2, 3] (P8.Sep.labels [4]) 6
+'P8.Sep.e4_4_4123' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_4_4132 : P8.Sep.tally 4 [4] P8.Sep.t4132 = 7
+'P8.Sep.count4_4_4132' does not depend on any axioms
+P8.Sep.e4_4_4132 : P8.Exact 4 [4, 1, 3, 2] (P8.Sep.labels [4]) 7
+'P8.Sep.e4_4_4132' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_4_4213 : P8.Sep.tally 4 [4] P8.Sep.t4213 = 7
+'P8.Sep.count4_4_4213' does not depend on any axioms
+P8.Sep.e4_4_4213 : P8.Exact 4 [4, 2, 1, 3] (P8.Sep.labels [4]) 7
+'P8.Sep.e4_4_4213' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_4_4231 : P8.Sep.tally 4 [4] P8.Sep.t4231 = 7
+'P8.Sep.count4_4_4231' does not depend on any axioms
+P8.Sep.e4_4_4231 : P8.Exact 4 [4, 2, 3, 1] (P8.Sep.labels [4]) 7
+'P8.Sep.e4_4_4231' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_4_4312 : P8.Sep.tally 4 [4] P8.Sep.t4312 = 7
+'P8.Sep.count4_4_4312' does not depend on any axioms
+P8.Sep.e4_4_4312 : P8.Exact 4 [4, 3, 1, 2] (P8.Sep.labels [4]) 7
+'P8.Sep.e4_4_4312' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count4_4_4321 : P8.Sep.tally 4 [4] P8.Sep.t4321 = 7
+'P8.Sep.count4_4_4321' does not depend on any axioms
+P8.Sep.e4_4_4321 : P8.Exact 4 [4, 3, 2, 1] (P8.Sep.labels [4]) 7
+'P8.Sep.e4_4_4321' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.in6_246 : P8.InBox 6 (P8.Sep.labels [2, 4, 6])
+'P8.Sep.in6_246' depends on axioms: [propext, Quot.sound]
+P8.Sep.in6_456 : P8.InBox 6 (P8.Sep.labels [4, 5, 6])
+'P8.Sep.in6_456' depends on axioms: [propext, Quot.sound]
+P8.Sep.in6_46 : P8.InBox 6 (P8.Sep.labels [4, 6])
+'P8.Sep.in6_46' depends on axioms: [propext, Quot.sound]
+P8.Sep.in6_56 : P8.InBox 6 (P8.Sep.labels [5, 6])
+'P8.Sep.in6_56' depends on axioms: [propext, Quot.sound]
+P8.Sep.count6_246_2143 : P8.Sep.tally 6 [2, 4, 6] P8.Sep.t2143 = 7
+'P8.Sep.count6_246_2143' does not depend on any axioms
+P8.Sep.e6_246_2143 : P8.Exact 6 [2, 1, 4, 3] (P8.Sep.labels [2, 4, 6]) 7
+'P8.Sep.e6_246_2143' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count6_246_3421 : P8.Sep.tally 6 [2, 4, 6] P8.Sep.t3421 = 7
+'P8.Sep.count6_246_3421' does not depend on any axioms
+P8.Sep.e6_246_3421 : P8.Exact 6 [3, 4, 2, 1] (P8.Sep.labels [2, 4, 6]) 7
+'P8.Sep.e6_246_3421' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count6_246_4213 : P8.Sep.tally 6 [2, 4, 6] P8.Sep.t4213 = 6
+'P8.Sep.count6_246_4213' does not depend on any axioms
+P8.Sep.e6_246_4213 : P8.Exact 6 [4, 2, 1, 3] (P8.Sep.labels [2, 4, 6]) 6
+'P8.Sep.e6_246_4213' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count6_456_1432 : P8.Sep.tally 6 [4, 5, 6] P8.Sep.t1432 = 57
+'P8.Sep.count6_456_1432' does not depend on any axioms
+P8.Sep.e6_456_1432 : P8.Exact 6 [1, 4, 3, 2] (P8.Sep.labels [4, 5, 6]) 57
+'P8.Sep.e6_456_1432' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count6_456_2431 : P8.Sep.tally 6 [4, 5, 6] P8.Sep.t2431 = 56
+'P8.Sep.count6_456_2431' does not depend on any axioms
+P8.Sep.e6_456_2431 : P8.Exact 6 [2, 4, 3, 1] (P8.Sep.labels [4, 5, 6]) 56
+'P8.Sep.e6_456_2431' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count6_456_3142 : P8.Sep.tally 6 [4, 5, 6] P8.Sep.t3142 = 56
+'P8.Sep.count6_456_3142' does not depend on any axioms
+P8.Sep.e6_456_3142 : P8.Exact 6 [3, 1, 4, 2] (P8.Sep.labels [4, 5, 6]) 56
+'P8.Sep.e6_456_3142' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count6_456_3241 : P8.Sep.tally 6 [4, 5, 6] P8.Sep.t3241 = 56
+'P8.Sep.count6_456_3241' does not depend on any axioms
+P8.Sep.e6_456_3241 : P8.Exact 6 [3, 2, 4, 1] (P8.Sep.labels [4, 5, 6]) 56
+'P8.Sep.e6_456_3241' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count6_456_4132 : P8.Sep.tally 6 [4, 5, 6] P8.Sep.t4132 = 56
+'P8.Sep.count6_456_4132' does not depend on any axioms
+P8.Sep.e6_456_4132 : P8.Exact 6 [4, 1, 3, 2] (P8.Sep.labels [4, 5, 6]) 56
+'P8.Sep.e6_456_4132' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count6_456_4231 : P8.Sep.tally 6 [4, 5, 6] P8.Sep.t4231 = 57
+'P8.Sep.count6_456_4231' does not depend on any axioms
+P8.Sep.e6_456_4231 : P8.Exact 6 [4, 2, 3, 1] (P8.Sep.labels [4, 5, 6]) 57
+'P8.Sep.e6_456_4231' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count6_456_4312 : P8.Sep.tally 6 [4, 5, 6] P8.Sep.t4312 = 57
+'P8.Sep.count6_456_4312' does not depend on any axioms
+P8.Sep.e6_456_4312 : P8.Exact 6 [4, 3, 1, 2] (P8.Sep.labels [4, 5, 6]) 57
+'P8.Sep.e6_456_4312' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count6_46_1243 : P8.Sep.tally 6 [4, 6] P8.Sep.t1243 = 41
+'P8.Sep.count6_46_1243' does not depend on any axioms
+P8.Sep.e6_46_1243 : P8.Exact 6 [1, 2, 4, 3] (P8.Sep.labels [4, 6]) 41
+'P8.Sep.e6_46_1243' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count6_46_1342 : P8.Sep.tally 6 [4, 6] P8.Sep.t1342 = 40
+'P8.Sep.count6_46_1342' does not depend on any axioms
+P8.Sep.e6_46_1342 : P8.Exact 6 [1, 3, 4, 2] (P8.Sep.labels [4, 6]) 40
+'P8.Sep.e6_46_1342' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count6_46_1423 : P8.Sep.tally 6 [4, 6] P8.Sep.t1423 = 40
+'P8.Sep.count6_46_1423' does not depend on any axioms
+P8.Sep.e6_46_1423 : P8.Exact 6 [1, 4, 2, 3] (P8.Sep.labels [4, 6]) 40
+'P8.Sep.e6_46_1423' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count6_46_2341 : P8.Sep.tally 6 [4, 6] P8.Sep.t2341 = 40
+'P8.Sep.count6_46_2341' does not depend on any axioms
+P8.Sep.e6_46_2341 : P8.Exact 6 [2, 3, 4, 1] (P8.Sep.labels [4, 6]) 40
+'P8.Sep.e6_46_2341' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count6_46_2413 : P8.Sep.tally 6 [4, 6] P8.Sep.t2413 = 40
+'P8.Sep.count6_46_2413' does not depend on any axioms
+P8.Sep.e6_46_2413 : P8.Exact 6 [2, 4, 1, 3] (P8.Sep.labels [4, 6]) 40
+'P8.Sep.e6_46_2413' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count6_46_3412 : P8.Sep.tally 6 [4, 6] P8.Sep.t3412 = 41
+'P8.Sep.count6_46_3412' does not depend on any axioms
+P8.Sep.e6_46_3412 : P8.Exact 6 [3, 4, 1, 2] (P8.Sep.labels [4, 6]) 41
+'P8.Sep.e6_46_3412' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count6_46_4123 : P8.Sep.tally 6 [4, 6] P8.Sep.t4123 = 41
+'P8.Sep.count6_46_4123' does not depend on any axioms
+P8.Sep.e6_46_4123 : P8.Exact 6 [4, 1, 2, 3] (P8.Sep.labels [4, 6]) 41
+'P8.Sep.e6_46_4123' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count6_56_1324 : P8.Sep.tally 6 [5, 6] P8.Sep.t1324 = 85
+'P8.Sep.count6_56_1324' does not depend on any axioms
+P8.Sep.e6_56_1324 : P8.Exact 6 [1, 3, 2, 4] (P8.Sep.labels [5, 6]) 85
+'P8.Sep.e6_56_1324' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count6_56_1342 : P8.Sep.tally 6 [5, 6] P8.Sep.t1342 = 60
+'P8.Sep.count6_56_1342' does not depend on any axioms
+P8.Sep.e6_56_1342 : P8.Exact 6 [1, 3, 4, 2] (P8.Sep.labels [5, 6]) 60
+'P8.Sep.e6_56_1342' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count6_56_1423 : P8.Sep.tally 6 [5, 6] P8.Sep.t1423 = 60
+'P8.Sep.count6_56_1423' does not depend on any axioms
+P8.Sep.e6_56_1423 : P8.Exact 6 [1, 4, 2, 3] (P8.Sep.labels [5, 6]) 60
+'P8.Sep.e6_56_1423' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count6_56_2314 : P8.Sep.tally 6 [5, 6] P8.Sep.t2314 = 84
+'P8.Sep.count6_56_2314' does not depend on any axioms
+P8.Sep.e6_56_2314 : P8.Exact 6 [2, 3, 1, 4] (P8.Sep.labels [5, 6]) 84
+'P8.Sep.e6_56_2314' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count6_56_2341 : P8.Sep.tally 6 [5, 6] P8.Sep.t2341 = 61
+'P8.Sep.count6_56_2341' does not depend on any axioms
+P8.Sep.e6_56_2341 : P8.Exact 6 [2, 3, 4, 1] (P8.Sep.labels [5, 6]) 61
+'P8.Sep.e6_56_2341' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count6_56_2413 : P8.Sep.tally 6 [5, 6] P8.Sep.t2413 = 60
+'P8.Sep.count6_56_2413' does not depend on any axioms
+P8.Sep.e6_56_2413 : P8.Exact 6 [2, 4, 1, 3] (P8.Sep.labels [5, 6]) 60
+'P8.Sep.e6_56_2413' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count6_56_3124 : P8.Sep.tally 6 [5, 6] P8.Sep.t3124 = 84
+'P8.Sep.count6_56_3124' does not depend on any axioms
+P8.Sep.e6_56_3124 : P8.Exact 6 [3, 1, 2, 4] (P8.Sep.labels [5, 6]) 84
+'P8.Sep.e6_56_3124' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.in7_4567 : P8.InBox 7 (P8.Sep.labels [4, 5, 6, 7])
+'P8.Sep.in7_4567' depends on axioms: [propext, Quot.sound]
+P8.Sep.in7_467 : P8.InBox 7 (P8.Sep.labels [4, 6, 7])
+'P8.Sep.in7_467' depends on axioms: [propext, Quot.sound]
+P8.Sep.count7_4567_1432_1 : P8.Sep.branch 6 [4, 5, 6, 7] P8.Sep.t1432 1 = 0
+'P8.Sep.count7_4567_1432_1' does not depend on any axioms
+P8.Sep.count7_4567_1432_2 : P8.Sep.branch 6 [4, 5, 6, 7] P8.Sep.t1432 2 = 0
+'P8.Sep.count7_4567_1432_2' does not depend on any axioms
+P8.Sep.count7_4567_1432_3 : P8.Sep.branch 6 [4, 5, 6, 7] P8.Sep.t1432 3 = 2
+'P8.Sep.count7_4567_1432_3' does not depend on any axioms
+P8.Sep.count7_4567_1432_4 : P8.Sep.branch 6 [4, 5, 6, 7] P8.Sep.t1432 4 = 8
+'P8.Sep.count7_4567_1432_4' does not depend on any axioms
+P8.Sep.count7_4567_1432_5 : P8.Sep.branch 6 [4, 5, 6, 7] P8.Sep.t1432 5 = 18
+'P8.Sep.count7_4567_1432_5' does not depend on any axioms
+P8.Sep.count7_4567_1432_6 : P8.Sep.branch 6 [4, 5, 6, 7] P8.Sep.t1432 6 = 34
+'P8.Sep.count7_4567_1432_6' does not depend on any axioms
+P8.Sep.count7_4567_1432_7 : P8.Sep.branch 6 [4, 5, 6, 7] P8.Sep.t1432 7 = 57
+'P8.Sep.count7_4567_1432_7' does not depend on any axioms
+P8.Sep.count7_4567_1432 : P8.Sep.tally 7 [4, 5, 6, 7] P8.Sep.t1432 = 119
+'P8.Sep.count7_4567_1432' depends on axioms: [propext, Quot.sound]
+P8.Sep.e7_4567_1432 : P8.Exact 7 [1, 4, 3, 2] (P8.Sep.labels [4, 5, 6, 7]) 119
+'P8.Sep.e7_4567_1432' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count7_4567_4231_1 : P8.Sep.branch 6 [4, 5, 6, 7] P8.Sep.t4231 1 = 15
+'P8.Sep.count7_4567_4231_1' does not depend on any axioms
+P8.Sep.count7_4567_4231_2 : P8.Sep.branch 6 [4, 5, 6, 7] P8.Sep.t4231 2 = 14
+'P8.Sep.count7_4567_4231_2' does not depend on any axioms
+P8.Sep.count7_4567_4231_3 : P8.Sep.branch 6 [4, 5, 6, 7] P8.Sep.t4231 3 = 13
+'P8.Sep.count7_4567_4231_3' does not depend on any axioms
+P8.Sep.count7_4567_4231_4 : P8.Sep.branch 6 [4, 5, 6, 7] P8.Sep.t4231 4 = 24
+'P8.Sep.count7_4567_4231_4' does not depend on any axioms
+P8.Sep.count7_4567_4231_5 : P8.Sep.branch 6 [4, 5, 6, 7] P8.Sep.t4231 5 = 25
+'P8.Sep.count7_4567_4231_5' does not depend on any axioms
+P8.Sep.count7_4567_4231_6 : P8.Sep.branch 6 [4, 5, 6, 7] P8.Sep.t4231 6 = 19
+'P8.Sep.count7_4567_4231_6' does not depend on any axioms
+P8.Sep.count7_4567_4231_7 : P8.Sep.branch 6 [4, 5, 6, 7] P8.Sep.t4231 7 = 10
+'P8.Sep.count7_4567_4231_7' does not depend on any axioms
+P8.Sep.count7_4567_4231 : P8.Sep.tally 7 [4, 5, 6, 7] P8.Sep.t4231 = 120
+'P8.Sep.count7_4567_4231' depends on axioms: [propext, Quot.sound]
+P8.Sep.e7_4567_4231 : P8.Exact 7 [4, 2, 3, 1] (P8.Sep.labels [4, 5, 6, 7]) 120
+'P8.Sep.e7_4567_4231' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count7_4567_4312_1 : P8.Sep.branch 6 [4, 5, 6, 7] P8.Sep.t4312 1 = 15
+'P8.Sep.count7_4567_4312_1' does not depend on any axioms
+P8.Sep.count7_4567_4312_2 : P8.Sep.branch 6 [4, 5, 6, 7] P8.Sep.t4312 2 = 14
+'P8.Sep.count7_4567_4312_2' does not depend on any axioms
+P8.Sep.count7_4567_4312_3 : P8.Sep.branch 6 [4, 5, 6, 7] P8.Sep.t4312 3 = 13
+'P8.Sep.count7_4567_4312_3' does not depend on any axioms
+P8.Sep.count7_4567_4312_4 : P8.Sep.branch 6 [4, 5, 6, 7] P8.Sep.t4312 4 = 24
+'P8.Sep.count7_4567_4312_4' does not depend on any axioms
+P8.Sep.count7_4567_4312_5 : P8.Sep.branch 6 [4, 5, 6, 7] P8.Sep.t4312 5 = 24
+'P8.Sep.count7_4567_4312_5' does not depend on any axioms
+P8.Sep.count7_4567_4312_6 : P8.Sep.branch 6 [4, 5, 6, 7] P8.Sep.t4312 6 = 19
+'P8.Sep.count7_4567_4312_6' does not depend on any axioms
+P8.Sep.count7_4567_4312_7 : P8.Sep.branch 6 [4, 5, 6, 7] P8.Sep.t4312 7 = 10
+'P8.Sep.count7_4567_4312_7' does not depend on any axioms
+P8.Sep.count7_4567_4312 : P8.Sep.tally 7 [4, 5, 6, 7] P8.Sep.t4312 = 119
+'P8.Sep.count7_4567_4312' depends on axioms: [propext, Quot.sound]
+P8.Sep.e7_4567_4312 : P8.Exact 7 [4, 3, 1, 2] (P8.Sep.labels [4, 5, 6, 7]) 119
+'P8.Sep.e7_4567_4312' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count7_467_1342_1 : P8.Sep.branch 6 [4, 6, 7] P8.Sep.t1342 1 = 9
+'P8.Sep.count7_467_1342_1' does not depend on any axioms
+P8.Sep.count7_467_1342_2 : P8.Sep.branch 6 [4, 6, 7] P8.Sep.t1342 2 = 20
+'P8.Sep.count7_467_1342_2' does not depend on any axioms
+P8.Sep.count7_467_1342_3 : P8.Sep.branch 6 [4, 6, 7] P8.Sep.t1342 3 = 20
+'P8.Sep.count7_467_1342_3' does not depend on any axioms
+P8.Sep.count7_467_1342_4 : P8.Sep.branch 6 [4, 6, 7] P8.Sep.t1342 4 = 30
+'P8.Sep.count7_467_1342_4' does not depend on any axioms
+P8.Sep.count7_467_1342_5 : P8.Sep.branch 6 [4, 6, 7] P8.Sep.t1342 5 = 42
+'P8.Sep.count7_467_1342_5' does not depend on any axioms
+P8.Sep.count7_467_1342_6 : P8.Sep.branch 6 [4, 6, 7] P8.Sep.t1342 6 = 34
+'P8.Sep.count7_467_1342_6' does not depend on any axioms
+P8.Sep.count7_467_1342_7 : P8.Sep.branch 6 [4, 6, 7] P8.Sep.t1342 7 = 40
+'P8.Sep.count7_467_1342_7' does not depend on any axioms
+P8.Sep.count7_467_1342 : P8.Sep.tally 7 [4, 6, 7] P8.Sep.t1342 = 195
+'P8.Sep.count7_467_1342' depends on axioms: [propext, Quot.sound]
+P8.Sep.e7_467_1342 : P8.Exact 7 [1, 3, 4, 2] (P8.Sep.labels [4, 6, 7]) 195
+'P8.Sep.e7_467_1342' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count7_467_1423_1 : P8.Sep.branch 6 [4, 6, 7] P8.Sep.t1423 1 = 9
+'P8.Sep.count7_467_1423_1' does not depend on any axioms
+P8.Sep.count7_467_1423_2 : P8.Sep.branch 6 [4, 6, 7] P8.Sep.t1423 2 = 20
+'P8.Sep.count7_467_1423_2' does not depend on any axioms
+P8.Sep.count7_467_1423_3 : P8.Sep.branch 6 [4, 6, 7] P8.Sep.t1423 3 = 22
+'P8.Sep.count7_467_1423_3' does not depend on any axioms
+P8.Sep.count7_467_1423_4 : P8.Sep.branch 6 [4, 6, 7] P8.Sep.t1423 4 = 30
+'P8.Sep.count7_467_1423_4' does not depend on any axioms
+P8.Sep.count7_467_1423_5 : P8.Sep.branch 6 [4, 6, 7] P8.Sep.t1423 5 = 42
+'P8.Sep.count7_467_1423_5' does not depend on any axioms
+P8.Sep.count7_467_1423_6 : P8.Sep.branch 6 [4, 6, 7] P8.Sep.t1423 6 = 34
+'P8.Sep.count7_467_1423_6' does not depend on any axioms
+P8.Sep.count7_467_1423_7 : P8.Sep.branch 6 [4, 6, 7] P8.Sep.t1423 7 = 40
+'P8.Sep.count7_467_1423_7' does not depend on any axioms
+P8.Sep.count7_467_1423 : P8.Sep.tally 7 [4, 6, 7] P8.Sep.t1423 = 197
+'P8.Sep.count7_467_1423' depends on axioms: [propext, Quot.sound]
+P8.Sep.e7_467_1423 : P8.Exact 7 [1, 4, 2, 3] (P8.Sep.labels [4, 6, 7]) 197
+'P8.Sep.e7_467_1423' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count7_467_2413_1 : P8.Sep.branch 6 [4, 6, 7] P8.Sep.t2413 1 = 50
+'P8.Sep.count7_467_2413_1' does not depend on any axioms
+P8.Sep.count7_467_2413_2 : P8.Sep.branch 6 [4, 6, 7] P8.Sep.t2413 2 = 16
+'P8.Sep.count7_467_2413_2' does not depend on any axioms
+P8.Sep.count7_467_2413_3 : P8.Sep.branch 6 [4, 6, 7] P8.Sep.t2413 3 = 12
+'P8.Sep.count7_467_2413_3' does not depend on any axioms
+P8.Sep.count7_467_2413_4 : P8.Sep.branch 6 [4, 6, 7] P8.Sep.t2413 4 = 21
+'P8.Sep.count7_467_2413_4' does not depend on any axioms
+P8.Sep.count7_467_2413_5 : P8.Sep.branch 6 [4, 6, 7] P8.Sep.t2413 5 = 24
+'P8.Sep.count7_467_2413_5' does not depend on any axioms
+P8.Sep.count7_467_2413_6 : P8.Sep.branch 6 [4, 6, 7] P8.Sep.t2413 6 = 34
+'P8.Sep.count7_467_2413_6' does not depend on any axioms
+P8.Sep.count7_467_2413_7 : P8.Sep.branch 6 [4, 6, 7] P8.Sep.t2413 7 = 40
+'P8.Sep.count7_467_2413_7' does not depend on any axioms
+P8.Sep.count7_467_2413 : P8.Sep.tally 7 [4, 6, 7] P8.Sep.t2413 = 197
+'P8.Sep.count7_467_2413' depends on axioms: [propext, Quot.sound]
+P8.Sep.e7_467_2413 : P8.Exact 7 [2, 4, 1, 3] (P8.Sep.labels [4, 6, 7]) 197
+'P8.Sep.e7_467_2413' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.in8_4678 : P8.InBox 8 (P8.Sep.labels [4, 6, 7, 8])
+'P8.Sep.in8_4678' depends on axioms: [propext, Quot.sound]
+P8.Sep.in8_468 : P8.InBox 8 (P8.Sep.labels [4, 6, 8])
+'P8.Sep.in8_468' depends on axioms: [propext, Quot.sound]
+P8.Sep.count8_4678_1432_1 : P8.Sep.branch 7 [4, 6, 7, 8] P8.Sep.t1432 1 = 0
+'P8.Sep.count8_4678_1432_1' does not depend on any axioms
+P8.Sep.count8_4678_1432_2 : P8.Sep.branch 7 [4, 6, 7, 8] P8.Sep.t1432 2 = 3
+'P8.Sep.count8_4678_1432_2' does not depend on any axioms
+P8.Sep.count8_4678_1432_3 : P8.Sep.branch 7 [4, 6, 7, 8] P8.Sep.t1432 3 = 12
+'P8.Sep.count8_4678_1432_3' does not depend on any axioms
+P8.Sep.count8_4678_1432_4 : P8.Sep.branch 7 [4, 6, 7, 8] P8.Sep.t1432 4 = 37
+'P8.Sep.count8_4678_1432_4' does not depend on any axioms
+P8.Sep.count8_4678_1432_5 : P8.Sep.branch 7 [4, 6, 7, 8] P8.Sep.t1432 5 = 77
+'P8.Sep.count8_4678_1432_5' does not depend on any axioms
+P8.Sep.count8_4678_1432_6 : P8.Sep.branch 7 [4, 6, 7, 8] P8.Sep.t1432 6 = 100
+'P8.Sep.count8_4678_1432_6' does not depend on any axioms
+P8.Sep.count8_4678_1432_7 : P8.Sep.branch 7 [4, 6, 7, 8] P8.Sep.t1432 7 = 146
+'P8.Sep.count8_4678_1432_7' does not depend on any axioms
+P8.Sep.count8_4678_1432_8 : P8.Sep.branch 7 [4, 6, 7, 8] P8.Sep.t1432 8 = 199
+'P8.Sep.count8_4678_1432_8' does not depend on any axioms
+P8.Sep.count8_4678_1432 : P8.Sep.tally 8 [4, 6, 7, 8] P8.Sep.t1432 = 574
+'P8.Sep.count8_4678_1432' depends on axioms: [propext, Quot.sound]
+P8.Sep.e8_4678_1432 : P8.Exact 8 [1, 4, 3, 2] (P8.Sep.labels [4, 6, 7, 8]) 574
+'P8.Sep.e8_4678_1432' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count8_4678_4312_1 : P8.Sep.branch 7 [4, 6, 7, 8] P8.Sep.t4312 1 = 94
+'P8.Sep.count8_4678_4312_1' does not depend on any axioms
+P8.Sep.count8_4678_4312_2 : P8.Sep.branch 7 [4, 6, 7, 8] P8.Sep.t4312 2 = 84
+'P8.Sep.count8_4678_4312_2' does not depend on any axioms
+P8.Sep.count8_4678_4312_3 : P8.Sep.branch 7 [4, 6, 7, 8] P8.Sep.t4312 3 = 74
+'P8.Sep.count8_4678_4312_3' does not depend on any axioms
+P8.Sep.count8_4678_4312_4 : P8.Sep.branch 7 [4, 6, 7, 8] P8.Sep.t4312 4 = 125
+'P8.Sep.count8_4678_4312_4' does not depend on any axioms
+P8.Sep.count8_4678_4312_5 : P8.Sep.branch 7 [4, 6, 7, 8] P8.Sep.t4312 5 = 53
+'P8.Sep.count8_4678_4312_5' does not depend on any axioms
+P8.Sep.count8_4678_4312_6 : P8.Sep.branch 7 [4, 6, 7, 8] P8.Sep.t4312 6 = 78
+'P8.Sep.count8_4678_4312_6' does not depend on any axioms
+P8.Sep.count8_4678_4312_7 : P8.Sep.branch 7 [4, 6, 7, 8] P8.Sep.t4312 7 = 49
+'P8.Sep.count8_4678_4312_7' does not depend on any axioms
+P8.Sep.count8_4678_4312_8 : P8.Sep.branch 7 [4, 6, 7, 8] P8.Sep.t4312 8 = 19
+'P8.Sep.count8_4678_4312_8' does not depend on any axioms
+P8.Sep.count8_4678_4312 : P8.Sep.tally 8 [4, 6, 7, 8] P8.Sep.t4312 = 576
+'P8.Sep.count8_4678_4312' depends on axioms: [propext, Quot.sound]
+P8.Sep.e8_4678_4312 : P8.Exact 8 [4, 3, 1, 2] (P8.Sep.labels [4, 6, 7, 8]) 576
+'P8.Sep.e8_4678_4312' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count8_468_1243_1 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t1243 1 = 14
+'P8.Sep.count8_468_1243_1' does not depend on any axioms
+P8.Sep.count8_468_1243_2 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t1243 2 = 30
+'P8.Sep.count8_468_1243_2' does not depend on any axioms
+P8.Sep.count8_468_1243_3 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t1243 3 = 37
+'P8.Sep.count8_468_1243_3' does not depend on any axioms
+P8.Sep.count8_468_1243_4 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t1243 4 = 44
+'P8.Sep.count8_468_1243_4' does not depend on any axioms
+P8.Sep.count8_468_1243_5 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t1243 5 = 66
+'P8.Sep.count8_468_1243_5' does not depend on any axioms
+P8.Sep.count8_468_1243_6 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t1243 6 = 52
+'P8.Sep.count8_468_1243_6' does not depend on any axioms
+P8.Sep.count8_468_1243_7 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t1243 7 = 41
+'P8.Sep.count8_468_1243_7' does not depend on any axioms
+P8.Sep.count8_468_1243_8 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t1243 8 = 41
+'P8.Sep.count8_468_1243_8' does not depend on any axioms
+P8.Sep.count8_468_1243 : P8.Sep.tally 8 [4, 6, 8] P8.Sep.t1243 = 325
+'P8.Sep.count8_468_1243' depends on axioms: [propext, Quot.sound]
+P8.Sep.e8_468_1243 : P8.Exact 8 [1, 2, 4, 3] (P8.Sep.labels [4, 6, 8]) 325
+'P8.Sep.e8_468_1243' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count8_468_3412_1 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t3412 1 = 87
+'P8.Sep.count8_468_3412_1' does not depend on any axioms
+P8.Sep.count8_468_3412_2 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t3412 2 = 73
+'P8.Sep.count8_468_3412_2' does not depend on any axioms
+P8.Sep.count8_468_3412_3 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t3412 3 = 27
+'P8.Sep.count8_468_3412_3' does not depend on any axioms
+P8.Sep.count8_468_3412_4 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t3412 4 = 57
+'P8.Sep.count8_468_3412_4' does not depend on any axioms
+P8.Sep.count8_468_3412_5 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t3412 5 = 0
+'P8.Sep.count8_468_3412_5' does not depend on any axioms
+P8.Sep.count8_468_3412_6 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t3412 6 = 40
+'P8.Sep.count8_468_3412_6' does not depend on any axioms
+P8.Sep.count8_468_3412_7 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t3412 7 = 0
+'P8.Sep.count8_468_3412_7' does not depend on any axioms
+P8.Sep.count8_468_3412_8 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t3412 8 = 41
+'P8.Sep.count8_468_3412_8' does not depend on any axioms
+P8.Sep.count8_468_3412 : P8.Sep.tally 8 [4, 6, 8] P8.Sep.t3412 = 325
+'P8.Sep.count8_468_3412' depends on axioms: [propext, Quot.sound]
+P8.Sep.e8_468_3412 : P8.Exact 8 [3, 4, 1, 2] (P8.Sep.labels [4, 6, 8]) 325
+'P8.Sep.e8_468_3412' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.count8_468_4123_1 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t4123 1 = 87
+'P8.Sep.count8_468_4123_1' does not depend on any axioms
+P8.Sep.count8_468_4123_2 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t4123 2 = 73
+'P8.Sep.count8_468_4123_2' does not depend on any axioms
+P8.Sep.count8_468_4123_3 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t4123 3 = 59
+'P8.Sep.count8_468_4123_3' does not depend on any axioms
+P8.Sep.count8_468_4123_4 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t4123 4 = 61
+'P8.Sep.count8_468_4123_4' does not depend on any axioms
+P8.Sep.count8_468_4123_5 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t4123 5 = 32
+'P8.Sep.count8_468_4123_5' does not depend on any axioms
+P8.Sep.count8_468_4123_6 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t4123 6 = 9
+'P8.Sep.count8_468_4123_6' does not depend on any axioms
+P8.Sep.count8_468_4123_7 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t4123 7 = 2
+'P8.Sep.count8_468_4123_7' does not depend on any axioms
+P8.Sep.count8_468_4123_8 : P8.Sep.branch 7 [4, 6, 8] P8.Sep.t4123 8 = 0
+'P8.Sep.count8_468_4123_8' does not depend on any axioms
+P8.Sep.count8_468_4123 : P8.Sep.tally 8 [4, 6, 8] P8.Sep.t4123 = 323
+'P8.Sep.count8_468_4123' depends on axioms: [propext, Quot.sound]
+P8.Sep.e8_468_4123 : P8.Exact 8 [4, 1, 2, 3] (P8.Sep.labels [4, 6, 8]) 323
+'P8.Sep.e8_468_4123' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.perms : ℕ → P8.Word → List P8.Word
+'P8.Sep.perms' does not depend on any axioms
+P8.Sep.perms_complete {w l : P8.Word} {k : ℕ} (hp : List.Perm w l) (h : List.length l = k) : w ∈ P8.Sep.perms k l
+'P8.Sep.perms_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.link (p q : P8.Word) : Prop
+'P8.Sep.link' depends on axioms: [propext]
+P8.Sep.link_symm {p q : P8.Word} : P8.Sep.link p q → P8.Sep.link q p
+'P8.Sep.link_symm' depends on axioms: [propext]
+P8.Sep.witness {n i j : ℕ} {p q : P8.Word} {S : P8.Labels} (hs : P8.InBox n S) (hp : P8.Exact n p S i)
+  (hq : P8.Exact n q S j) (h : 4 ≤ n ∧ n ≤ 8 ∧ i ≠ j) : P8.Sep.link p q
+'P8.Sep.witness' depends on axioms: [propext]
+P8.Sep.row (p : P8.Word) (l : List P8.Word) : Prop
+'P8.Sep.row' depends on axioms: [propext]
+P8.Sep.stop {p : P8.Word} : P8.Sep.row p []
+'P8.Sep.stop' depends on axioms: [propext, Quot.sound]
+P8.Sep.nextCell {p q : P8.Word} {l : List P8.Word} (h : P8.Sep.link p q) (t : P8.Sep.row p l) : P8.Sep.row p (q :: l)
+'P8.Sep.nextCell' depends on axioms: [propext]
+P8.Sep.nextRow {p : P8.Word} {l : List P8.Word} (h : P8.Sep.row p l) (t : List.Pairwise P8.Sep.link l) :
+  List.Pairwise P8.Sep.link (p :: l)
+'P8.Sep.nextRow' depends on axioms: [propext]
+P8.Sep.complete {p q : P8.Word} {l : List P8.Word} (hl : List.Pairwise P8.Sep.link l) (hp : p ∈ l) (hq : q ∈ l) :
+  P8.Sep.link p q
+'P8.Sep.complete' depends on axioms: [propext]
+P8.Sep.row1234 :
+  P8.Sep.row [1, 2, 3, 4]
+    [[1, 2, 4, 3], [1, 3, 2, 4], [1, 3, 4, 2], [1, 4, 2, 3], [1, 4, 3, 2], [2, 1, 3, 4], [2, 1, 4, 3], [2, 3, 1, 4],
+      [2, 3, 4, 1], [2, 4, 1, 3], [2, 4, 3, 1], [3, 1, 2, 4], [3, 1, 4, 2], [3, 2, 1, 4], [3, 2, 4, 1], [3, 4, 1, 2],
+      [3, 4, 2, 1], [4, 1, 2, 3], [4, 1, 3, 2], [4, 2, 1, 3], [4, 2, 3, 1], [4, 3, 1, 2], [4, 3, 2, 1]]
+'P8.Sep.row1234' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.row1243 :
+  P8.Sep.row [1, 2, 4, 3]
+    [[1, 3, 2, 4], [1, 3, 4, 2], [1, 4, 2, 3], [1, 4, 3, 2], [2, 1, 3, 4], [2, 1, 4, 3], [2, 3, 1, 4], [2, 3, 4, 1],
+      [2, 4, 1, 3], [2, 4, 3, 1], [3, 1, 2, 4], [3, 1, 4, 2], [3, 2, 1, 4], [3, 2, 4, 1], [3, 4, 1, 2], [3, 4, 2, 1],
+      [4, 1, 2, 3], [4, 1, 3, 2], [4, 2, 1, 3], [4, 2, 3, 1], [4, 3, 1, 2], [4, 3, 2, 1]]
+'P8.Sep.row1243' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.row1324 :
+  P8.Sep.row [1, 3, 2, 4]
+    [[1, 3, 4, 2], [1, 4, 2, 3], [1, 4, 3, 2], [2, 1, 3, 4], [2, 1, 4, 3], [2, 3, 1, 4], [2, 3, 4, 1], [2, 4, 1, 3],
+      [2, 4, 3, 1], [3, 1, 2, 4], [3, 1, 4, 2], [3, 2, 1, 4], [3, 2, 4, 1], [3, 4, 1, 2], [3, 4, 2, 1], [4, 1, 2, 3],
+      [4, 1, 3, 2], [4, 2, 1, 3], [4, 2, 3, 1], [4, 3, 1, 2], [4, 3, 2, 1]]
+'P8.Sep.row1324' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.row1342 :
+  P8.Sep.row [1, 3, 4, 2]
+    [[1, 4, 2, 3], [1, 4, 3, 2], [2, 1, 3, 4], [2, 1, 4, 3], [2, 3, 1, 4], [2, 3, 4, 1], [2, 4, 1, 3], [2, 4, 3, 1],
+      [3, 1, 2, 4], [3, 1, 4, 2], [3, 2, 1, 4], [3, 2, 4, 1], [3, 4, 1, 2], [3, 4, 2, 1], [4, 1, 2, 3], [4, 1, 3, 2],
+      [4, 2, 1, 3], [4, 2, 3, 1], [4, 3, 1, 2], [4, 3, 2, 1]]
+'P8.Sep.row1342' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.row1423 :
+  P8.Sep.row [1, 4, 2, 3]
+    [[1, 4, 3, 2], [2, 1, 3, 4], [2, 1, 4, 3], [2, 3, 1, 4], [2, 3, 4, 1], [2, 4, 1, 3], [2, 4, 3, 1], [3, 1, 2, 4],
+      [3, 1, 4, 2], [3, 2, 1, 4], [3, 2, 4, 1], [3, 4, 1, 2], [3, 4, 2, 1], [4, 1, 2, 3], [4, 1, 3, 2], [4, 2, 1, 3],
+      [4, 2, 3, 1], [4, 3, 1, 2], [4, 3, 2, 1]]
+'P8.Sep.row1423' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.row1432 :
+  P8.Sep.row [1, 4, 3, 2]
+    [[2, 1, 3, 4], [2, 1, 4, 3], [2, 3, 1, 4], [2, 3, 4, 1], [2, 4, 1, 3], [2, 4, 3, 1], [3, 1, 2, 4], [3, 1, 4, 2],
+      [3, 2, 1, 4], [3, 2, 4, 1], [3, 4, 1, 2], [3, 4, 2, 1], [4, 1, 2, 3], [4, 1, 3, 2], [4, 2, 1, 3], [4, 2, 3, 1],
+      [4, 3, 1, 2], [4, 3, 2, 1]]
+'P8.Sep.row1432' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.row2134 :
+  P8.Sep.row [2, 1, 3, 4]
+    [[2, 1, 4, 3], [2, 3, 1, 4], [2, 3, 4, 1], [2, 4, 1, 3], [2, 4, 3, 1], [3, 1, 2, 4], [3, 1, 4, 2], [3, 2, 1, 4],
+      [3, 2, 4, 1], [3, 4, 1, 2], [3, 4, 2, 1], [4, 1, 2, 3], [4, 1, 3, 2], [4, 2, 1, 3], [4, 2, 3, 1], [4, 3, 1, 2],
+      [4, 3, 2, 1]]
+'P8.Sep.row2134' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.row2143 :
+  P8.Sep.row [2, 1, 4, 3]
+    [[2, 3, 1, 4], [2, 3, 4, 1], [2, 4, 1, 3], [2, 4, 3, 1], [3, 1, 2, 4], [3, 1, 4, 2], [3, 2, 1, 4], [3, 2, 4, 1],
+      [3, 4, 1, 2], [3, 4, 2, 1], [4, 1, 2, 3], [4, 1, 3, 2], [4, 2, 1, 3], [4, 2, 3, 1], [4, 3, 1, 2], [4, 3, 2, 1]]
+'P8.Sep.row2143' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.row2314 :
+  P8.Sep.row [2, 3, 1, 4]
+    [[2, 3, 4, 1], [2, 4, 1, 3], [2, 4, 3, 1], [3, 1, 2, 4], [3, 1, 4, 2], [3, 2, 1, 4], [3, 2, 4, 1], [3, 4, 1, 2],
+      [3, 4, 2, 1], [4, 1, 2, 3], [4, 1, 3, 2], [4, 2, 1, 3], [4, 2, 3, 1], [4, 3, 1, 2], [4, 3, 2, 1]]
+'P8.Sep.row2314' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.row2341 :
+  P8.Sep.row [2, 3, 4, 1]
+    [[2, 4, 1, 3], [2, 4, 3, 1], [3, 1, 2, 4], [3, 1, 4, 2], [3, 2, 1, 4], [3, 2, 4, 1], [3, 4, 1, 2], [3, 4, 2, 1],
+      [4, 1, 2, 3], [4, 1, 3, 2], [4, 2, 1, 3], [4, 2, 3, 1], [4, 3, 1, 2], [4, 3, 2, 1]]
+'P8.Sep.row2341' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.row2413 :
+  P8.Sep.row [2, 4, 1, 3]
+    [[2, 4, 3, 1], [3, 1, 2, 4], [3, 1, 4, 2], [3, 2, 1, 4], [3, 2, 4, 1], [3, 4, 1, 2], [3, 4, 2, 1], [4, 1, 2, 3],
+      [4, 1, 3, 2], [4, 2, 1, 3], [4, 2, 3, 1], [4, 3, 1, 2], [4, 3, 2, 1]]
+'P8.Sep.row2413' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.row2431 :
+  P8.Sep.row [2, 4, 3, 1]
+    [[3, 1, 2, 4], [3, 1, 4, 2], [3, 2, 1, 4], [3, 2, 4, 1], [3, 4, 1, 2], [3, 4, 2, 1], [4, 1, 2, 3], [4, 1, 3, 2],
+      [4, 2, 1, 3], [4, 2, 3, 1], [4, 3, 1, 2], [4, 3, 2, 1]]
+'P8.Sep.row2431' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.row3124 :
+  P8.Sep.row [3, 1, 2, 4]
+    [[3, 1, 4, 2], [3, 2, 1, 4], [3, 2, 4, 1], [3, 4, 1, 2], [3, 4, 2, 1], [4, 1, 2, 3], [4, 1, 3, 2], [4, 2, 1, 3],
+      [4, 2, 3, 1], [4, 3, 1, 2], [4, 3, 2, 1]]
+'P8.Sep.row3124' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.row3142 :
+  P8.Sep.row [3, 1, 4, 2]
+    [[3, 2, 1, 4], [3, 2, 4, 1], [3, 4, 1, 2], [3, 4, 2, 1], [4, 1, 2, 3], [4, 1, 3, 2], [4, 2, 1, 3], [4, 2, 3, 1],
+      [4, 3, 1, 2], [4, 3, 2, 1]]
+'P8.Sep.row3142' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.row3214 :
+  P8.Sep.row [3, 2, 1, 4]
+    [[3, 2, 4, 1], [3, 4, 1, 2], [3, 4, 2, 1], [4, 1, 2, 3], [4, 1, 3, 2], [4, 2, 1, 3], [4, 2, 3, 1], [4, 3, 1, 2],
+      [4, 3, 2, 1]]
+'P8.Sep.row3214' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.row3241 :
+  P8.Sep.row [3, 2, 4, 1]
+    [[3, 4, 1, 2], [3, 4, 2, 1], [4, 1, 2, 3], [4, 1, 3, 2], [4, 2, 1, 3], [4, 2, 3, 1], [4, 3, 1, 2], [4, 3, 2, 1]]
+'P8.Sep.row3241' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.row3412 :
+  P8.Sep.row [3, 4, 1, 2]
+    [[3, 4, 2, 1], [4, 1, 2, 3], [4, 1, 3, 2], [4, 2, 1, 3], [4, 2, 3, 1], [4, 3, 1, 2], [4, 3, 2, 1]]
+'P8.Sep.row3412' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.row3421 :
+  P8.Sep.row [3, 4, 2, 1] [[4, 1, 2, 3], [4, 1, 3, 2], [4, 2, 1, 3], [4, 2, 3, 1], [4, 3, 1, 2], [4, 3, 2, 1]]
+'P8.Sep.row3421' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.row4123 : P8.Sep.row [4, 1, 2, 3] [[4, 1, 3, 2], [4, 2, 1, 3], [4, 2, 3, 1], [4, 3, 1, 2], [4, 3, 2, 1]]
+'P8.Sep.row4123' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.row4132 : P8.Sep.row [4, 1, 3, 2] [[4, 2, 1, 3], [4, 2, 3, 1], [4, 3, 1, 2], [4, 3, 2, 1]]
+'P8.Sep.row4132' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.row4213 : P8.Sep.row [4, 2, 1, 3] [[4, 2, 3, 1], [4, 3, 1, 2], [4, 3, 2, 1]]
+'P8.Sep.row4213' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.row4231 : P8.Sep.row [4, 2, 3, 1] [[4, 3, 1, 2], [4, 3, 2, 1]]
+'P8.Sep.row4231' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.row4312 : P8.Sep.row [4, 3, 1, 2] [[4, 3, 2, 1]]
+'P8.Sep.row4312' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.row4321 : P8.Sep.row [4, 3, 2, 1] []
+'P8.Sep.row4321' depends on axioms: [propext, Quot.sound]
+P8.Sep.patterns : List P8.Word
+'P8.Sep.patterns' does not depend on any axioms
+P8.Sep.matrix : List.Pairwise P8.Sep.link P8.Sep.patterns
+'P8.Sep.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Sep.mem_patterns {p : P8.Word} (hp : P8.IsPerm 4 p) : p ∈ P8.Sep.patterns
+'P8.Sep.mem_patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.separation : P8.SeparationTarget
+'P8.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.classification : P8.ClassificationTarget
+'P8.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Scope.Av (n : ℕ) (p : P8.Word) : Type
+'P8.Scope.Av' depends on axioms: [propext]
+P8.Scope.Wilf (p q : P8.Word) : Prop
+'P8.Scope.Wilf' depends on axioms: [propext, Quot.sound]
+P8.Scope.pack {K : Type} (n : ℕ) (p : P8.Word) (s : P8.Word → K) :
+  P8.Scope.Av n p ≃ (k : K) × P8.Fiber n p fun w => s w = k
+'P8.Scope.pack' depends on axioms: [propext]
+P8.Scope.combine {n : ℕ} {p q : P8.Word} {K : Type} {s : P8.Word → K}
+  (h : ∀ (k : K), P8.Equip (P8.Fiber n p fun w => s w = k) (P8.Fiber n q fun w => s w = k)) :
+  ∃ f, ∀ (w : P8.Scope.Av n p), s ↑(f w) = s ↑w
+'P8.Scope.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Scope.literal {p q : P8.Word} : P8.DT p q ↔ P8.Scope.Wilf p q
+'P8.Scope.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Scope.burstein11 {p q : P8.Word} (hp : P8.IsPerm 4 p) (hq : P8.IsPerm 4 q) : P8.Scope.Wilf p q ↔ P8.Together p q
+'P8.Scope.burstein11' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Scope.preserveTogether (n : ℕ) :
+  ∃ f,
+    ∀ (w : P8.Scope.Av n [2, 3, 1, 4]),
+      P8.T ↑(f w) = P8.T ↑w ∧ P8.U ↑(f w) = P8.U ↑w ∧ List.getLast? ↑(f w) = List.getLast? ↑w
+'P8.Scope.preserveTogether' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.Slice.mask (k : ℕ) (a : P8.M.F) : P8.M.F
+'P8.Slice.mask' does not depend on any axioms
+P8.Slice.I_mask (k : ℕ) (a : P8.M.F) : P8.M.I (P8.Slice.mask k a) = P8.Slice.mask k (P8.M.I a)
+'P8.Slice.I_mask' depends on axioms: [propext, Quot.sound]
+P8.Slice.J_mask (k : ℕ) (a : P8.M.F) : P8.M.J (P8.Slice.mask k a) = P8.Slice.mask k (P8.M.J a)
+'P8.Slice.J_mask' depends on axioms: [propext, Quot.sound]
+P8.Slice.cut (bit : Bool) (k : ℕ) (a : P8.M.F) : P8.M.F
+'P8.Slice.cut' does not depend on any axioms
+P8.Slice.E (k : ℕ) (a : P8.M.F) : P8.Slice.cut false k a = P8.M.L (P8.Slice.mask k a)
+'P8.Slice.E' depends on axioms: [propext, Quot.sound]
+P8.Slice.D (k : ℕ) (a : P8.M.F) : P8.Slice.cut true k a = P8.M.K (P8.M.I (P8.Slice.mask k a))
+'P8.Slice.D' depends on axioms: [propext, Quot.sound]
+P8.Slice.per_j (k : ℕ) (a : P8.M.F) : P8.M.J (P8.Slice.cut true k a) = P8.Slice.cut false k (P8.M.J (P8.M.I a))
+'P8.Slice.per_j' depends on axioms: [propext, Quot.sound]
+P8.Scope.BursteinTarget : Prop
+'P8.Scope.BursteinTarget' depends on axioms: [propext, Quot.sound]
+P8.Scope.PreserveTarget : Prop
+'P8.Scope.PreserveTarget' depends on axioms: [propext, Quot.sound]
+P8.Slice.PerTarget : Prop
+'P8.Slice.PerTarget' does not depend on any axioms
+P8.wilf : P8.Scope.BursteinTarget
+'P8.wilf' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.simultaneous : P8.Scope.PreserveTarget
+'P8.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.transpose_slice : P8.Slice.PerTarget
+'P8.transpose_slice' depends on axioms: [propext, Quot.sound]

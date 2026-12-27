@@ -1,0 +1,166 @@
+P8.Word : Type
+'P8.Word' does not depend on any axioms
+P8.Labels : Type
+'P8.Labels' does not depend on any axioms
+P8.IsPerm (n : ℕ) (w : P8.Word) : Prop
+'P8.IsPerm' does not depend on any axioms
+P8.InBox (n : ℕ) (S : P8.Labels) : Prop
+'P8.InBox' does not depend on any axioms
+P8.SameOrder (u q : P8.Word) : Prop
+'P8.SameOrder' depends on axioms: [propext]
+P8.Avoid (w q : P8.Word) : Prop
+'P8.Avoid' depends on axioms: [propext]
+P8.T (w : P8.Word) (x : ℕ) : Prop
+'P8.T' does not depend on any axioms
+P8.U (w : P8.Word) (x : ℕ) : Prop
+'P8.U' does not depend on any axioms
+P8.Last (w : P8.Word) (x : ℕ) : Prop
+'P8.Last' does not depend on any axioms
+P8.Equip (A B : Type) : Prop
+'P8.Equip' does not depend on any axioms
+P8.Fiber (n : ℕ) (q : P8.Word) (P : P8.Word → Prop) : Type
+'P8.Fiber' depends on axioms: [propext]
+P8.SameDistribution (s : P8.Word → P8.Labels) (p q : P8.Word) : Prop
+'P8.SameDistribution' depends on axioms: [propext]
+P8.DT (p q : P8.Word) : Prop
+'P8.DT' depends on axioms: [propext]
+P8.AB (p q : P8.Word) : Prop
+'P8.AB' depends on axioms: [propext]
+P8.big : List (List P8.Word)
+'P8.big' does not depend on any axioms
+P8.Together (p q : P8.Word) : Prop
+'P8.Together' does not depend on any axioms
+P8.leftPattern : P8.Word
+'P8.leftPattern' does not depend on any axioms
+P8.rightPattern : P8.Word
+'P8.rightPattern' does not depend on any axioms
+P8.MarkedTarget : Prop
+'P8.MarkedTarget' depends on axioms: [propext]
+P8.JointTarget : Prop
+'P8.JointTarget' depends on axioms: [propext]
+P8.MarginalsTarget : Prop
+'P8.MarginalsTarget' depends on axioms: [propext]
+P8.compl (n : ℕ) (w : P8.Word) : P8.Word
+'P8.compl' does not depend on any axioms
+P8.ComplementTarget : Prop
+'P8.ComplementTarget' depends on axioms: [propext]
+P8.ComplementPairTarget : Prop
+'P8.ComplementPairTarget' depends on axioms: [propext]
+P8.ZhangZhaoTarget : Prop
+'P8.ZhangZhaoTarget' depends on axioms: [propext]
+P8.ZhouZangYanTarget : Prop
+'P8.ZhouZangYanTarget' depends on axioms: [propext]
+P8.Exact (n : ℕ) (p : P8.Word) (S : P8.Labels) (k : ℕ) : Prop
+'P8.Exact' depends on axioms: [propext]
+P8.SeparationTarget : Prop
+'P8.SeparationTarget' depends on axioms: [propext]
+P8.ClassificationTarget : Prop
+'P8.ClassificationTarget' depends on axioms: [propext]
+P8.mem_box {w : P8.Word} {n x : ℕ} (hw : P8.IsPerm n w) : x ∈ w ↔ 1 ≤ x ∧ x ≤ n
+'P8.mem_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.comp_perm {w : P8.Word} {n : ℕ} (hw : P8.IsPerm n w) : P8.IsPerm n (P8.compl n w)
+'P8.comp_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.comp_comp {w : P8.Word} {n : ℕ} (hw : P8.IsPerm n w) : P8.compl n (P8.compl n w) = w
+'P8.comp_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.reverse_cmp {n : ℕ} {w : P8.Word} (h : ∀ x ∈ w, x ≤ n) {i j : ℕ} (hi : i < List.length w) (hj : j < List.length w) :
+  (P8.compl n w)[i]?.getD 0 < (P8.compl n w)[j]?.getD 0 ↔ w[j]?.getD 0 < w[i]?.getD 0
+'P8.reverse_cmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.comp_order {n : ℕ} {w p v : P8.Word} (hw : P8.IsPerm n w) (hp : P8.IsPerm 4 p) (hv : List.Sublist v w) :
+  P8.SameOrder (P8.compl n v) (P8.compl 4 p) ↔ P8.SameOrder v p
+'P8.comp_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.comp_avoid {n : ℕ} {w p : P8.Word} (hw : P8.IsPerm n w) (hp : P8.IsPerm 4 p) :
+  P8.Avoid (P8.compl n w) (P8.compl 4 p) ↔ P8.Avoid w p
+'P8.comp_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.comp_stat {n x : ℕ} {w : P8.Word} (hw : P8.IsPerm n w) (hx : x ≤ n) : P8.T (P8.compl n w) (n + 1 - x) ↔ P8.U w x
+'P8.comp_stat' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.eq_sym {A B : Type} : P8.Equip A B → P8.Equip B A
+'P8.eq_sym' does not depend on any axioms
+P8.eq_trans {A B C : Type} : P8.Equip A B → P8.Equip B C → P8.Equip A C
+'P8.eq_trans' depends on axioms: [propext]
+P8.reflSet (n : ℕ) (S : P8.Labels) : P8.Labels
+'P8.reflSet' does not depend on any axioms
+P8.refl_in (n : ℕ) (S : P8.Labels) : P8.InBox n (P8.reflSet n S)
+'P8.refl_in' does not depend on any axioms
+P8.refl_twice {n : ℕ} {S : P8.Labels} (hs : P8.InBox n S) : P8.reflSet n (P8.reflSet n S) = S
+'P8.refl_twice' depends on axioms: [propext, Quot.sound]
+P8.comp_pred {w : P8.Word} {n : ℕ} {S : P8.Labels} (hw : P8.IsPerm n w) (hs : P8.InBox n S) :
+  (∀ (x : ℕ), P8.U w x ↔ S x) ↔ ∀ (x : ℕ), P8.T (P8.compl n w) x ↔ P8.reflSet n S x
+'P8.comp_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.comp_fiber {n : ℕ} {p : P8.Word} {S : P8.Labels} (hp : P8.IsPerm 4 p) (hs : P8.InBox n S) :
+  P8.Equip (P8.Fiber n p fun w => ∀ (x : ℕ), P8.U w x ↔ S x)
+    (P8.Fiber n (P8.compl 4 p) fun w => ∀ (x : ℕ), P8.T w x ↔ P8.reflSet n S x)
+'P8.comp_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.complement : P8.ComplementTarget
+'P8.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.dt_sym {p q : P8.Word} (e : P8.DT p q) : P8.DT q p
+'P8.dt_sym' depends on axioms: [propext]
+P8.dt_trans {p q r : P8.Word} (e : P8.DT p q) (f : P8.DT q r) : P8.DT p r
+'P8.dt_trans' depends on axioms: [propext]
+P8.dt_refl (p : P8.Word) : P8.DT p p
+'P8.dt_refl' depends on axioms: [propext]
+P8.other_pair (h : P8.MarginalsTarget) : P8.ComplementPairTarget
+'P8.other_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.fin_le {i j : ℕ} (f : Fin i → Fin j) (g : Fin j → Fin i) (h : ∀ (a : Fin i), g (f a) = a) : i ≤ j
+'P8.fin_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.fin_eq {i j : ℕ} : P8.Equip (Fin i) (Fin j) → i = j
+'P8.fin_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.separated (sep : P8.SeparationTarget) {p q : P8.Word} (hp : P8.IsPerm 4 p) (hq : P8.IsPerm 4 q) (e : P8.DT p q) :
+  P8.Together p q
+'P8.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.pairs (h : P8.MarginalsTarget) (z : P8.ZhangZhaoTarget) (y : P8.ZhouZangYanTarget) {p q : P8.Word} :
+  P8.Together p q → P8.DT p q
+'P8.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.classification_of_inputs (h : P8.MarginalsTarget) (z : P8.ZhangZhaoTarget) (y : P8.ZhouZangYanTarget)
+  (s : P8.SeparationTarget) : P8.ClassificationTarget
+'P8.classification_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.asEquip {A B : Type} (e : A ≃ B) : P8.Equip A B
+'P8.asEquip' depends on axioms: [Quot.sound]
+P8.asEquiv {A B : Type} (h : P8.Equip A B) : A ≃ B
+'P8.asEquiv' depends on axioms: [Classical.choice]
+P8.finite_fiber (n : ℕ) (p : P8.Word) (P : P8.Word → Prop) : Finite (P8.Fiber n p P)
+'P8.finite_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.cancel {A B : Type} [Finite A] [Finite B] (P : A → Prop) (Q : B → Prop) (e : P8.Equip A B)
+  (f : P8.Equip (Subtype P) (Subtype Q)) : P8.Equip { a // ¬P a } { b // ¬Q b }
+'P8.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.balanced (n : ℕ) (P : P8.Word → Prop) : Prop
+'P8.balanced' depends on axioms: [propext]
+P8.reshape {n : ℕ} {P Q : P8.Word → Prop} (e : P8.balanced n P) (h : ∀ (w : P8.Word), P8.IsPerm n w → (P w ↔ Q w)) :
+  P8.balanced n Q
+'P8.reshape' depends on axioms: [propext, Quot.sound]
+P8.split_fiber (n : ℕ) (p : P8.Word) (P Q : P8.Word → Prop) : P8.Equip { w // Q ↑w } (P8.Fiber n p fun w => P w ∧ Q w)
+'P8.split_fiber' depends on axioms: [propext]
+P8.exclude {n : ℕ} {P Q : P8.Word → Prop} (e : P8.balanced n P) (f : P8.balanced n fun w => P w ∧ Q w) :
+  P8.balanced n fun w => P w ∧ ¬Q w
+'P8.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.top_mem {w : P8.Word} {x : ℕ} (h : P8.T w x) : x ∈ w
+'P8.top_mem' depends on axioms: [propext]
+P8.not_last {n x : ℕ} {w : P8.Word} (hw : P8.IsPerm n w) (e : P8.Last w x) : ¬P8.T w x
+'P8.not_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.vacuous {n : ℕ} {P : P8.Word → Prop} (h : ∀ (w : P8.Word), P8.IsPerm n w → ¬P w) : P8.balanced n P
+'P8.vacuous' depends on axioms: [propext]
+P8.partialT (D : P8.Labels) (r k : ℕ) (w : P8.Word) : Prop
+'P8.partialT' does not depend on any axioms
+P8.invert (h : P8.MarkedTarget) {n r : ℕ} (a : 1 ≤ r) (b : r ≤ n) (k : ℕ) (hk : k ≤ n) (D : P8.Labels) :
+  P8.InBox n D → P8.balanced n (P8.partialT D r k)
+'P8.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.joint_of_marked (h : P8.MarkedTarget) : P8.JointTarget
+'P8.joint_of_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.suffix_unique {w a b c d : P8.Word} {x : ℕ} (nd : List.Nodup w) (e : w = a ++ x :: b) (f : w = c ++ x :: d) : b = d
+'P8.suffix_unique' depends on axioms: [propext, Quot.sound]
+P8.ascent_rule {w : P8.Word} {n x : ℕ} (hw : P8.IsPerm n w) : P8.U w x ↔ (1 ≤ x ∧ x ≤ n) ∧ ¬P8.Last w x ∧ ¬P8.T w x
+'P8.ascent_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.stats (w : P8.Word) : (ℕ → Prop) × Option ℕ
+'P8.stats' does not depend on any axioms
+P8.same_stats (h : P8.JointTarget) (n : ℕ) (k : P8.Labels × Option ℕ) : P8.balanced n fun w => P8.stats w = k
+'P8.same_stats' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.recombine (h : P8.JointTarget) {n : ℕ} (P : P8.Word → Prop)
+  (dep : ∀ (w v : P8.Word), P8.IsPerm n w → P8.IsPerm n v → P8.stats w = P8.stats v → (P w ↔ P v)) : P8.balanced n P
+'P8.recombine' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.marginals (h : P8.JointTarget) : P8.MarginalsTarget
+'P8.marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.joint_TU (h : P8.JointTarget) (n : ℕ) (S R : P8.Labels) :
+  P8.balanced n fun w => (∀ (x : ℕ), P8.T w x ↔ S x) ∧ ∀ (x : ℕ), P8.U w x ↔ R x
+'P8.joint_TU' depends on axioms: [propext, Classical.choice, Quot.sound]
+P8.reduction (m : P8.MarkedTarget) (z : P8.ZhangZhaoTarget) (y : P8.ZhouZangYanTarget) (s : P8.SeparationTarget) :
+  P8.ClassificationTarget
+'P8.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]

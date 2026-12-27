@@ -1,0 +1,236 @@
+2026-12-27T03:33:43Z
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+lean and leanchecker resolved in the pinned toolchain (local paths omitted)
+project modules 53 mathematical modules 49 named declarations 1047
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-27T03:33:43Z build lean -j1 -DwarningAsError=true -o Targets.olean Targets.lean 
+Targets build rc=0
+2026-12-27T03:33:44Z replay leanchecker -v Targets 
+Targets replay rc=0
+2026-12-27T03:33:44Z build lean -j1 -DwarningAsError=true -o Complement.olean Complement.lean 
+Complement build rc=0
+2026-12-27T03:33:44Z replay leanchecker -v Complement 
+Complement replay rc=0
+2026-12-27T03:33:45Z build lean -j1 -DwarningAsError=true -o Transport.olean Transport.lean 
+Transport build rc=0
+2026-12-27T03:33:45Z replay leanchecker -v Transport 
+Transport replay rc=0
+2026-12-27T03:33:46Z build lean -j1 -DwarningAsError=true -o Classification.olean Classification.lean 
+Classification build rc=0
+2026-12-27T03:33:46Z replay leanchecker -v Classification 
+Classification replay rc=0
+2026-12-27T03:33:46Z build lean -j1 -DwarningAsError=true -o Inversion.olean Inversion.lean 
+Inversion build rc=0
+2026-12-27T03:33:47Z replay leanchecker -v Inversion 
+Inversion replay rc=0
+2026-12-27T03:33:50Z build lean -j1 -DwarningAsError=true -o Marginals.olean Marginals.lean 
+Marginals build rc=0
+2026-12-27T03:33:51Z replay leanchecker -v Marginals 
+Marginals replay rc=0
+2026-12-27T03:33:54Z build lean -j1 -DwarningAsError=true -o MAlgebra.olean MAlgebra.lean 
+MAlgebra build rc=0
+2026-12-27T03:33:54Z replay leanchecker -v MAlgebra 
+MAlgebra replay rc=0
+2026-12-27T03:33:54Z build lean -j1 -DwarningAsError=true -o MSums.olean MSums.lean 
+MSums build rc=0
+2026-12-27T03:33:55Z replay leanchecker -v MSums 
+MSums replay rc=0
+2026-12-27T03:33:55Z build lean -j1 -DwarningAsError=true -o MTransfer.olean MTransfer.lean 
+MTransfer build rc=0
+2026-12-27T03:33:56Z replay leanchecker -v MTransfer 
+MTransfer replay rc=0
+2026-12-27T03:33:56Z build lean -j1 -DwarningAsError=true -o MPattern.olean MPattern.lean 
+MPattern build rc=0
+2026-12-27T03:33:57Z replay leanchecker -v MPattern 
+MPattern replay rc=0
+2026-12-27T03:33:57Z build lean -j1 -DwarningAsError=true -o MSeal.olean MSeal.lean 
+MSeal build rc=0
+2026-12-27T03:33:58Z replay leanchecker -v MSeal 
+MSeal replay rc=0
+2026-12-27T03:33:58Z build lean -j1 -DwarningAsError=true -o MSites.olean MSites.lean 
+MSites build rc=0
+2026-12-27T03:33:59Z replay leanchecker -v MSites 
+MSites replay rc=0
+2026-12-27T03:33:59Z build lean -j1 -DwarningAsError=true -o MRight.olean MRight.lean 
+MRight build rc=0
+2026-12-27T03:33:59Z replay leanchecker -v MRight 
+MRight replay rc=0
+2026-12-27T03:34:00Z build lean -j1 -DwarningAsError=true -o MCount.olean MCount.lean 
+MCount build rc=0
+2026-12-27T03:34:00Z replay leanchecker -v MCount 
+MCount replay rc=0
+2026-12-27T03:34:00Z build lean -j1 -DwarningAsError=true -o MGenerate.olean MGenerate.lean 
+MGenerate build rc=0
+2026-12-27T03:34:01Z replay leanchecker -v MGenerate 
+MGenerate replay rc=0
+2026-12-27T03:34:01Z build lean -j1 -DwarningAsError=true -o Marked.olean Marked.lean 
+Marked build rc=0
+2026-12-27T03:34:02Z replay leanchecker -v Marked 
+Marked replay rc=0
+2026-12-27T03:34:05Z build lean -j1 -DwarningAsError=true -o ZZCore.olean ZZCore.lean 
+ZZCore build rc=0
+2026-12-27T03:34:05Z replay leanchecker -v ZZCore 
+ZZCore replay rc=0
+2026-12-27T03:34:06Z build lean -j1 -DwarningAsError=true -o ZZPattern.olean ZZPattern.lean 
+ZZPattern build rc=0
+2026-12-27T03:34:06Z replay leanchecker -v ZZPattern 
+ZZPattern replay rc=0
+2026-12-27T03:34:07Z build lean -j1 -DwarningAsError=true -o ZZStat.olean ZZStat.lean 
+ZZStat build rc=0
+2026-12-27T03:34:07Z replay leanchecker -v ZZStat 
+ZZStat replay rc=0
+2026-12-27T03:34:07Z build lean -j1 -DwarningAsError=true -o ZZValid.olean ZZValid.lean 
+ZZValid build rc=0
+2026-12-27T03:34:08Z replay leanchecker -v ZZValid 
+ZZValid replay rc=0
+2026-12-27T03:34:08Z build lean -j1 -DwarningAsError=true -o ZZMove.olean ZZMove.lean 
+ZZMove build rc=0
+2026-12-27T03:34:09Z replay leanchecker -v ZZMove 
+ZZMove replay rc=0
+2026-12-27T03:34:09Z build lean -j1 -DwarningAsError=true -o ZZUnique.olean ZZUnique.lean 
+ZZUnique build rc=0
+2026-12-27T03:34:09Z replay leanchecker -v ZZUnique 
+ZZUnique replay rc=0
+2026-12-27T03:34:10Z build lean -j1 -DwarningAsError=true -o ZZLift.olean ZZLift.lean 
+ZZLift build rc=0
+2026-12-27T03:34:10Z replay leanchecker -v ZZLift 
+ZZLift replay rc=0
+2026-12-27T03:34:10Z build lean -j1 -DwarningAsError=true -o ZZTwin.olean ZZTwin.lean 
+ZZTwin build rc=0
+2026-12-27T03:34:11Z replay leanchecker -v ZZTwin 
+ZZTwin replay rc=0
+2026-12-27T03:34:11Z build lean -j1 -DwarningAsError=true -o Zhang.olean Zhang.lean 
+Zhang build rc=0
+2026-12-27T03:34:11Z replay leanchecker -v Zhang 
+Zhang replay rc=0
+2026-12-27T03:34:12Z build lean -j1 -DwarningAsError=true -o ZYBase.olean ZYBase.lean 
+ZYBase build rc=0
+2026-12-27T03:34:13Z replay leanchecker -v ZYBase 
+ZYBase replay rc=0
+2026-12-27T03:34:16Z build lean -j1 -DwarningAsError=true -o ZYRule.olean ZYRule.lean 
+ZYRule build rc=0
+2026-12-27T03:34:17Z replay leanchecker -v ZYRule 
+ZYRule replay rc=0
+2026-12-27T03:34:20Z build lean -j1 -DwarningAsError=true -o ZYSort.olean ZYSort.lean 
+ZYSort build rc=0
+2026-12-27T03:34:21Z replay leanchecker -v ZYSort 
+ZYSort replay rc=0
+2026-12-27T03:34:24Z build lean -j1 -DwarningAsError=true -o ZYCut.olean ZYCut.lean 
+ZYCut build rc=0
+2026-12-27T03:34:25Z replay leanchecker -v ZYCut 
+ZYCut replay rc=0
+2026-12-27T03:34:28Z build lean -j1 -DwarningAsError=true -o ZYStep.olean ZYStep.lean 
+ZYStep build rc=0
+2026-12-27T03:34:29Z replay leanchecker -v ZYStep 
+ZYStep replay rc=0
+2026-12-27T03:34:32Z build lean -j1 -DwarningAsError=true -o ZYPatterns.olean ZYPatterns.lean 
+ZYPatterns build rc=0
+2026-12-27T03:34:34Z replay leanchecker -v ZYPatterns 
+ZYPatterns replay rc=0
+2026-12-27T03:34:37Z build lean -j1 -DwarningAsError=true -o ZYAdj.olean ZYAdj.lean 
+ZYAdj build rc=0
+2026-12-27T03:34:38Z replay leanchecker -v ZYAdj 
+ZYAdj replay rc=0
+2026-12-27T03:34:41Z build lean -j1 -DwarningAsError=true -o ZYEmbed.olean ZYEmbed.lean 
+ZYEmbed build rc=0
+2026-12-27T03:34:42Z replay leanchecker -v ZYEmbed 
+ZYEmbed replay rc=0
+2026-12-27T03:34:45Z build lean -j1 -DwarningAsError=true -o ZYReflect.olean ZYReflect.lean 
+ZYReflect build rc=0
+2026-12-27T03:34:46Z replay leanchecker -v ZYReflect 
+ZYReflect replay rc=0
+2026-12-27T03:34:49Z build lean -j1 -DwarningAsError=true -o Zhou.olean Zhou.lean 
+Zhou build rc=0
+2026-12-27T03:34:49Z replay leanchecker -v Zhou 
+Zhou replay rc=0
+2026-12-27T03:34:52Z build lean -j1 -DwarningAsError=true -o SepEnumerate.olean SepEnumerate.lean 
+SepEnumerate build rc=0
+2026-12-27T03:34:52Z replay leanchecker -v SepEnumerate 
+SepEnumerate replay rc=0
+2026-12-27T03:34:53Z build lean -j1 -DwarningAsError=true -o SepBridge.olean SepBridge.lean 
+SepBridge build rc=0
+2026-12-27T03:34:53Z replay leanchecker -v SepBridge 
+SepBridge replay rc=0
+2026-12-27T03:34:54Z build lean -j1 -DwarningAsError=true -o SepTests.olean SepTests.lean 
+SepTests build rc=0
+2026-12-27T03:34:56Z replay leanchecker -v SepTests 
+SepTests replay rc=0
+2026-12-27T03:34:57Z build lean -j1 -DwarningAsError=true -o SepCount4.olean SepCount4.lean 
+SepCount4 build rc=0
+2026-12-27T03:35:00Z replay leanchecker -v SepCount4 
+SepCount4 replay rc=0
+2026-12-27T03:35:01Z build lean -j1 -DwarningAsError=true -o SepCount6.olean SepCount6.lean 
+SepCount6 build rc=0
+2026-12-27T03:35:05Z replay leanchecker -v SepCount6 
+SepCount6 replay rc=0
+2026-12-27T03:35:09Z build lean -j1 -DwarningAsError=true -o SepCount7.olean SepCount7.lean 
+SepCount7 build rc=0
+2026-12-27T03:35:15Z replay leanchecker -v SepCount7 
+SepCount7 replay rc=0
+2026-12-27T03:35:20Z build lean -j1 -DwarningAsError=true -o SepCount8.olean SepCount8.lean 
+SepCount8 build rc=0
+2026-12-27T03:35:38Z replay leanchecker -v SepCount8 
+SepCount8 replay rc=0
+2026-12-27T03:35:55Z build lean -j1 -DwarningAsError=true -o SepPairs.olean SepPairs.lean 
+SepPairs build rc=0
+2026-12-27T03:35:55Z replay leanchecker -v SepPairs 
+SepPairs replay rc=0
+2026-12-27T03:35:56Z build lean -j1 -DwarningAsError=true -o SepTable.olean SepTable.lean 
+SepTable build rc=0
+2026-12-27T03:35:57Z replay leanchecker -v SepTable 
+SepTable replay rc=0
+2026-12-27T03:35:57Z build lean -j1 -DwarningAsError=true -o Separation.olean Separation.lean 
+Separation build rc=0
+2026-12-27T03:35:57Z replay leanchecker -v Separation 
+Separation replay rc=0
+2026-12-27T03:35:58Z build lean -j1 -DwarningAsError=true -o Complete.olean Complete.lean 
+Complete build rc=0
+2026-12-27T03:35:59Z replay leanchecker -v Complete 
+Complete replay rc=0
+2026-12-27T03:36:02Z build lean -j1 -DwarningAsError=true -o Scope.olean Scope.lean 
+Scope build rc=0
+2026-12-27T03:36:03Z replay leanchecker -v Scope 
+Scope replay rc=0
+2026-12-27T03:36:06Z build lean -j1 -DwarningAsError=true -o Slice.olean Slice.lean 
+Slice build rc=0
+2026-12-27T03:36:06Z replay leanchecker -v Slice 
+Slice replay rc=0
+2026-12-27T03:36:07Z build lean -j1 -DwarningAsError=true -o Results.olean Results.lean 
+Results build rc=0
+2026-12-27T03:36:07Z replay leanchecker -v Results 
+Results replay rc=0
+2026-12-27T03:36:10Z build lean -j1 -DwarningAsError=true -o Audit.olean Audit.lean 
+Audit build rc=0
+2026-12-27T03:36:11Z replay leanchecker -v Audit 
+Audit replay rc=0
+2026-12-27T03:36:14Z build lean -j1 -DwarningAsError=true -o Contract.olean Contract.lean 
+Contract build rc=0
+2026-12-27T03:36:15Z replay leanchecker -v Contract 
+Contract replay rc=0
+2026-12-27T03:36:18Z build lean -j1 -DwarningAsError=true -o AllTypes.olean AllTypes.lean 
+AllTypes build rc=0
+2026-12-27T03:36:20Z replay leanchecker -v AllTypes 
+AllTypes replay rc=0
+2026-12-27T03:36:24Z build lean -j1 -DwarningAsError=true -o KernelDump.olean KernelDump.lean 
+KernelDump build rc=0
+2026-12-27T03:36:26Z replay leanchecker -v KernelDump 
+KernelDump replay rc=0
+project modules 53 mathematical modules 49 named declarations 1047
+named, (kernel records, distinct names, transitive dependencies) (1047, (2123, 2107, ['Classical.choice', 'Quot.sound', 'propext']))
+Audit 3b743ab9d76ed28128a5ae9fe39b0cfa6be3d635acefa5db2d1e76887d78f1c6
+Targets 7560c63213a0e321a01d08c737ce3c33f111057614500756203250bdfc039770
+AllTypes 2bc508fecfe80f94a6588a7a05ac0d692bc41f1de76d8f225e9a9deec00639a8
+KernelDump cf99916decdf4bfc0c5c471739db87547a18dc5e8f902ab420a8a6e88ab7025c
+PASS 12 exact target signatures, all named and kernel types, 25 negative controls
+PASS replay transcripts 53
+2026-12-27T03:36:30Z
+PASS project cold build, kernel replay, ordered types, dependencies and controls
+KernelDump owns zero declarations

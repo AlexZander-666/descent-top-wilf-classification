@@ -1,0 +1,64 @@
+def P8.IsPerm : Nat → Word → Prop :=
+fun n w => List.Perm w (List.range' 1 n)
+def P8.SameOrder : Word → Word → Prop :=
+fun u q =>
+  List.length u = List.length q ∧
+    ∀ (i j : Nat), i < List.length q → j < List.length q → (u[i]?.getD 0 < u[j]?.getD 0 ↔ q[i]?.getD 0 < q[j]?.getD 0)
+def P8.Avoid : Word → Word → Prop :=
+fun w q => ¬∃ v, List.Sublist v w ∧ SameOrder v q
+def P8.T : Word → Nat → Prop :=
+fun w x => ∃ u y v, w = u ++ x :: y :: v ∧ y < x
+def P8.U : Word → Nat → Prop :=
+fun w x => ∃ u y v, w = u ++ x :: y :: v ∧ x < y
+def P8.Equip : Type → Type → Prop :=
+fun A B => ∃ f g, (∀ (a : A), g (f a) = a) ∧ ∀ (b : B), f (g b) = b
+def P8.Fiber : Nat → Word → (Word → Prop) → Type :=
+fun n q P => { w // IsPerm n w ∧ Avoid w q ∧ P w }
+def P8.SameDistribution : (Word → Labels) → Word → Word → Prop :=
+fun s p q =>
+  ∀ (n : Nat) (S : Labels),
+    InBox n S → Equip (Fiber n p fun w => ∀ (x : Nat), s w x ↔ S x) (Fiber n q fun w => ∀ (x : Nat), s w x ↔ S x)
+def P8.Together : Word → Word → Prop :=
+fun p q => p = q ∨ ∃ g, g ∈ big ∧ p ∈ g ∧ q ∈ g
+def P8.big : List (List Word) :=
+[[[1, 2, 4, 3], [3, 4, 1, 2]], [[1, 4, 2, 3], [2, 4, 1, 3]], [[2, 1, 4, 3], [3, 4, 2, 1]], [[2, 3, 1, 4], [3, 1, 2, 4]],
+  [[2, 4, 3, 1], [3, 1, 4, 2], [3, 2, 4, 1], [4, 1, 3, 2]]]
+def P8.MarkedTarget : Prop :=
+∀ (n : Nat) (D : Labels) (r : Nat),
+  InBox n D →
+    1 ≤ r →
+      r ≤ n →
+        ¬D r →
+          Equip (Fiber n leftPattern fun w => (∀ (x : Nat), D x → T w x) ∧ Last w r)
+            (Fiber n rightPattern fun w => (∀ (x : Nat), D x → T w x) ∧ Last w r)
+def P8.JointTarget : Prop :=
+∀ (n : Nat) (S : Labels) (r : Nat),
+  InBox n S →
+    1 ≤ r →
+      r ≤ n →
+        Equip (Fiber n leftPattern fun w => (∀ (x : Nat), T w x ↔ S x) ∧ Last w r)
+          (Fiber n rightPattern fun w => (∀ (x : Nat), T w x ↔ S x) ∧ Last w r)
+def P8.MarginalsTarget : Prop :=
+DT leftPattern rightPattern ∧ AB leftPattern rightPattern
+def P8.ComplementTarget : Prop :=
+(∀ (n : Nat) (w p : Word),
+    IsPerm n w →
+      IsPerm 4 p →
+        IsPerm n (compl n w) ∧
+          compl n (compl n w) = w ∧
+            (Avoid (compl n w) (compl 4 p) ↔ Avoid w p) ∧
+              ∀ (x : Nat), 1 ≤ x → x ≤ n → (T (compl n w) (n + 1 - x) ↔ U w x)) ∧
+  ∀ (p q : Word), IsPerm 4 p → IsPerm 4 q → (AB p q ↔ DT (compl 4 p) (compl 4 q))
+def P8.ComplementPairTarget : Prop :=
+DT [2, 4, 3, 1] [3, 2, 4, 1]
+def P8.ZhangZhaoTarget : Prop :=
+DT [2, 1, 4, 3] [3, 4, 2, 1] ∧ DT [1, 2, 4, 3] [3, 4, 1, 2]
+def P8.ZhouZangYanTarget : Prop :=
+DT [3, 1, 4, 2] [3, 2, 4, 1] ∧ DT [3, 1, 4, 2] [4, 1, 3, 2] ∧ DT [2, 4, 1, 3] [1, 4, 2, 3]
+def P8.Exact : Nat → Word → Labels → Nat → Prop :=
+fun n p S k => Equip (Fiber n p fun w => ∀ (x : Nat), T w x ↔ S x) (Fin k)
+def P8.SeparationTarget : Prop :=
+∀ (p q : Word),
+  IsPerm 4 p → IsPerm 4 q → ¬Together p q → ∃ n S i j, 4 ≤ n ∧ n ≤ 8 ∧ InBox n S ∧ i ≠ j ∧ Exact n p S i ∧ Exact n q S j
+def P8.ClassificationTarget : Prop :=
+∀ (p q : Word), IsPerm 4 p → IsPerm 4 q → (DT p q ↔ Together p q)
